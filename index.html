@@ -173,6 +173,8 @@ header h1{margin:0;font-size:24px;line-height:1;flex:1;white-space:nowrap}
 .cover{display:block;width:100%;padding:0;border-radius:22px;overflow:hidden;position:relative;margin:6px 0 16px;box-shadow:0 6px 0 var(--line)}
 .cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .cover span{position:absolute;left:12px;bottom:12px;background:#fffffff0;color:#143246;font-weight:800;border-radius:99px;padding:6px 14px}
+.vbox{box-shadow:none;margin:6px 0 16px}.vbox .vplay{margin:0}.vbox video{display:block;width:100%;aspect-ratio:16/9;border-radius:22px;background:#000}
+.pbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#ffffffee;color:var(--cor);display:grid;place-items:center;font-size:34px;padding-left:6px;box-shadow:0 6px 18px #0004}
 #toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:15px;max-width:min(92vw,420px);text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:9}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){.hero .mas{display:none}.opt.pic{font-size:52px;min-height:100px}.stop .mas{width:74px;height:74px}}
@@ -199,7 +201,7 @@ const M=[
 {t:'Cơ thể',e:'👃',w:[['eye','con mắt','👁️'],['ear','cái tai','👂'],['nose','cái mũi','👃'],['mouth','cái miệng','👄'],['hand','bàn tay','✋'],['foot','bàn chân','🦶']]}
 ];
 const M1=[
-{t:'Đồ chơi',e:'🧸',cover:'img/toys-cover.webp',intro:'audio/toys-intro.mp3',w:[['ball','quả bóng','⚽'],['doll','búp bê','🪆'],['kite','con diều','🪁'],['car','ô tô đồ chơi','🚗'],['robot','rô-bốt','🤖'],['teddy bear','gấu bông','🧸']]},
+{t:'Đồ chơi',e:'🧸',cover:'img/toys-cover.webp',intro:'audio/toys-intro.mp3',video:'video/toys-bin.mp4',poster:'video/toys-bin-poster.webp',w:[['ball','quả bóng','⚽'],['doll','búp bê','🪆'],['kite','con diều','🪁'],['car','ô tô đồ chơi','🚗'],['robot','rô-bốt','🤖'],['teddy bear','gấu bông','🧸']]},
 {t:'Ở trường',e:'🎒',w:[['bag','cái cặp','🎒'],['book','quyển sách','📕'],['pen','bút mực','🖊️'],['pencil','bút chì','✏️'],['chair','cái ghế','🪑'],['clock','đồng hồ','⏰']]},
 {t:'Nông trại',e:'🐷',w:[['hen','gà mái','🐔'],['pig','con lợn','🐷'],['goat','con dê','🐐'],['horse','con ngựa','🐴'],['sheep','con cừu','🐑'],['duck','con vịt','🦆']]},
 {t:'Thiên nhiên',e:'🌳',w:[['sun','mặt trời','☀️'],['moon','mặt trăng','🌙'],['star','ngôi sao','⭐'],['tree','cái cây','🌳'],['flower','bông hoa','🌸'],['rain','cơn mưa','🌧️']]},
@@ -207,7 +209,7 @@ const M1=[
 {t:'Chữ cái G–L',e:'🔡',w:[['G','chữ G','G'],['H','chữ H','H'],['I','chữ I','I'],['J','chữ J','J'],['K','chữ K','K'],['L','chữ L','L']]}
 ];
 const R2=[
-{t:'Đồ chơi',e:'🪁',cover:'img/toys-cover.webp',intro:'audio/toys-intro.mp3',
+{t:'Đồ chơi',e:'🪁',cover:'img/toys-cover.webp',intro:'audio/toys-intro.mp3',video:'video/toys-bin.mp4',poster:'video/toys-bin-poster.webp',
  w:[['ball','quả bóng','⚽'],['doll','búp bê','🪆'],['kite','con diều','🪁'],['robot','rô-bốt','🤖'],['teddy bear','gấu bông','🧸'],['car','ô tô','🚗'],['yo-yo','con quay yo-yo','🪀'],['drum','cái trống','🥁']],
  g:{t:'What\'s this? It\'s a…',r:'Hỏi đồ vật: "What\'s this?" (Đây là gì?) → "It\'s a + tên đồ vật". Hỏi có phải không: "Is it a…?" → "Yes, it is." / "No, it isn\'t."',x:['What\'s this? It\'s a kite.','Is it a drum? Yes, it is.']},
  q:[['What\'s this? – It\'s ___ ball.',['a','two'],0],['What\'s ___? – It\'s a kite.',['this','these'],0],['___ this? – It\'s a doll.',['What\'s','Who\'s'],0],['Is it a drum? – Yes, it ___.',['is','isn\'t'],0],['Is it a car? – No, it ___.',['is','isn\'t'],1]],
@@ -360,7 +362,7 @@ function round(r){
   reset();CR=r;const x=D()[r];
   $('#app').innerHTML=`<div class="band wrap"><button class="back" id="bk">← Về bản đồ</button>
   <h2>Đảo ${r+1}: ${esc(x.t)}</h2>
-  ${x.cover?`<button class="cover" id="intro" data-intro="${x.intro||''}"><img src="${x.cover}" alt=""><span>🔊 Bin giới thiệu bài học</span></button>`:''}
+  ${x.video?`<div class="cover vbox"><button class="cover vplay" id="vplay" data-v="${x.video}" aria-label="Xem video Bin giới thiệu"><img src="${x.poster}" alt=""><b class="pbig">▶</b><span>Xem Bin giới thiệu bài học</span></button></div>`:x.cover?`<button class="cover" id="intro" data-intro="${x.intro||''}"><img src="${x.cover}" alt=""><span>🔊 Bin giới thiệu bài học</span></button>`:''}
   <div class="grid">${B.map((n,b)=>{const s=sc(r,b);return `<button class="bai" data-b="${b}"><span class="num">${b+1}</span><span><b>Bài ${b+1}: ${n}</b><small>${BD[b]}</small></span><span class="sc">${s==null?'Bắt đầu':s+' điểm<br>'+'<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z"/></svg>'.repeat(stars(s))}</span></button>`}).join('')}</div>
   ${frogCard()}
   <article class="gram"><h3>Ngữ pháp: ${esc(x.g.t)}</h3><p>${esc(x.g.r)}</p><ul>${x.g.x.map(e=>`<li><button class="spk" data-say="${esc(e)}" aria-label="Nghe câu">🔊</button>${esc(e)}</li>`).join('')}</ul></article>
@@ -371,7 +373,7 @@ function round(r){
 function mRound(r){
   reset();CR=r;const x=D()[r];
   $('#app').innerHTML=`<div class="band wrap"><button class="back" id="bk">← Về bản đồ</button><h2>${x.e} ${esc(x.t)}</h2>
-  ${x.cover?`<button class="cover" id="intro" data-intro="${x.intro||''}"><img src="${x.cover}" alt=""><span>🔊 Bin giới thiệu bài học</span></button>`:''}
+  ${x.video?`<div class="cover vbox"><button class="cover vplay" id="vplay" data-v="${x.video}" aria-label="Xem video Bin giới thiệu"><img src="${x.poster}" alt=""><b class="pbig">▶</b><span>Xem Bin giới thiệu bài học</span></button></div>`:x.cover?`<button class="cover" id="intro" data-intro="${x.intro||''}"><img src="${x.cover}" alt=""><span>🔊 Bin giới thiệu bài học</span></button>`:''}
   <div class="mgrid">${MB.map((b,i)=>`<button class="mbtn" data-mb="${i}"><span class="mi">${b[2]}</span><b>${b[0]}</b><small>${b[1]}</small>${sc(r,i)!=null?'<span class="st"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z"/></svg></span>':''}</button>`).join('')}</div>
   ${frogCard()}
   <p class="note">Gợi ý cho ba mẹ: cho bé chơi "Xem thẻ" trước, rồi tới các trò còn lại.</p></div>`;
@@ -718,6 +720,7 @@ $('#app').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t||t.disabled)return;
   const d=t.dataset,id=t.id;
   if(pClick(t,d,id))return;
+  if(id==='vplay'){const box=t.parentNode;box.innerHTML=`<video src="${d.v}" controls autoplay playsinline preload="auto" poster="${t.querySelector('img').src}"></video>`;try{if(TS)TS.cancel();if(AP)AP.pause()}catch(e){}const v=box.querySelector('video');v.play().catch(()=>{});return}
   if(id==='intro'){if(d.intro){try{if(AP)AP.pause();AP=new Audio(d.intro);AP.play().catch(()=>{})}catch(e){}}return}
   if(d.say!==undefined&&d.o===undefined){say(d.say);if(d.c===undefined)return}
   if(d.sub!==undefined){S.sub=d.sub;save();return home()}
