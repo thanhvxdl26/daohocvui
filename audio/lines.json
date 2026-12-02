@@ -709,6 +709,154 @@
   {
    "file": "audio/en/i-have-a-banana.mp3",
    "text": "I have a banana."
+  },
+  {
+   "file": "audio/en/i-can-see-a-flower.mp3",
+   "text": "I can see a flower."
+  },
+  {
+   "file": "audio/en/i-can-see-two-trees.mp3",
+   "text": "I can see two trees."
+  },
+  {
+   "file": "audio/en/its-windy-today.mp3",
+   "text": "It's windy today."
+  },
+  {
+   "file": "audio/en/how-many-ducks-three.mp3",
+   "text": "How many ducks? – Three."
+  },
+  {
+   "file": "audio/en/i-can-see-three-hens.mp3",
+   "text": "I can see three hens."
+  },
+  {
+   "file": "audio/en/the-cow-is-big.mp3",
+   "text": "The cow is big."
+  },
+  {
+   "file": "audio/en/one-goat-two-goats.mp3",
+   "text": "One goat, two goats."
+  },
+  {
+   "file": "audio/en/i-can-see-a-pig.mp3",
+   "text": "I can see a pig."
+  },
+  {
+   "file": "audio/en/look-a-plane-in-the-sky.mp3",
+   "text": "Look! A plane in the sky."
+  },
+  {
+   "file": "audio/en/a-boat-on-the-water.mp3",
+   "text": "A boat on the water."
+  },
+  {
+   "file": "audio/en/these-are-my-socks.mp3",
+   "text": "These are my socks."
+  },
+  {
+   "file": "audio/en/my-shoes-are-new.mp3",
+   "text": "My shoes are new."
+  },
+  {
+   "file": "audio/en/do-you-like-juice.mp3",
+   "text": "Do you like juice?"
+  },
+  {
+   "file": "audio/en/do-you-like-candy-no-i-dont.mp3",
+   "text": "Do you like candy? – No, I don't."
+  },
+  {
+   "file": "audio/en/i-like-cake.mp3",
+   "text": "I like cake."
+  },
+  {
+   "file": "audio/en/is-this-your-ruler.mp3",
+   "text": "Is this your ruler?"
+  },
+  {
+   "file": "audio/en/is-that-your-crayon-no-it-isnt.mp3",
+   "text": "Is that your crayon? – No, it isn't."
+  },
+  {
+   "file": "audio/en/this-is-my-pen.mp3",
+   "text": "This is my pen."
+  },
+  {
+   "file": "audio/en/that-is-my-notebook.mp3",
+   "text": "That is my notebook."
+  },
+  {
+   "file": "audio/en/is-this-your-book-yes-it-is.mp3",
+   "text": "Is this your book? – Yes, it is."
+  },
+  {
+   "file": "audio/en/what-colour-is-it-its-green.mp3",
+   "text": "What colour is it? – It's green."
+  },
+  {
+   "file": "audio/en/what-colour-is-your-bag-its-yellow.mp3",
+   "text": "What colour is your bag? – It's yellow."
+  },
+  {
+   "file": "audio/en/my-pens-are-black.mp3",
+   "text": "My pens are black."
+  },
+  {
+   "file": "audio/en/these-are-my-hands.mp3",
+   "text": "These are my hands."
+  },
+  {
+   "file": "audio/en/one-tooth-many-teeth.mp3",
+   "text": "One tooth, many teeth."
+  },
+  {
+   "file": "audio/en/these-are-my-ears.mp3",
+   "text": "These are my ears."
+  },
+  {
+   "file": "audio/en/hes-my-brother.mp3",
+   "text": "He's my brother."
+  },
+  {
+   "file": "audio/en/whos-that-shes-my-mother.mp3",
+   "text": "Who's that? – She's my mother."
+  },
+  {
+   "file": "audio/en/whos-that-hes-my-grandfather.mp3",
+   "text": "Who's that? – He's my grandfather."
+  },
+  {
+   "file": "audio/en/do-you-have-a-dog-yes-i-do.mp3",
+   "text": "Do you have a dog? – Yes, I do."
+  },
+  {
+   "file": "audio/en/do-you-have-a-rabbit-no-i-dont.mp3",
+   "text": "Do you have a rabbit? – No, I don't."
+  },
+  {
+   "file": "audio/en/do-you-have-a-parrot.mp3",
+   "text": "Do you have a parrot?"
+  },
+  {
+   "file": "audio/en/i-have-two-cats.mp3",
+   "text": "I have two cats."
+  },
+  {
+   "file": "audio/en/i-have-a-bird.mp3",
+   "text": "I have a bird."
+  },
+  {
+   "file": "audio/en/do-you-like-milk-yes-i-do.mp3",
+   "text": "Do you like milk? – Yes, I do."
+  },
+  {
+   "file": "audio/en/id-like-some-rice.mp3",
+   "text": "I'd like some rice."
+  },
+  {
+   "file": "audio/en/she-has-an-egg.mp3",
+   "text": "She has an egg."
   }
  ],
  "vi": [
