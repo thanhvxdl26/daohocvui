@@ -182,6 +182,29 @@ header h1{margin:0;font-size:24px;line-height:1;flex:1;white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){.hero .mas{display:none}.opt.pic{font-size:52px;min-height:100px}.stop .mas{width:74px;height:74px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* V2: lightweight game HUD */
+header{background:linear-gradient(115deg,#0864ad,#159fe1);box-shadow:0 4px 0 #064d8540;gap:12px}
+header h1{font-weight:800;color:#ffe17a;text-shadow:0 2px #784800}
+.stat{background:#063b7866;border:1px solid #ffffff65;padding:5px 12px}
+.v2shell{max-width:1180px;margin:auto;padding:20px 16px}
+.v2nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.v2nav button{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:10px 16px;font-weight:800}
+.v2nav button:hover{border-color:var(--sky)}
+.v2hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(155deg,#8fe8ff,#159fdb 70%,#087cbe);padding:24px;color:#123952;box-shadow:0 8px 0 #076a9c30}
+.v2hero:before{content:"";position:absolute;inset:30% -10% -50%;background:radial-gradient(ellipse at center,#c5ee84 0 53%,#f5d99a 54% 58%,transparent 59%);pointer-events:none}
+.v2hero>*{position:relative}.v2hello{display:flex;align-items:center;gap:16px;background:#ffffffed;border-radius:20px;padding:14px 20px;max-width:640px}.v2hello p{margin:0}
+.v2zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:28px 0 12px}
+.v2zone{display:grid;justify-items:center;text-align:center;gap:6px;background:#fff9df;color:#163b53;border:3px solid #fff;border-bottom:7px solid #d9a54c;border-radius:22px;padding:18px 10px;box-shadow:0 6px 12px #00456025;transition:transform .15s}
+.v2zone:hover{transform:translateY(-4px)}.v2zone span{font-size:56px;line-height:1.1}.v2zone b{font-size:21px}.v2zone small{font-size:14px}
+.v2pane{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;margin-top:16px}
+.v2exam{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px}
+.v2numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.v2numbers button{border:2px solid var(--line);border-radius:9px;aspect-ratio:1;font-weight:800}.v2numbers .answered{background:#d6f4df;color:#17613d}.v2numbers .current{background:#167ecb;color:#fff}
+.v2clock{font-size:24px;color:var(--cor);font-variant-numeric:tabular-nums;font-weight:800}
+.v2video{width:100%;max-height:440px;background:#102b42;border-radius:16px;display:block}
+.v2review{padding:12px;border-bottom:1px solid var(--line)}.v2light *{animation:none!important;transition:none!important}
+@media(max-width:650px){.v2zones{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v2hero{padding:14px}.v2zone span{font-size:40px}.v2zone b{font-size:17px}.v2exam{grid-template-columns:1fr}.v2hello{padding:10px}.v2hello .mas{width:70px;height:70px}.v2nav button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -349,7 +372,7 @@ function home(){
   let cur=d.findIndex((x,i)=>open(i)&&!done(i));if(cur<0)cur=d.length-1;
   const subNav=`<nav class="lv sub"><button data-sub="en" class="${S.sub!=='math'?'on':''}">Tiếng Anh</button><button data-sub="math" class="${S.sub==='math'?'on':''}">Toán</button></nav>`;
   if(S.sub==='math'){
-    $('#app').innerHTML=subNav+`<nav class="lv">${['m','1','2','3'].map(id=>`<button data-lv="${id}" class="${id===S.lv?'on':''}">${LV[id].n}</button>`).join('')}</nav><section class="band hero">${mascot}<div><h2>Cùng học Toán nào!</h2><p>Mỗi chủ đề có 3 mức: Cơ bản, Vận dụng, Nâng cao. Đề mới mỗi lần làm, sai có lời giải và được làm lại.</p>${S.lv==='m'||S.lv==='1'?'<p class="note">Câu hỏi được đọc to bằng tiếng Việt nếu máy có giọng đọc tiếng Việt.</p>':''}</div></section>`+tHome()+FOOT;
+    $('#app').innerHTML='<div class="v2shell">'+v2nav()+'</div>'+subNav+`<nav class="lv">${['m','1','2','3'].map(id=>`<button data-lv="${id}" class="${id===S.lv?'on':''}">${LV[id].n}</button>`).join('')}</nav><section class="band hero">${mascot}<div><h2>Cùng học Toán nào!</h2><p>Mỗi chủ đề có 3 mức: Cơ bản, Vận dụng, Nâng cao. Đề mới mỗi lần làm, sai có lời giải và được làm lại.</p>${S.lv==='m'||S.lv==='1'?'<p class="note">Câu hỏi được đọc to bằng tiếng Việt nếu máy có giọng đọc tiếng Việt.</p>':''}</div></section>`+tHome()+FOOT;
     scrollTo(0,0);return;
   }
   $('#app').innerHTML=subNav+`<nav class="lv">${['m','1','2','3'].map(id=>[id,LV[id]]).map(([id,v])=>`<button data-lv="${id}" class="${id===S.lv?'on':''}">${v.n}</button>`).join('')}</nav>
@@ -691,7 +714,7 @@ const PARENT=`<details class="parent"><summary>Dành cho ba mẹ</summary>
 <p class="note">Hình minh họa và giọng đọc được tạo bằng công cụ AI.</p></details>`;
 const FOOT=`<footer class="foot2">Đảo Học Vui – by Thành</footer>`;
 /* ===== Hồ sơ từng bé + bảng xếp hạng trong nhà ===== */
-function pick(id){P.cur=id;P.del=null;saveP();S=loadS(id);top();home()}
+function pick(id){P.cur=id;P.del=null;saveP();S=loadS(id);top();v2hub()}
 function board(rows){
   const r=rows.slice().sort((a,b)=>b.s[BT]-a.s[BT]||b.s.xp-a.s.xp);
   return `<section class="board"><h3 style="margin:0">Bảng xếp hạng</h3><nav class="lv" style="justify-content:flex-start;padding:8px 0 0"><button data-bt="wx" class="${BT==='wx'?'on':''}">Tuần này</button><button data-bt="xp" class="${BT==='xp'?'on':''}">Tất cả</button></nav>
@@ -763,8 +786,31 @@ $('#app').addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&L){const b=$('#nx')||$('#chk');if(b&&!b.disabled&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();b.click()}}});
-$('#who').addEventListener('click',()=>prof());
-top();if(me())home();else{P.cur=null;prof()}
+$('#who').addEventListener('click',()=>{if(V2E&&!confirm('Thoát bài thi chưa nộp?'))return;v2stop();prof()});
+
+/* V2 hub and timed assessment, preserving existing profile data */
+let V2E=null,V2T=null,V2V=0;
+const v2stop=()=>{clearInterval(V2T);V2T=null;V2E=null};
+const v2nav=()=>'<nav class="v2nav" aria-label="Khu vực học"><button data-v2="hub">🏝️ Trang chủ</button><button data-v2="math">🔢 Toán</button><button data-v2="en">📚 Tiếng Anh</button><button data-v2="video">🎬 Video</button><button data-v2="exam">🏆 Luyện thi</button><button data-v2="parent">📊 Tiến độ</button><button data-v2="light">⚙️ Đồ họa</button></nav>';
+const v2wrap=x=>'<div class="v2shell">'+v2nav()+x+'</div>';
+function v2hub(){reset();v2stop();const m=me();if(!m)return prof();$('#app').innerHTML=v2wrap('<section class="v2hero"><div class="v2hello">'+mascot+'<div><h2>Chào '+esc(m.name)+'!</h2><p>Hôm nay mình khám phá đảo nào cùng Bin nhé!</p></div></div><div class="v2zones">'+[['math','🏫','Học viện Toán','Thử thách theo lớp'],['en','🏰','Đảo Tiếng Anh','Nghe, đọc và chơi'],['video','🎬','Rạp phim','Xem và trả lời'],['exam','🏆','Đấu trường','Đề thi có đồng hồ'],['parent','📊','Nhà của bé','Xem thành tích'],['light','⚙️','Cài đặt','Chế độ đồ họa nhẹ']].map(x=>'<button class="v2zone" data-v2="'+x[0]+'"><span>'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></button>').join('')+'</div></section><section class="v2pane"><h3 style="margin:0">Hành trình của bé</h3><p>'+S.xp+' XP · '+starsOf(S)+' sao · '+S.streak+' ngày học liên tiếp</p><button class="go" data-v2="'+(S.sub==='math'?'math':'en')+'">Tiếp tục học</button></section>'+FOOT);scrollTo(0,0)}
+function v2video(){reset();v2stop();V2V=0;$('#app').innerHTML=v2wrap('<h2>Rạp phim của Bin</h2><section class="v2pane"><h3 style="margin:0">Tiếng Anh lớp 1 · Đồ chơi</h3><video id="v2movie" class="v2video" controls playsinline preload="none" poster="video/toys-bin-poster.webp" src="video/toys-bin.mp4"></video><p>Xem Bin giới thiệu bài học, sau đó thử nhận biết từ vựng.</p><button class="go" data-v2="vq">Bắt đầu câu hỏi</button></section>');scrollTo(0,0)}
+const V2Q=[['Từ nào có nghĩa là quả bóng?',['ball','kite','doll','car'],0],['Từ nào có nghĩa là ô tô đồ chơi?',['robot','car','ball','doll'],1],['Từ nào có nghĩa là con diều?',['doll','car','kite','robot'],2]];
+function v2vq(){const q=V2Q[V2V];$('#app').innerHTML=v2wrap('<section class="v2pane"><h2>Câu '+(V2V+1)+' / '+V2Q.length+'</h2><p>'+q[0]+'</p><div class="opts">'+q[1].map((a,i)=>'<button class="opt" data-v2="va" data-n="'+i+'">'+a+'</button>').join('')+'</div><p id="v2feedback" aria-live="polite"></p></section>')}
+function v2setup(){reset();v2stop();$('#app').innerHTML=v2wrap('<h2>Đấu trường trí tuệ</h2><section class="v2pane"><h3 style="margin:0">Thi thử Toán</h3><p>20 câu · 20 phút · xem lời giải sau khi nộp bài</p><nav class="lv">'+['m','1','2','3'].map(id=>'<button data-v2="grade" data-n="'+id+'" class="'+(S.lv===id?'on':'')+'">'+LV[id].n+'</button>').join('')+'</nav><button class="go" data-v2="start">Bắt đầu thi</button><p class="note">Đề tự sinh theo nội dung Toán hiện có, không phải đề thi chính thức.</p></section>');scrollTo(0,0)}
+function v2start(){reset();v2stop();const topics=MT[S.lv],q=[];for(let i=0;i<20;i++){const g=topics[i%topics.length][2];let x=null;for(let j=0;j<12;j++){const y=g(Math.floor(i/topics.length)%3);if(y&&y.a>=0&&y.a<y.o.length){x=y;break}}if(x)q.push(x)}if(!q.length)return v2setup();V2E={q,a:Array(q.length).fill(-1),i:0,end:Date.now()+1200000,profile:P.cur};v2show();V2T=setInterval(v2tick,250)}
+function v2tick(){if(!V2E)return;const sec=Math.max(0,Math.ceil((V2E.end-Date.now())/1000)),el=$('#v2time');if(el)el.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(!sec)v2finish()}
+function v2show(){const e=V2E,x=e.q[e.i];$('#app').innerHTML=v2wrap('<div class="v2exam"><section class="v2pane"><p>Câu '+(e.i+1)+' / '+e.q.length+'</p><h2>'+esc(x.q)+'</h2>'+x.pic+'<div class="opts">'+x.o.map((o,j)=>'<button class="opt '+(e.a[e.i]===j?'on':'')+'" data-v2="ans" data-n="'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="row"><button class="go alt" data-v2="prev" '+(e.i===0?'disabled':'')+'>Câu trước</button><button class="go alt" data-v2="next" '+(e.i===e.q.length-1?'disabled':'')+'>Câu sau</button></div></section><aside class="v2pane"><div class="v2clock" id="v2time"></div><p>Đã làm '+e.a.filter(a=>a>=0).length+'/'+e.q.length+'</p><div class="v2numbers">'+e.q.map((_,i)=>'<button data-v2="jump" data-n="'+i+'" class="'+(e.i===i?'current ': '')+(e.a[i]>=0?'answered':'')+'">'+(i+1)+'</button>').join('')+'</div><button style="margin-top:16px" class="go" data-v2="submit">Nộp bài</button></aside></div>');v2tick()}
+function v2finish(){if(!V2E)return;const e=V2E;v2stop();if(e.profile!==P.cur)return v2hub();const score=e.q.filter((q,i)=>q.a===e.a[i]).length;const k='V2EXAM:'+P.cur;try{const h=JSON.parse(localStorage.getItem(k)||'[]');h.push({date:Date.now(),grade:S.lv,score,total:e.q.length});localStorage.setItem(k,JSON.stringify(h.slice(-100)))}catch(_){}addXP(score*10);bump();save();top();$('#app').innerHTML=v2wrap('<section class="v2pane end">'+binPose('jump')+'<h2>Hoàn thành bài thi!</h2><p class="score">'+score+'/'+e.q.length+'</p><p>+'+score*10+' XP</p><button class="go" data-v2="exam">Làm đề mới</button></section><section class="v2pane"><h3>Ôn lại câu chưa đúng</h3>'+ (e.q.map((q,i)=>q.a===e.a[i]?'':'<div class="v2review"><b>Câu '+(i+1)+': '+esc(q.q)+'</b><br>'+q.pic+'Bé chọn: '+(e.a[i]<0?'Chưa trả lời':esc(q.o[e.a[i]]))+'<br>Đáp án: '+esc(q.o[q.a])+'<br>'+esc(q.how||'')+'</div>').join('')||'<p>Bé trả lời đúng tất cả!</p>')+'</section>');scrollTo(0,0)}
+function v2parent(){reset();v2stop();let h=[];try{h=JSON.parse(localStorage.getItem('V2EXAM:'+P.cur)||'[]')}catch(_){}$('#app').innerHTML=v2wrap('<h2>Tiến độ của '+esc(me().name)+'</h2><section class="v2pane"><p>'+S.xp+' XP · '+starsOf(S)+' sao · '+S.streak+' ngày liên tiếp</p><h3>Lịch sử thi thử</h3>'+(h.length?h.slice().reverse().map(x=>'<div class="v2review">'+new Date(x.date).toLocaleDateString('vi-VN')+' · '+esc(LV[x.grade].n)+' · <b>'+x.score+'/'+x.total+'</b></div>').join(''):'<p>Chưa có bài thi thử.</p>')+'</section>'+PARENT)}
+$('#app').addEventListener('click',e=>{const b=e.target.closest('button[data-v2]');if(!b||b.disabled)return;e.stopImmediatePropagation();const a=b.dataset.v2,n=+b.dataset.n;if(V2E&&['hub','math','en','video','exam','parent','light'].includes(a)&&!confirm('Thoát bài thi chưa nộp?'))return;
+if(a==='hub')return v2hub();if(a==='math'||a==='en'){v2stop();S.sub=a;save();return home()}if(a==='video')return v2video();if(a==='exam')return v2setup();if(a==='parent')return v2parent();if(a==='light'){document.documentElement.classList.toggle('v2light');try{localStorage.setItem('dao-v2-light',document.documentElement.classList.contains('v2light')?'1':'0')}catch(_){}return toast(document.documentElement.classList.contains('v2light')?'Đã bật chế độ nhẹ':'Đã bật hiệu ứng')}
+if(a==='grade'){S.lv=b.dataset.n;save();return v2setup()}if(a==='start')return v2start();if(a==='vq'){const v=$('#v2movie');if(v)v.pause();return v2vq()}if(a==='va'){const q=V2Q[V2V];if(n!==q[2]){$('#v2feedback').textContent='Thử lại nhé!';return}V2V++;if(V2V<V2Q.length)return v2vq();$('#app').innerHTML=v2wrap('<section class="v2pane end">'+binPose('jump')+'<h2>Hoàn thành video luyện tập!</h2><button class="go" data-v2="hub">Về đảo</button></section>');return}
+if(!V2E)return;if(a==='ans')V2E.a[V2E.i]=n;else if(a==='prev')V2E.i--;else if(a==='next')V2E.i++;else if(a==='jump')V2E.i=n;else if(a==='submit'){if(confirm('Nộp bài thi?'))v2finish();return}v2show()
+},true);
+try{if(localStorage.getItem('dao-v2-light')==='1')document.documentElement.classList.add('v2light')}catch(_){}
+
+top();if(me())v2hub();else{P.cur=null;prof()}
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
