@@ -441,7 +441,7 @@ const speak=(t,vi,keep)=>{
   if(keep&&busy()){AQ.push(()=>speak(t,vi));return}
   const src=clip(t,vi);if(!src)return speakTTS(t,vi,keep);
   try{if(!keep){AQ=[];if(TS&&(TS.speaking||TS.pending))TS.cancel();if(AP)AP.pause()}
-    AP=new Audio(src);AP.volume=1;AP.onended=nextQ;AP.play().catch(()=>{speakTTS(t,vi,keep);nextQ()})}catch(e){speakTTS(t,vi,keep)}
+    const me=new Audio(src);AP=me;me.volume=1;me.onended=nextQ;me.play().catch(err=>{if(AP!==me||(err&&err.name==='AbortError'))return;speakTTS(t,vi,keep);nextQ()})}catch(e){speakTTS(t,vi,keep)}
 };
 const say=t=>speak(t);
 const sayVE=(v,e)=>{speak(v,1);speak(e,0,1)};
