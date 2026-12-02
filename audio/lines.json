@@ -1,0 +1,1644 @@
+{
+ "voices": {
+  "en": {
+   "name": "Emma - Bright Kids Educator",
+   "voice_id": "oClOrzqamOXmtcB8iqTj"
+  },
+  "vi": {
+   "name": "Mai - Natural, accurate, bright",
+   "voice_id": "d5HVupAWCwe4e6GvMCAL"
+  }
+ },
+ "en": [
+  {
+   "file": "audio/en/cat.mp3",
+   "text": "cat"
+  },
+  {
+   "file": "audio/en/dog.mp3",
+   "text": "dog"
+  },
+  {
+   "file": "audio/en/fish.mp3",
+   "text": "fish"
+  },
+  {
+   "file": "audio/en/bird.mp3",
+   "text": "bird"
+  },
+  {
+   "file": "audio/en/duck.mp3",
+   "text": "duck"
+  },
+  {
+   "file": "audio/en/cow.mp3",
+   "text": "cow"
+  },
+  {
+   "file": "audio/en/red.mp3",
+   "text": "red"
+  },
+  {
+   "file": "audio/en/blue.mp3",
+   "text": "blue"
+  },
+  {
+   "file": "audio/en/green.mp3",
+   "text": "green"
+  },
+  {
+   "file": "audio/en/yellow.mp3",
+   "text": "yellow"
+  },
+  {
+   "file": "audio/en/purple.mp3",
+   "text": "purple"
+  },
+  {
+   "file": "audio/en/orange.mp3",
+   "text": "orange"
+  },
+  {
+   "file": "audio/en/apple.mp3",
+   "text": "apple"
+  },
+  {
+   "file": "audio/en/banana.mp3",
+   "text": "banana"
+  },
+  {
+   "file": "audio/en/grapes.mp3",
+   "text": "grapes"
+  },
+  {
+   "file": "audio/en/watermelon.mp3",
+   "text": "watermelon"
+  },
+  {
+   "file": "audio/en/mango.mp3",
+   "text": "mango"
+  },
+  {
+   "file": "audio/en/one.mp3",
+   "text": "one"
+  },
+  {
+   "file": "audio/en/two.mp3",
+   "text": "two"
+  },
+  {
+   "file": "audio/en/three.mp3",
+   "text": "three"
+  },
+  {
+   "file": "audio/en/four.mp3",
+   "text": "four"
+  },
+  {
+   "file": "audio/en/five.mp3",
+   "text": "five"
+  },
+  {
+   "file": "audio/en/six.mp3",
+   "text": "six"
+  },
+  {
+   "file": "audio/en/a.mp3",
+   "text": "A"
+  },
+  {
+   "file": "audio/en/b.mp3",
+   "text": "B"
+  },
+  {
+   "file": "audio/en/c.mp3",
+   "text": "C"
+  },
+  {
+   "file": "audio/en/d.mp3",
+   "text": "D"
+  },
+  {
+   "file": "audio/en/e.mp3",
+   "text": "E"
+  },
+  {
+   "file": "audio/en/f.mp3",
+   "text": "F"
+  },
+  {
+   "file": "audio/en/eye.mp3",
+   "text": "eye"
+  },
+  {
+   "file": "audio/en/ear.mp3",
+   "text": "ear"
+  },
+  {
+   "file": "audio/en/nose.mp3",
+   "text": "nose"
+  },
+  {
+   "file": "audio/en/mouth.mp3",
+   "text": "mouth"
+  },
+  {
+   "file": "audio/en/hand.mp3",
+   "text": "hand"
+  },
+  {
+   "file": "audio/en/foot.mp3",
+   "text": "foot"
+  },
+  {
+   "file": "audio/en/ball.mp3",
+   "text": "ball"
+  },
+  {
+   "file": "audio/en/doll.mp3",
+   "text": "doll"
+  },
+  {
+   "file": "audio/en/kite.mp3",
+   "text": "kite"
+  },
+  {
+   "file": "audio/en/car.mp3",
+   "text": "car"
+  },
+  {
+   "file": "audio/en/robot.mp3",
+   "text": "robot"
+  },
+  {
+   "file": "audio/en/teddy-bear.mp3",
+   "text": "teddy bear"
+  },
+  {
+   "file": "audio/en/bag.mp3",
+   "text": "bag"
+  },
+  {
+   "file": "audio/en/book.mp3",
+   "text": "book"
+  },
+  {
+   "file": "audio/en/pen.mp3",
+   "text": "pen"
+  },
+  {
+   "file": "audio/en/pencil.mp3",
+   "text": "pencil"
+  },
+  {
+   "file": "audio/en/chair.mp3",
+   "text": "chair"
+  },
+  {
+   "file": "audio/en/clock.mp3",
+   "text": "clock"
+  },
+  {
+   "file": "audio/en/hen.mp3",
+   "text": "hen"
+  },
+  {
+   "file": "audio/en/pig.mp3",
+   "text": "pig"
+  },
+  {
+   "file": "audio/en/goat.mp3",
+   "text": "goat"
+  },
+  {
+   "file": "audio/en/horse.mp3",
+   "text": "horse"
+  },
+  {
+   "file": "audio/en/sheep.mp3",
+   "text": "sheep"
+  },
+  {
+   "file": "audio/en/sun.mp3",
+   "text": "sun"
+  },
+  {
+   "file": "audio/en/moon.mp3",
+   "text": "moon"
+  },
+  {
+   "file": "audio/en/star.mp3",
+   "text": "star"
+  },
+  {
+   "file": "audio/en/tree.mp3",
+   "text": "tree"
+  },
+  {
+   "file": "audio/en/flower.mp3",
+   "text": "flower"
+  },
+  {
+   "file": "audio/en/rain.mp3",
+   "text": "rain"
+  },
+  {
+   "file": "audio/en/bus.mp3",
+   "text": "bus"
+  },
+  {
+   "file": "audio/en/truck.mp3",
+   "text": "truck"
+  },
+  {
+   "file": "audio/en/bike.mp3",
+   "text": "bike"
+  },
+  {
+   "file": "audio/en/train.mp3",
+   "text": "train"
+  },
+  {
+   "file": "audio/en/boat.mp3",
+   "text": "boat"
+  },
+  {
+   "file": "audio/en/plane.mp3",
+   "text": "plane"
+  },
+  {
+   "file": "audio/en/g.mp3",
+   "text": "G"
+  },
+  {
+   "file": "audio/en/h.mp3",
+   "text": "H"
+  },
+  {
+   "file": "audio/en/i.mp3",
+   "text": "I"
+  },
+  {
+   "file": "audio/en/j.mp3",
+   "text": "J"
+  },
+  {
+   "file": "audio/en/k.mp3",
+   "text": "K"
+  },
+  {
+   "file": "audio/en/l.mp3",
+   "text": "L"
+  },
+  {
+   "file": "audio/en/yo-yo.mp3",
+   "text": "yo-yo"
+  },
+  {
+   "file": "audio/en/drum.mp3",
+   "text": "drum"
+  },
+  {
+   "file": "audio/en/whats-this.mp3",
+   "text": "What's this?"
+  },
+  {
+   "file": "audio/en/its-a-kite.mp3",
+   "text": "It's a kite."
+  },
+  {
+   "file": "audio/en/i-like-my-robot.mp3",
+   "text": "I like my robot."
+  },
+  {
+   "file": "audio/en/whats-this-its-a-kite.mp3",
+   "text": "What's this? It's a kite."
+  },
+  {
+   "file": "audio/en/is-it-a-drum-yes-it-is.mp3",
+   "text": "Is it a drum? Yes, it is."
+  },
+  {
+   "file": "audio/en/cloud.mp3",
+   "text": "cloud"
+  },
+  {
+   "file": "audio/en/wind.mp3",
+   "text": "wind"
+  },
+  {
+   "file": "audio/en/snow.mp3",
+   "text": "snow"
+  },
+  {
+   "file": "audio/en/rainbow.mp3",
+   "text": "rainbow"
+  },
+  {
+   "file": "audio/en/its-sunny-today.mp3",
+   "text": "It's sunny today."
+  },
+  {
+   "file": "audio/en/i-can-see-a-rainbow.mp3",
+   "text": "I can see a rainbow."
+  },
+  {
+   "file": "audio/en/look-at-the-flower.mp3",
+   "text": "Look at the flower."
+  },
+  {
+   "file": "audio/en/its-rainy-today.mp3",
+   "text": "It's rainy today."
+  },
+  {
+   "file": "audio/en/tractor.mp3",
+   "text": "tractor"
+  },
+  {
+   "file": "audio/en/i-can-see-a-horse.mp3",
+   "text": "I can see a horse."
+  },
+  {
+   "file": "audio/en/how-many-hens.mp3",
+   "text": "How many hens?"
+  },
+  {
+   "file": "audio/en/the-pig-is-pink.mp3",
+   "text": "The pig is pink."
+  },
+  {
+   "file": "audio/en/how-many-hens-two.mp3",
+   "text": "How many hens? Two."
+  },
+  {
+   "file": "audio/en/i-can-see-three-ducks.mp3",
+   "text": "I can see three ducks."
+  },
+  {
+   "file": "audio/en/motorbike.mp3",
+   "text": "motorbike"
+  },
+  {
+   "file": "audio/en/i-go-to-school-by-bike.mp3",
+   "text": "I go to school by bike."
+  },
+  {
+   "file": "audio/en/look-at-the-train.mp3",
+   "text": "Look at the train."
+  },
+  {
+   "file": "audio/en/the-bus-is-yellow.mp3",
+   "text": "The bus is yellow."
+  },
+  {
+   "file": "audio/en/i-go-to-school-by-bus.mp3",
+   "text": "I go to school by bus."
+  },
+  {
+   "file": "audio/en/shirt.mp3",
+   "text": "shirt"
+  },
+  {
+   "file": "audio/en/dress.mp3",
+   "text": "dress"
+  },
+  {
+   "file": "audio/en/shoes.mp3",
+   "text": "shoes"
+  },
+  {
+   "file": "audio/en/socks.mp3",
+   "text": "socks"
+  },
+  {
+   "file": "audio/en/jacket.mp3",
+   "text": "jacket"
+  },
+  {
+   "file": "audio/en/jeans.mp3",
+   "text": "jeans"
+  },
+  {
+   "file": "audio/en/cap.mp3",
+   "text": "cap"
+  },
+  {
+   "file": "audio/en/hat.mp3",
+   "text": "hat"
+  },
+  {
+   "file": "audio/en/these-are-my-shoes.mp3",
+   "text": "These are my shoes."
+  },
+  {
+   "file": "audio/en/this-is-my-hat.mp3",
+   "text": "This is my hat."
+  },
+  {
+   "file": "audio/en/my-dress-is-pink.mp3",
+   "text": "My dress is pink."
+  },
+  {
+   "file": "audio/en/cake.mp3",
+   "text": "cake"
+  },
+  {
+   "file": "audio/en/candy.mp3",
+   "text": "candy"
+  },
+  {
+   "file": "audio/en/ice-cream.mp3",
+   "text": "ice cream"
+  },
+  {
+   "file": "audio/en/pizza.mp3",
+   "text": "pizza"
+  },
+  {
+   "file": "audio/en/juice.mp3",
+   "text": "juice"
+  },
+  {
+   "file": "audio/en/noodles.mp3",
+   "text": "noodles"
+  },
+  {
+   "file": "audio/en/cookie.mp3",
+   "text": "cookie"
+  },
+  {
+   "file": "audio/en/sandwich.mp3",
+   "text": "sandwich"
+  },
+  {
+   "file": "audio/en/i-like-ice-cream.mp3",
+   "text": "I like ice cream."
+  },
+  {
+   "file": "audio/en/do-you-like-noodles.mp3",
+   "text": "Do you like noodles?"
+  },
+  {
+   "file": "audio/en/yes-i-do.mp3",
+   "text": "Yes, I do."
+  },
+  {
+   "file": "audio/en/do-you-like-pizza-yes-i-do.mp3",
+   "text": "Do you like pizza? Yes, I do."
+  },
+  {
+   "file": "audio/en/ruler.mp3",
+   "text": "ruler"
+  },
+  {
+   "file": "audio/en/school-bag.mp3",
+   "text": "school bag"
+  },
+  {
+   "file": "audio/en/notebook.mp3",
+   "text": "notebook"
+  },
+  {
+   "file": "audio/en/crayon.mp3",
+   "text": "crayon"
+  },
+  {
+   "file": "audio/en/scissors.mp3",
+   "text": "scissors"
+  },
+  {
+   "file": "audio/en/this-is-my-pencil.mp3",
+   "text": "This is my pencil."
+  },
+  {
+   "file": "audio/en/is-that-your-book.mp3",
+   "text": "Is that your book?"
+  },
+  {
+   "file": "audio/en/no-it-isnt.mp3",
+   "text": "No, it isn't."
+  },
+  {
+   "file": "audio/en/that-is-my-book.mp3",
+   "text": "That is my book."
+  },
+  {
+   "file": "audio/en/is-this-your-ruler-yes-it-is.mp3",
+   "text": "Is this your ruler? Yes, it is."
+  },
+  {
+   "file": "audio/en/black.mp3",
+   "text": "black"
+  },
+  {
+   "file": "audio/en/white.mp3",
+   "text": "white"
+  },
+  {
+   "file": "audio/en/what-colour-is-it.mp3",
+   "text": "What colour is it?"
+  },
+  {
+   "file": "audio/en/its-purple.mp3",
+   "text": "It's purple."
+  },
+  {
+   "file": "audio/en/theyre-orange.mp3",
+   "text": "They're orange."
+  },
+  {
+   "file": "audio/en/what-colour-is-it-its-red.mp3",
+   "text": "What colour is it? It's red."
+  },
+  {
+   "file": "audio/en/what-colour-are-they-theyre-blue.mp3",
+   "text": "What colour are they? They're blue."
+  },
+  {
+   "file": "audio/en/leg.mp3",
+   "text": "leg"
+  },
+  {
+   "file": "audio/en/tooth.mp3",
+   "text": "tooth"
+  },
+  {
+   "file": "audio/en/these-are-my-eyes.mp3",
+   "text": "These are my eyes."
+  },
+  {
+   "file": "audio/en/touch-your-nose.mp3",
+   "text": "Touch your nose."
+  },
+  {
+   "file": "audio/en/this-is-my-mouth.mp3",
+   "text": "This is my mouth."
+  },
+  {
+   "file": "audio/en/this-is-my-nose.mp3",
+   "text": "This is my nose."
+  },
+  {
+   "file": "audio/en/one-foot-two-feet.mp3",
+   "text": "One foot, two feet."
+  },
+  {
+   "file": "audio/en/father.mp3",
+   "text": "father"
+  },
+  {
+   "file": "audio/en/mother.mp3",
+   "text": "mother"
+  },
+  {
+   "file": "audio/en/brother.mp3",
+   "text": "brother"
+  },
+  {
+   "file": "audio/en/sister.mp3",
+   "text": "sister"
+  },
+  {
+   "file": "audio/en/grandfather.mp3",
+   "text": "grandfather"
+  },
+  {
+   "file": "audio/en/grandmother.mp3",
+   "text": "grandmother"
+  },
+  {
+   "file": "audio/en/baby.mp3",
+   "text": "baby"
+  },
+  {
+   "file": "audio/en/family.mp3",
+   "text": "family"
+  },
+  {
+   "file": "audio/en/whos-that.mp3",
+   "text": "Who's that?"
+  },
+  {
+   "file": "audio/en/hes-my-father.mp3",
+   "text": "He's my father."
+  },
+  {
+   "file": "audio/en/shes-my-sister.mp3",
+   "text": "She's my sister."
+  },
+  {
+   "file": "audio/en/whos-that-hes-my-father.mp3",
+   "text": "Who's that? He's my father."
+  },
+  {
+   "file": "audio/en/whos-that-shes-my-sister.mp3",
+   "text": "Who's that? She's my sister."
+  },
+  {
+   "file": "audio/en/rabbit.mp3",
+   "text": "rabbit"
+  },
+  {
+   "file": "audio/en/parrot.mp3",
+   "text": "parrot"
+  },
+  {
+   "file": "audio/en/tortoise.mp3",
+   "text": "tortoise"
+  },
+  {
+   "file": "audio/en/goldfish.mp3",
+   "text": "goldfish"
+  },
+  {
+   "file": "audio/en/do-you-have-a-cat.mp3",
+   "text": "Do you have a cat?"
+  },
+  {
+   "file": "audio/en/i-have-two-dogs.mp3",
+   "text": "I have two dogs."
+  },
+  {
+   "file": "audio/en/do-you-have-a-cat-yes-i-do.mp3",
+   "text": "Do you have a cat? Yes, I do."
+  },
+  {
+   "file": "audio/en/do-you-have-a-bird-no-i-dont.mp3",
+   "text": "Do you have a bird? No, I don't."
+  },
+  {
+   "file": "audio/en/bread.mp3",
+   "text": "bread"
+  },
+  {
+   "file": "audio/en/milk.mp3",
+   "text": "milk"
+  },
+  {
+   "file": "audio/en/rice.mp3",
+   "text": "rice"
+  },
+  {
+   "file": "audio/en/egg.mp3",
+   "text": "egg"
+  },
+  {
+   "file": "audio/en/water.mp3",
+   "text": "water"
+  },
+  {
+   "file": "audio/en/chicken.mp3",
+   "text": "chicken"
+  },
+  {
+   "file": "audio/en/i-like-bread.mp3",
+   "text": "I like bread."
+  },
+  {
+   "file": "audio/en/i-have-an-egg.mp3",
+   "text": "I have an egg."
+  },
+  {
+   "file": "audio/en/id-like-some-milk.mp3",
+   "text": "I'd like some milk."
+  },
+  {
+   "file": "audio/en/i-have-an-apple.mp3",
+   "text": "I have an apple."
+  },
+  {
+   "file": "audio/en/i-have-a-banana.mp3",
+   "text": "I have a banana."
+  }
+ ],
+ "vi": [
+  {
+   "file": "audio/vi/con-meo-1duzsx.mp3",
+   "text": "con mèo"
+  },
+  {
+   "file": "audio/vi/con-cho-eue6a3.mp3",
+   "text": "con chó"
+  },
+  {
+   "file": "audio/vi/con-ca-1x547bp.mp3",
+   "text": "con cá"
+  },
+  {
+   "file": "audio/vi/con-chim-pg71t8.mp3",
+   "text": "con chim"
+  },
+  {
+   "file": "audio/vi/con-vit-1l909zu.mp3",
+   "text": "con vịt"
+  },
+  {
+   "file": "audio/vi/con-bo-1un8pz5.mp3",
+   "text": "con bò"
+  },
+  {
+   "file": "audio/vi/mau-do-6q8yi1.mp3",
+   "text": "màu đỏ"
+  },
+  {
+   "file": "audio/vi/mau-xanh-duong-1igemeg.mp3",
+   "text": "màu xanh dương"
+  },
+  {
+   "file": "audio/vi/mau-xanh-la-1wk5zgj.mp3",
+   "text": "màu xanh lá"
+  },
+  {
+   "file": "audio/vi/mau-vang-3lekiw.mp3",
+   "text": "màu vàng"
+  },
+  {
+   "file": "audio/vi/mau-tim-1fgbp51.mp3",
+   "text": "màu tím"
+  },
+  {
+   "file": "audio/vi/mau-cam-28f8wc.mp3",
+   "text": "màu cam"
+  },
+  {
+   "file": "audio/vi/qua-tao-c0edls.mp3",
+   "text": "quả táo"
+  },
+  {
+   "file": "audio/vi/qua-chuoi-vhchaw.mp3",
+   "text": "quả chuối"
+  },
+  {
+   "file": "audio/vi/qua-cam-36lsvb.mp3",
+   "text": "quả cam"
+  },
+  {
+   "file": "audio/vi/chum-nho-7gf9yb.mp3",
+   "text": "chùm nho"
+  },
+  {
+   "file": "audio/vi/dua-hau-tqlgem.mp3",
+   "text": "dưa hấu"
+  },
+  {
+   "file": "audio/vi/qua-xoai-1swanay.mp3",
+   "text": "quả xoài"
+  },
+  {
+   "file": "audio/vi/so-1-436xke.mp3",
+   "text": "số 1"
+  },
+  {
+   "file": "audio/vi/so-2-3t7bvf.mp3",
+   "text": "số 2"
+  },
+  {
+   "file": "audio/vi/so-3-3j7q6g.mp3",
+   "text": "số 3"
+  },
+  {
+   "file": "audio/vi/so-4-5h4y19.mp3",
+   "text": "số 4"
+  },
+  {
+   "file": "audio/vi/so-5-575cca.mp3",
+   "text": "số 5"
+  },
+  {
+   "file": "audio/vi/so-6-4x5qnb.mp3",
+   "text": "số 6"
+  },
+  {
+   "file": "audio/vi/chu-a-1oixjjs.mp3",
+   "text": "chữ A"
+  },
+  {
+   "file": "audio/vi/chu-b-1pcwcmp.mp3",
+   "text": "chữ B"
+  },
+  {
+   "file": "audio/vi/chu-c-1p2wqxq.mp3",
+   "text": "chữ C"
+  },
+  {
+   "file": "audio/vi/chu-d-1pwvk0n.mp3",
+   "text": "chữ D"
+  },
+  {
+   "file": "audio/vi/chu-e-1pmvybo.mp3",
+   "text": "chữ E"
+  },
+  {
+   "file": "audio/vi/chu-f-1qgurel.mp3",
+   "text": "chữ F"
+  },
+  {
+   "file": "audio/vi/con-mat-1bfche7.mp3",
+   "text": "con mắt"
+  },
+  {
+   "file": "audio/vi/cai-tai-4fikdm.mp3",
+   "text": "cái tai"
+  },
+  {
+   "file": "audio/vi/cai-mui-ddfg95.mp3",
+   "text": "cái mũi"
+  },
+  {
+   "file": "audio/vi/cai-mieng-u18pwk.mp3",
+   "text": "cái miệng"
+  },
+  {
+   "file": "audio/vi/ban-tay-1ps7s75.mp3",
+   "text": "bàn tay"
+  },
+  {
+   "file": "audio/vi/ban-chan-4dtube.mp3",
+   "text": "bàn chân"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-con-ca-1wid5wb.mp3",
+   "text": "Có bao nhiêu con cá"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-con-bo-rua-1yfc4yy.mp3",
+   "text": "Có bao nhiêu con bọ rùa"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-qua-bong-bay-3h9mt2.mp3",
+   "text": "Có bao nhiêu quả bóng bay"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-qua-tao-4j5doq.mp3",
+   "text": "Có bao nhiêu quả táo"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-bong-hoa-159ffui.mp3",
+   "text": "Có bao nhiêu bông hoa"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-chiec-o-to-eftvfn.mp3",
+   "text": "Có bao nhiêu chiếc ô tô"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-chu-ga-con-1jx8e9h.mp3",
+   "text": "Có bao nhiêu chú gà con"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-ngoi-sao-okm4fe.mp3",
+   "text": "Có bao nhiêu ngôi sao"
+  },
+  {
+   "file": "audio/vi/dem-so-hinh-o-ca-hai-nhom-12vtbyw.mp3",
+   "text": "Đếm số hình ở cả hai nhóm."
+  },
+  {
+   "file": "audio/vi/nhom-nao-nhieu-hon-1222dlo.mp3",
+   "text": "Nhóm nào nhiều hơn"
+  },
+  {
+   "file": "audio/vi/hai-nhom-co-bang-nhau-khong-1653x55.mp3",
+   "text": "Hai nhóm có bằng nhau không"
+  },
+  {
+   "file": "audio/vi/nhom-nao-it-hon-1hdc5by.mp3",
+   "text": "Nhóm nào ít hơn"
+  },
+  {
+   "file": "audio/vi/hai-nhom-chenh-nhau-bao-nhieu-hinh-1nhi13w.mp3",
+   "text": "Hai nhóm chênh nhau bao nhiêu hình"
+  },
+  {
+   "file": "audio/vi/them-bao-nhieu-hinh-vao-nhom-it-hon-de-b-14b4cp3.mp3",
+   "text": "Thêm bao nhiêu hình vào nhóm ít hơn để bằng nhau"
+  },
+  {
+   "file": "audio/vi/nhom-nhieu-hon-co-bao-nhieu-hinh-yiulw9.mp3",
+   "text": "Nhóm nhiều hơn có bao nhiêu hình"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-hinh-vuong-goa7x.mp3",
+   "text": "Có bao nhiêu hình vuông"
+  },
+  {
+   "file": "audio/vi/hinh-nao-co-dang-nhu-hinh-ben-duoi-1c0qi14.mp3",
+   "text": "Hình nào có dạng như hình bên dưới"
+  },
+  {
+   "file": "audio/vi/day-la-hinh-gi-1pbvxp3.mp3",
+   "text": "Đây là hình gì"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-hinh-chu-nhat-f0jdi0.mp3",
+   "text": "Có bao nhiêu hình chữ nhật"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-hinh-tam-giac-av6vx5.mp3",
+   "text": "Có bao nhiêu hình tam giác"
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-hinh-tron-13979ex.mp3",
+   "text": "Có bao nhiêu hình tròn"
+  },
+  {
+   "file": "audio/vi/hinh-nao-khong-co-canh-thang-1bldzd0.mp3",
+   "text": "Hình nào không có cạnh thẳng"
+  },
+  {
+   "file": "audio/vi/do-vat-nao-thuong-co-mat-dang-hinh-tron-nk74hy.mp3",
+   "text": "Đồ vật nào thường có mặt dạng hình tròn"
+  },
+  {
+   "file": "audio/vi/hinh-nay-co-may-canh-thang-o5sfyz.mp3",
+   "text": "Hình này có mấy cạnh thẳng"
+  },
+  {
+   "file": "audio/vi/gop-hai-nhom-co-tat-ca-may-hinh-in85ab.mp3",
+   "text": "Gộp hai nhóm có tất cả mấy hình"
+  },
+  {
+   "file": "audio/vi/hinh-nao-con-thieu-sneuny.mp3",
+   "text": "Hình nào còn thiếu"
+  },
+  {
+   "file": "audio/vi/hinh-tiep-theo-la-gi-1k0e6uk.mp3",
+   "text": "Hình tiếp theo là gì"
+  },
+  {
+   "file": "audio/vi/hinh-o-ben-phai-la-gi-1oo5zrr.mp3",
+   "text": "Hình ở bên phải là gì"
+  },
+  {
+   "file": "audio/vi/hinh-o-ben-trai-la-gi-5y3dhz.mp3",
+   "text": "Hình ở bên trái là gì"
+  },
+  {
+   "file": "audio/vi/hinh-o-giua-la-gi-qau6vp.mp3",
+   "text": "Hình ở giữa là gì"
+  },
+  {
+   "file": "audio/vi/hinh-nao-dai-hon-9rhx7k.mp3",
+   "text": "Hình nào dài hơn"
+  },
+  {
+   "file": "audio/vi/hinh-nao-lon-nhat-1erkunc.mp3",
+   "text": "Hình nào lớn nhất"
+  },
+  {
+   "file": "audio/vi/vat-nao-la-con-vat-3zy4ka.mp3",
+   "text": "Vật nào là con vật"
+  },
+  {
+   "file": "audio/vi/hinh-nao-khac-cac-hinh-con-lai-1en0pan.mp3",
+   "text": "Hình nào khác các hình còn lại"
+  },
+  {
+   "file": "audio/vi/hinh-nao-cung-loai-voi-gc7apy.mp3",
+   "text": "Hình nào cùng loại với 🍎"
+  },
+  {
+   "file": "audio/vi/vat-nao-dung-de-di-lai-156m9dp.mp3",
+   "text": "Vật nào dùng để đi lại"
+  },
+  {
+   "file": "audio/vi/qua-bong-ymvu1g.mp3",
+   "text": "quả bóng"
+  },
+  {
+   "file": "audio/vi/bup-be-6fgypp.mp3",
+   "text": "búp bê"
+  },
+  {
+   "file": "audio/vi/con-dieu-1eizwb8.mp3",
+   "text": "con diều"
+  },
+  {
+   "file": "audio/vi/o-to-do-choi-17c9n2k.mp3",
+   "text": "ô tô đồ chơi"
+  },
+  {
+   "file": "audio/vi/ro-bot-mncfy5.mp3",
+   "text": "rô-bốt"
+  },
+  {
+   "file": "audio/vi/gau-bong-146mi75.mp3",
+   "text": "gấu bông"
+  },
+  {
+   "file": "audio/vi/cai-cap-1nirmum.mp3",
+   "text": "cái cặp"
+  },
+  {
+   "file": "audio/vi/quyen-sach-aymgeu.mp3",
+   "text": "quyển sách"
+  },
+  {
+   "file": "audio/vi/but-muc-v071d0.mp3",
+   "text": "bút mực"
+  },
+  {
+   "file": "audio/vi/but-chi-1ls4jua.mp3",
+   "text": "bút chì"
+  },
+  {
+   "file": "audio/vi/cai-ghe-mo7z6g.mp3",
+   "text": "cái ghế"
+  },
+  {
+   "file": "audio/vi/dong-ho-14ste6b.mp3",
+   "text": "đồng hồ"
+  },
+  {
+   "file": "audio/vi/ga-mai-1cxzdwr.mp3",
+   "text": "gà mái"
+  },
+  {
+   "file": "audio/vi/con-lon-xeszq.mp3",
+   "text": "con lợn"
+  },
+  {
+   "file": "audio/vi/con-de-1q7pt33.mp3",
+   "text": "con dê"
+  },
+  {
+   "file": "audio/vi/con-ngua-nwwno.mp3",
+   "text": "con ngựa"
+  },
+  {
+   "file": "audio/vi/con-cuu-1g1whrq.mp3",
+   "text": "con cừu"
+  },
+  {
+   "file": "audio/vi/mat-troi-ppuqt1.mp3",
+   "text": "mặt trời"
+  },
+  {
+   "file": "audio/vi/mat-trang-1a6a4df.mp3",
+   "text": "mặt trăng"
+  },
+  {
+   "file": "audio/vi/ngoi-sao-a71jyc.mp3",
+   "text": "ngôi sao"
+  },
+  {
+   "file": "audio/vi/cai-cay-1osw3ns.mp3",
+   "text": "cái cây"
+  },
+  {
+   "file": "audio/vi/bong-hoa-u106i4.mp3",
+   "text": "bông hoa"
+  },
+  {
+   "file": "audio/vi/con-mua-mr9nmx.mp3",
+   "text": "cơn mưa"
+  },
+  {
+   "file": "audio/vi/xe-buyt-bkttue.mp3",
+   "text": "xe buýt"
+  },
+  {
+   "file": "audio/vi/xe-tai-jhhw8u.mp3",
+   "text": "xe tải"
+  },
+  {
+   "file": "audio/vi/xe-dap-1xrxtwo.mp3",
+   "text": "xe đạp"
+  },
+  {
+   "file": "audio/vi/tau-hoa-103cfe0.mp3",
+   "text": "tàu hỏa"
+  },
+  {
+   "file": "audio/vi/con-thuyen-1af53nk.mp3",
+   "text": "con thuyền"
+  },
+  {
+   "file": "audio/vi/may-bay-1tsxa3y.mp3",
+   "text": "máy bay"
+  },
+  {
+   "file": "audio/vi/chu-g-1q6v5pm.mp3",
+   "text": "chữ G"
+  },
+  {
+   "file": "audio/vi/chu-h-1ml0boz.mp3",
+   "text": "chữ H"
+  },
+  {
+   "file": "audio/vi/chu-i-1mb0q00.mp3",
+   "text": "chữ I"
+  },
+  {
+   "file": "audio/vi/chu-j-1n4zj2x.mp3",
+   "text": "chữ J"
+  },
+  {
+   "file": "audio/vi/chu-k-1muzxdy.mp3",
+   "text": "chữ K"
+  },
+  {
+   "file": "audio/vi/chu-l-1noyqgv.mp3",
+   "text": "chữ L"
+  },
+  {
+   "file": "audio/vi/so-nao-lon-nhat-p6mssq.mp3",
+   "text": "Số nào lớn nhất"
+  },
+  {
+   "file": "audio/vi/dong-ho-chi-may-gio-wduqm4.mp3",
+   "text": "Đồng hồ chỉ mấy giờ"
+  },
+  {
+   "file": "audio/vi/mot-gio-co-bao-nhieu-phut-suc8co.mp3",
+   "text": "Một giờ có bao nhiêu phút"
+  },
+  {
+   "file": "audio/vi/o-to-16jv0jd.mp3",
+   "text": "ô tô"
+  },
+  {
+   "file": "audio/vi/con-quay-yo-yo-tndb2i.mp3",
+   "text": "con quay yo-yo"
+  },
+  {
+   "file": "audio/vi/cai-trong-ldxjbi.mp3",
+   "text": "cái trống"
+  },
+  {
+   "file": "audio/vi/day-la-gi-56i9me.mp3",
+   "text": "Đây là gì?"
+  },
+  {
+   "file": "audio/vi/do-la-con-dieu-ygm7h1.mp3",
+   "text": "Đó là con diều."
+  },
+  {
+   "file": "audio/vi/to-thich-con-ro-bot-cua-to-3m725g.mp3",
+   "text": "Tớ thích con rô-bốt của tớ."
+  },
+  {
+   "file": "audio/vi/dam-may-1uvxl44.mp3",
+   "text": "đám mây"
+  },
+  {
+   "file": "audio/vi/gio-1o96uve.mp3",
+   "text": "gió"
+  },
+  {
+   "file": "audio/vi/tuyet-16tsu96.mp3",
+   "text": "tuyết"
+  },
+  {
+   "file": "audio/vi/cau-vong-6p2hxe.mp3",
+   "text": "cầu vồng"
+  },
+  {
+   "file": "audio/vi/hom-nay-troi-nang-18637ha.mp3",
+   "text": "Hôm nay trời nắng."
+  },
+  {
+   "file": "audio/vi/to-nhin-thay-cau-vong-uysun1.mp3",
+   "text": "Tớ nhìn thấy cầu vồng."
+  },
+  {
+   "file": "audio/vi/nhin-bong-hoa-kia-1tlqbwy.mp3",
+   "text": "Nhìn bông hoa kìa."
+  },
+  {
+   "file": "audio/vi/may-keo-1mrl1x7.mp3",
+   "text": "máy kéo"
+  },
+  {
+   "file": "audio/vi/to-nhin-thay-mot-con-ngua-1xpyztt.mp3",
+   "text": "Tớ nhìn thấy một con ngựa."
+  },
+  {
+   "file": "audio/vi/co-bao-nhieu-con-ga-mai-c2rv5q.mp3",
+   "text": "Có bao nhiêu con gà mái?"
+  },
+  {
+   "file": "audio/vi/con-lon-mau-hong-1d1i24e.mp3",
+   "text": "Con lợn màu hồng."
+  },
+  {
+   "file": "audio/vi/xe-may-1o5rynb.mp3",
+   "text": "xe máy"
+  },
+  {
+   "file": "audio/vi/to-di-hoc-bang-xe-dap-1tqfgzd.mp3",
+   "text": "Tớ đi học bằng xe đạp."
+  },
+  {
+   "file": "audio/vi/nhin-doan-tau-kia-1ha1knm.mp3",
+   "text": "Nhìn đoàn tàu kìa."
+  },
+  {
+   "file": "audio/vi/xe-buyt-mau-vang-h2y3zz.mp3",
+   "text": "Xe buýt màu vàng."
+  },
+  {
+   "file": "audio/vi/ao-so-mi-1s9xn7b.mp3",
+   "text": "áo sơ mi"
+  },
+  {
+   "file": "audio/vi/cai-vay-1unr3og.mp3",
+   "text": "cái váy"
+  },
+  {
+   "file": "audio/vi/doi-giay-1qys45y.mp3",
+   "text": "đôi giày"
+  },
+  {
+   "file": "audio/vi/doi-tat-83u0sm.mp3",
+   "text": "đôi tất"
+  },
+  {
+   "file": "audio/vi/ao-khoac-1nvqm3h.mp3",
+   "text": "áo khoác"
+  },
+  {
+   "file": "audio/vi/quan-bo-1v180a6.mp3",
+   "text": "quần bò"
+  },
+  {
+   "file": "audio/vi/mu-luoi-trai-83z7d9.mp3",
+   "text": "mũ lưỡi trai"
+  },
+  {
+   "file": "audio/vi/mu-rong-vanh-ij3pgd.mp3",
+   "text": "mũ rộng vành"
+  },
+  {
+   "file": "audio/vi/day-la-doi-giay-cua-to-xuo7fd.mp3",
+   "text": "Đây là đôi giày của tớ."
+  },
+  {
+   "file": "audio/vi/day-la-cai-mu-cua-to-pymhzx.mp3",
+   "text": "Đây là cái mũ của tớ."
+  },
+  {
+   "file": "audio/vi/vay-cua-to-mau-hong-ogvp4b.mp3",
+   "text": "Váy của tớ màu hồng."
+  },
+  {
+   "file": "audio/vi/banh-ngot-14nt9xw.mp3",
+   "text": "bánh ngọt"
+  },
+  {
+   "file": "audio/vi/keo-bci27m.mp3",
+   "text": "kẹo"
+  },
+  {
+   "file": "audio/vi/kem-w7jln4.mp3",
+   "text": "kem"
+  },
+  {
+   "file": "audio/vi/banh-pizza-1hwmvoo.mp3",
+   "text": "bánh pizza"
+  },
+  {
+   "file": "audio/vi/nuoc-ep-zs6xm.mp3",
+   "text": "nước ép"
+  },
+  {
+   "file": "audio/vi/mi-1pxbbwc.mp3",
+   "text": "mì"
+  },
+  {
+   "file": "audio/vi/banh-quy-1khen83.mp3",
+   "text": "bánh quy"
+  },
+  {
+   "file": "audio/vi/banh-mi-kep-fzwuer.mp3",
+   "text": "bánh mì kẹp"
+  },
+  {
+   "file": "audio/vi/to-thich-kem-15lw2uf.mp3",
+   "text": "Tớ thích kem."
+  },
+  {
+   "file": "audio/vi/ban-co-thich-mi-khong-1r5bsos.mp3",
+   "text": "Bạn có thích mì không?"
+  },
+  {
+   "file": "audio/vi/co-to-thich-1bp2uyc.mp3",
+   "text": "Có, tớ thích."
+  },
+  {
+   "file": "audio/vi/thuoc-ke-120h3m1.mp3",
+   "text": "thước kẻ"
+  },
+  {
+   "file": "audio/vi/cap-sach-7g6zrg.mp3",
+   "text": "cặp sách"
+  },
+  {
+   "file": "audio/vi/quyen-vo-hivr06.mp3",
+   "text": "quyển vở"
+  },
+  {
+   "file": "audio/vi/but-sap-mau-fmmbv3.mp3",
+   "text": "bút sáp màu"
+  },
+  {
+   "file": "audio/vi/cai-keo-esdew5.mp3",
+   "text": "cái kéo"
+  },
+  {
+   "file": "audio/vi/day-la-but-chi-cua-to-3ig627.mp3",
+   "text": "Đây là bút chì của tớ."
+  },
+  {
+   "file": "audio/vi/kia-co-phai-sach-cua-ban-khong-1078ucs.mp3",
+   "text": "Kia có phải sách của bạn không?"
+  },
+  {
+   "file": "audio/vi/khong-khong-phai-1vyl0en.mp3",
+   "text": "Không, không phải."
+  },
+  {
+   "file": "audio/vi/xanh-duong-1p5fzyg.mp3",
+   "text": "xanh dương"
+  },
+  {
+   "file": "audio/vi/xanh-la-1j02ylf.mp3",
+   "text": "xanh lá"
+  },
+  {
+   "file": "audio/vi/mau-den-4ssz9r.mp3",
+   "text": "màu đen"
+  },
+  {
+   "file": "audio/vi/mau-trang-1k194wr.mp3",
+   "text": "màu trắng"
+  },
+  {
+   "file": "audio/vi/no-mau-gi-4ovis2.mp3",
+   "text": "Nó màu gì?"
+  },
+  {
+   "file": "audio/vi/no-mau-tim-1mx7nre.mp3",
+   "text": "Nó màu tím."
+  },
+  {
+   "file": "audio/vi/chung-mau-cam-18mplca.mp3",
+   "text": "Chúng màu cam."
+  },
+  {
+   "file": "audio/vi/cai-chan-k7sk07.mp3",
+   "text": "cái chân"
+  },
+  {
+   "file": "audio/vi/cai-rang-eg5124.mp3",
+   "text": "cái răng"
+  },
+  {
+   "file": "audio/vi/day-la-doi-mat-cua-to-84sxtm.mp3",
+   "text": "Đây là đôi mắt của tớ."
+  },
+  {
+   "file": "audio/vi/hay-cham-vao-mui-cua-ban-na96ys.mp3",
+   "text": "Hãy chạm vào mũi của bạn."
+  },
+  {
+   "file": "audio/vi/day-la-cai-mieng-cua-to-176oyrp.mp3",
+   "text": "Đây là cái miệng của tớ."
+  },
+  {
+   "file": "audio/vi/bo-1tje2fw.mp3",
+   "text": "bố"
+  },
+  {
+   "file": "audio/vi/me-3dttcj.mp3",
+   "text": "mẹ"
+  },
+  {
+   "file": "audio/vi/anh-em-trai-1kj9zjb.mp3",
+   "text": "anh/em trai"
+  },
+  {
+   "file": "audio/vi/chi-em-gai-chjj7d.mp3",
+   "text": "chị/em gái"
+  },
+  {
+   "file": "audio/vi/ong-iihu5s.mp3",
+   "text": "ông"
+  },
+  {
+   "file": "audio/vi/ba-1ghjh7j.mp3",
+   "text": "bà"
+  },
+  {
+   "file": "audio/vi/em-be-1dlz7f8.mp3",
+   "text": "em bé"
+  },
+  {
+   "file": "audio/vi/gia-dinh-12e21u7.mp3",
+   "text": "gia đình"
+  },
+  {
+   "file": "audio/vi/kia-la-ai-my3yy7.mp3",
+   "text": "Kia là ai?"
+  },
+  {
+   "file": "audio/vi/do-la-bo-to-1gugenk.mp3",
+   "text": "Đó là bố tớ."
+  },
+  {
+   "file": "audio/vi/do-la-chi-gai-to-uyiuua.mp3",
+   "text": "Đó là chị gái tớ."
+  },
+  {
+   "file": "audio/vi/con-tho-16nhcmm.mp3",
+   "text": "con thỏ"
+  },
+  {
+   "file": "audio/vi/con-vet-1fngubk.mp3",
+   "text": "con vẹt"
+  },
+  {
+   "file": "audio/vi/con-rua-dlvrlf.mp3",
+   "text": "con rùa"
+  },
+  {
+   "file": "audio/vi/ca-vang-c1rrnm.mp3",
+   "text": "cá vàng"
+  },
+  {
+   "file": "audio/vi/ban-co-nuoi-meo-khong-grqr4v.mp3",
+   "text": "Bạn có nuôi mèo không?"
+  },
+  {
+   "file": "audio/vi/co-to-co-nuoi-13zzoc8.mp3",
+   "text": "Có, tớ có nuôi."
+  },
+  {
+   "file": "audio/vi/to-co-hai-con-cho-rngyay.mp3",
+   "text": "Tớ có hai con chó."
+  },
+  {
+   "file": "audio/vi/banh-mi-ekdzmn.mp3",
+   "text": "bánh mì"
+  },
+  {
+   "file": "audio/vi/sua-54ppvm.mp3",
+   "text": "sữa"
+  },
+  {
+   "file": "audio/vi/com-1v37l64.mp3",
+   "text": "cơm"
+  },
+  {
+   "file": "audio/vi/qua-trung-1qi5g4u.mp3",
+   "text": "quả trứng"
+  },
+  {
+   "file": "audio/vi/nuoc-icfnfl.mp3",
+   "text": "nước"
+  },
+  {
+   "file": "audio/vi/thit-ga-1crmm39.mp3",
+   "text": "thịt gà"
+  },
+  {
+   "file": "audio/vi/to-thich-banh-mi-1iz2o8i.mp3",
+   "text": "Tớ thích bánh mì."
+  },
+  {
+   "file": "audio/vi/to-co-mot-qua-trung-1c92hkd.mp3",
+   "text": "Tớ có một quả trứng."
+  },
+  {
+   "file": "audio/vi/to-muon-mot-it-sua-135g73d.mp3",
+   "text": "Tớ muốn một ít sữa."
+  },
+  {
+   "file": "audio/vi/gioi-qua-aj3qv.mp3",
+   "text": "Giỏi quá!"
+  },
+  {
+   "file": "audio/vi/chinh-xac-guq5k6.mp3",
+   "text": "Chính xác!"
+  },
+  {
+   "file": "audio/vi/tuyet-voi-1y3hgq9.mp3",
+   "text": "Tuyệt vời!"
+  },
+  {
+   "file": "audio/vi/dung-roi-1jedr31.mp3",
+   "text": "Đúng rồi!"
+  },
+  {
+   "file": "audio/vi/sieu-the-zl1sr0.mp3",
+   "text": "Siêu thế!"
+  },
+  {
+   "file": "audio/vi/chua-dung-con-xem-cach-lam-nhe-160haa8.mp3",
+   "text": "Chưa đúng, con xem cách làm nhé"
+  },
+  {
+   "file": "audio/vi/gioi-lam-1gbx0a4.mp3",
+   "text": "Giỏi lắm!"
+  },
+  {
+   "file": "audio/vi/co-len-lam-lai-nhe-tsibxu.mp3",
+   "text": "Cố lên, làm lại nhé!"
+  },
+  {
+   "file": "audio/vi/gioi-qua-ech-qua-song-roi-1qrkl1j.mp3",
+   "text": "Giỏi quá! Ếch qua sông rồi"
+  },
+  {
+   "file": "audio/vi/gioi-qua-con-lam-rat-tot-1p9voi6.mp3",
+   "text": "Giỏi quá! Con làm rất tốt"
+  },
+  {
+   "file": "audio/vi/con-lat-hai-the-giong-nhau-nhe-1yo0m5m.mp3",
+   "text": "Con lật hai thẻ giống nhau nhé"
+  },
+  {
+   "file": "audio/vi/con-chon-mot-tro-choi-nhe-19vupfx.mp3",
+   "text": "Con chọn một trò chơi nhé"
+  },
+  {
+   "file": "audio/vi/mot-1ogmcxx.mp3",
+   "text": "một"
+  },
+  {
+   "file": "audio/vi/hai-1sauj5d.mp3",
+   "text": "hai"
+  },
+  {
+   "file": "audio/vi/ba-gp0ybw.mp3",
+   "text": "ba"
+  },
+  {
+   "file": "audio/vi/bon-11yka46.mp3",
+   "text": "bốn"
+  },
+  {
+   "file": "audio/vi/nam-emwekh.mp3",
+   "text": "năm"
+  },
+  {
+   "file": "audio/vi/sau-1msc2pw.mp3",
+   "text": "sáu"
+  },
+  {
+   "file": "audio/vi/bay-xaif4h.mp3",
+   "text": "bảy"
+  },
+  {
+   "file": "audio/vi/tam-181h51t.mp3",
+   "text": "tám"
+  },
+  {
+   "file": "audio/vi/chin-1c4ahn9.mp3",
+   "text": "chín"
+  },
+  {
+   "file": "audio/vi/muoi-1d8fgjm.mp3",
+   "text": "mười"
+  },
+  {
+   "file": "audio/vi/muoi-mot-1mghf50.mp3",
+   "text": "mười một"
+  },
+  {
+   "file": "audio/vi/muoi-hai-1hxsyw.mp3",
+   "text": "mười hai"
+  },
+  {
+   "file": "audio/vi/muoi-ba-17nnipj.mp3",
+   "text": "mười ba"
+  },
+  {
+   "file": "audio/vi/muoi-bon-r1z8i3.mp3",
+   "text": "mười bốn"
+  },
+  {
+   "file": "audio/vi/muoi-lam-gmpxdq.mp3",
+   "text": "mười lăm"
+  },
+  {
+   "file": "audio/vi/muoi-sau-98ox9.mp3",
+   "text": "mười sáu"
+  },
+  {
+   "file": "audio/vi/muoi-bay-vthnho.mp3",
+   "text": "mười bảy"
+  },
+  {
+   "file": "audio/vi/muoi-tam-1gfwcug.mp3",
+   "text": "mười tám"
+  },
+  {
+   "file": "audio/vi/muoi-chin-doasya.mp3",
+   "text": "mười chín"
+  },
+  {
+   "file": "audio/vi/hai-muoi-h7wrmk.mp3",
+   "text": "hai mươi"
+  }
+ ]
+}
