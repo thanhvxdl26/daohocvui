@@ -748,7 +748,7 @@ function v63as(max,d,visual=false){const a=rnd(1,max-1),b=rnd(1,max-a),c=a+b,n=p
 ()=>f(a+' + ? = '+c,b,c+' − '+a+' = '+b,'missing-addend',''),
 ()=>f('? − '+b+' = '+a,c,a+' + '+b+' = '+c,'missing-start',''),
 ()=>v63choice('Điền dấu: '+c+' … '+b+' = '+a,['+','−'],'−',c+' − '+b+' = '+a,'','operator'),
-()=>v63choice('Phép tính '+a+' + '+b+' = '+(c<max?c+1:c-1)+' đúng hay sai?',['Đúng','Sai'],'Sai','Kết quả đúng là '+c+'.','','error'),
+()=>{const ok=Math.random()<.5;return v63choice('Phép tính '+a+' + '+b+' = '+(ok?c:c<max?c+1:c-1)+' đúng hay sai?',['Đúng','Sai'],ok?'Đúng':'Sai','Kết quả đúng là '+c+'.','','error')},
 ()=>f(n+' có '+a+' '+it+', được thêm '+b+' '+it+'. Có tất cả bao nhiêu?',c,a+' + '+b+' = '+c,'story-add',''),
 ()=>f(n+' cho bạn '+b+' '+it+', còn '+a+' '+it+'. Ban đầu có bao nhiêu?',c,a+' + '+b+' = '+c,'reverse-story',''),
 ()=>{const z=rnd(1,c);return f(c+' − '+z+' + '+Math.min(z,b)+' = ?',c-z+Math.min(z,b),'Tính từ trái sang phải.','two-steps','')}
@@ -769,7 +769,7 @@ function v63logic(d){const e=sh(EM).slice(0,3),n=rnd(2,5),arr=sh([...Array(n).fi
 ()=>v63choice('Hình nào cùng loại với 🍎?',['🍐','🚗','🐟','⭐'],'🍐','Táo và lê đều là quả.','','group')
 ],d)}
 function v63place(max,d){const n=rnd(10,max-1),k=pk(max===100?[10]:[10,100]),digit=Math.floor(n/k)%10;return v63pick([
-()=>v63num('Số gồm '+Math.floor(n/10)+' chục và '+n%10+' đơn vị là số nào?',n,'Ghép phần chục và đơn vị: '+n+'.',max,'compose'),
+()=>v63num('Số gồm '+(max===1000?Math.floor(n/100)+' trăm, '+Math.floor(n/10)%10:Math.floor(n/10))+' chục và '+n%10+' đơn vị là số nào?',n,'Ghép các hàng: '+n+'.',max,'compose'),
 ()=>v63num('Số liền sau của '+n+' là?',n+1,'Thêm 1.',max,'after'),
 ()=>v63num('Số liền trước của '+n+' là?',n-1,'Bớt 1.',max,'before'),
 ()=>v63num('Chữ số hàng '+(k===100?'trăm':'chục')+' của '+n+' là?',digit,'Chữ số cần tìm là '+digit+'.',9,'digit'),
@@ -791,15 +791,15 @@ function v63times(T,d,div=false){const a=pk(T),b=rnd(1,10),c=a*b,max=Math.max(..
 ()=>f(c+' : ? = '+b,a,c+' : '+b+' = '+a,'missing-divisor',10),
 ()=>f('Có '+c+' cái kẹo chia đều cho '+a+' bạn. Mỗi bạn có mấy cái?',b,c+' : '+a+' = '+b,'sharing',10),
 ()=>f('Có '+c+' quả cam, xếp '+a+' quả vào mỗi túi. Cần mấy túi?',b,c+' : '+a+' = '+b,'grouping',10),
-()=>v63choice('Phép chia nào đúng?',[c+' : '+a+' = '+b,c+' : '+a+' = '+(b+1),c+' : '+a+' = '+(b+2)],c+' : '+a+' = '+b,'Kiểm tra bằng phép nhân.','','check-division'),
-()=>({...G.div(d,T),form:'division-extra'})
+()=>v63choice('Phép chia nào đúng?',nopt(b,3,1,10).map(t=>c+' : '+a+' = '+t),c+' : '+a+' = '+b,'Kiểm tra bằng phép nhân.','','check-division'),
+()=>{if(T.length<4)return f('Một túi có '+a+' quả. Có '+c+' quả thì được mấy túi?',b,c+' : '+a+' = '+b,'division-extra',10);const divisor=pk(T.filter(t=>t>=4)),rem=rnd(1,divisor-1),num=divisor*b+rem;return v63num(num+' : '+divisor+' được '+b+', dư mấy?',rem,'Số dư là '+num+' − '+divisor+' × '+b+' = '+rem+'.',divisor-1,'remainder')}
 ]:[
 ()=>f(a+' × '+b+' = ?',c,a+' × '+b+' = '+c,'multiply'),
 ()=>f(a+' × ? = '+c,b,c+' : '+a+' = '+b,'missing-factor',10),
 ()=>f(Array(b).fill(a).join(' + ')+' = ?',c,b+' nhóm, mỗi nhóm '+a+'.','repeated-add'),
 ()=>f('Mỗi hộp có '+a+' cái bút. '+b+' hộp có bao nhiêu?',c,a+' × '+b+' = '+c,'groups'),
 ()=>f('? × '+b+' = '+c,a,c+' : '+b+' = '+a,'missing-first',10),
-()=>v63choice('Phép nhân '+a+' × '+b+' = '+(c<max?c+1:c-1)+' đúng hay sai?',['Đúng','Sai'],'Sai','Tích đúng là '+c+'.','','check-multiply'),
+()=>{const ok=Math.random()<.5;return v63choice('Phép nhân '+a+' × '+b+' = '+(ok?c:c<max?c+1:c-1)+' đúng hay sai?',['Đúng','Sai'],ok?'Đúng':'Sai','Tích đúng là '+c+'.','','check-multiply')},
 ()=>({...cmpQ(c,a*Math.max(1,b-1),a+' × '+b,a+' × '+Math.max(1,b-1)),form:'compare-product'})
 ],d)}
 function v63clock(d,lv){const h=rnd(1,12),m=lv===1?0:pk(d===0?[0,30]:[0,15,30,45]),k=rnd(1,3),z=(h+k-1)%12+1;return v63pick([
@@ -820,7 +820,7 @@ function v63length(d){const a=rnd(10,60),b=rnd(1,99-a),c=a+b,k=rnd(1,9);return v
 ()=>v63num('Dây thứ nhất dài '+a+' cm, dây thứ hai dài '+c+' cm. Hơn nhau bao nhiêu cm?',b,c+' − '+a+' = '+b+'.',100,'compare-length'),
 ()=>v63choice('Đơn vị nào phù hợp để đo chiều dài bút chì?',['cm','km','kg','lít'],'cm','Bút chì thường đo bằng xăng-ti-mét.','','unit')
 ],d)}
-function v63word(d,max=100){const a=rnd(3,Math.floor(max/3)),b=rnd(1,Math.floor(max/3)),c=rnd(1,Math.min(a+b,Math.floor(max/3))),n=pk(NM),it=pk(IT),p=rnd(2,5),k=rnd(1,10);return v63pick([
+function v63word(d,max=100){if(max===1000){const x=rnd(10,200),y=rnd(1,100),z=rnd(1,x),p=rnd(2,9),k=rnd(2,9),h=rnd(1,p*k-1),n=pk(NM);return v63pick([()=>v63num(n+' có '+x+' viên bi, bạn có nhiều hơn '+y+' viên. Cả hai có bao nhiêu?',2*x+y,x+' + ('+x+' + '+y+') = '+(2*x+y),1000,'compare-total'),()=>v63num('Có '+x+' quả táo, mua thêm '+y+' quả, ăn '+z+' quả. Còn bao nhiêu?',x+y-z,x+' + '+y+' − '+z+' = '+(x+y-z),1000,'add-sub'),()=>v63num('Có '+p+' hộp, mỗi hộp '+k+' cái bánh. Cho đi '+h+' cái. Còn bao nhiêu?',p*k-h,p+' × '+k+' − '+h+' = '+(p*k-h),1000,'multiply-sub'),()=>v63num('Có '+p*k+' viên bi chia đều cho '+p+' bạn. Mỗi bạn được thêm '+y+' viên nữa. Mỗi bạn có bao nhiêu?',k+y,p*k+' : '+p+' + '+y+' = '+(k+y),1000,'divide-add'),()=>v63num('Cửa hàng có '+(x+y)+' quyển vở, sáng bán '+z+' quyển, chiều bán '+y+' quyển. Còn bao nhiêu?',x-z,(x+y)+' − '+z+' − '+y+' = '+(x-z),1000,'stock')],d)}const a=rnd(3,Math.floor(max/3)),b=rnd(1,Math.floor(max/3)),c=rnd(1,Math.min(a+b,Math.floor(max/3))),n=pk(NM),it=pk(IT),p=rnd(2,5),k=rnd(1,10);return v63pick([
 ()=>v63num(n+' có '+a+' '+it+', thêm '+b+' '+it+'. Có tất cả bao nhiêu?',a+b,a+' + '+b+' = '+(a+b),max,'add-story'),
 ()=>v63num(n+' có '+(a+b)+' '+it+', cho đi '+b+'. Còn bao nhiêu?',a,(a+b)+' − '+b+' = '+a,max,'subtract-story'),
 ()=>v63num('Mỗi túi có '+p+' viên bi. '+k+' túi có bao nhiêu viên?',p*k,p+' × '+k+' = '+p*k,max,'multiply-story'),
@@ -841,7 +841,7 @@ function v63multi(d){const a=rnd(10,99),b=rnd(2,9),c=a*b;return v63pick([
 ()=>v63num(a+' × '+b+' = '+Math.floor(a/10)*10*b+' + ?',a%10*b,'Nhân phần đơn vị.',81,'split-product'),
 ()=>v63num('Mỗi hộp có '+a+' cái bút. '+b+' hộp có bao nhiêu?',c,a+' × '+b+' = '+c,900,'story'),
 ()=>v63num(a+' × ? = '+c,b,c+' : '+a+' = '+b,9,'missing-factor'),
-()=>v63choice('Phép tính '+a+' × '+b+' = '+(c+1)+' đúng hay sai?',['Đúng','Sai'],'Sai','Tích đúng là '+c+'.','','error'),
+()=>{const ok=Math.random()<.5;return v63choice('Phép tính '+a+' × '+b+' = '+(ok?c:c+1)+' đúng hay sai?',['Đúng','Sai'],ok?'Đúng':'Sai','Tích đúng là '+c+'.','','error')},
 ()=>v63num(a+' × '+b+' − '+a+' = ?',c-a,a+' × '+(b-1)+' = '+(c-a),900,'two-step')
 ],d)}
 function v63x(d){const a=rnd(2,9),b=rnd(2,10),c=a*b,p=rnd(10,99),q=rnd(10,99);return v63pick([
