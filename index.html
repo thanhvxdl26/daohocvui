@@ -624,8 +624,8 @@ const backIsland=()=>kid()?mRound(CR):round(CR);
 /* ===== MÔN TOÁN: đề tự sinh, 3 mức ===== */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pk=a=>a[Math.random()*a.length|0];
-const nopt=(ans,sp)=>{const s=new Set([ans]),c=sp>=100?[1,-1,10,-10,100,-100]:sp>=10?[1,-1,2,-2,10,-10]:[1,-1,2,-2,3,-3];for(const v of sh(c)){if(s.size>=4)break;if(ans+v>=0)s.add(ans+v)}let k=4;while(s.size<4)s.add(ans+k++);return sh([...s])};
-const Q=(q,ans,how,x={})=>{const o=x.o||nopt(ans,x.sp||3),u=x.u||'';return {q,pic:x.pic||'',o:o.map(v=>v+u),a:o.indexOf(ans),how}};
+const nopt=(ans,sp,mx=Infinity)=>{const s=new Set([ans]),ok=v=>v>=0&&v<=mx,c=sp>=100?[1,-1,10,-10,100,-100]:sp>=10?[1,-1,2,-2,10,-10]:[1,-1,2,-2,3,-3];for(const v of sh(c)){if(s.size>=4)break;if(ok(ans+v))s.add(ans+v)}for(let k=1;s.size<4&&k<=ans+8;k++){if(ok(ans+k))s.add(ans+k);if(s.size<4&&ok(ans-k))s.add(ans-k)}return sh([...s])};
+const Q=(q,ans,how,x={})=>{const o=x.o||nopt(ans,x.sp||3,x.max),u=x.u||'';return {q,pic:x.pic||'',o:o.map(v=>v+u),a:o.indexOf(ans),how}};
 const EM=[['🍎','quả táo'],['🐟','con cá'],['⭐','ngôi sao'],['🐥','chú gà con'],['🌸','bông hoa'],['🚗','chiếc ô tô'],['🎈','quả bóng bay'],['🐞','con bọ rùa']];
 const NM=['Lan','Minh','Nam','Mai','Hoa','Bin','An','Hà'];
 const IT=['cái kẹo','quyển vở','bông hoa','viên bi','quả cam','cái bút'];
@@ -640,11 +640,11 @@ const clkQ=(h,m)=>{const ans=tstr(h,m),s=new Set([ans]);const alt=[[h%12+1,m],[(
 const cmpQ=(a,b,qa,qb)=>{const s=a>b?'>':a<b?'<':'=',o=['>','<','='];return {q:`Chọn dấu đúng: ${qa??a} … ${qb??b}`,pic:'',o,a:o.indexOf(s),how:`${qa!=null?qa+' = '+a+'. ':''}${qb!=null?qb+' = '+b+'. ':''}${a} ${s} ${b}.`}};
 const asq=(max,d,min=1)=>{const plus=Math.random()<.5,lo=Math.max(2*min,max/5|0);let a,b,c;
   if(plus){c=rnd(lo,max);a=rnd(min,c-min);b=c-a}else{a=rnd(lo,max);b=rnd(min,a-min);c=a-b}
-  const sp=max<=20?3:max<=100?10:100;
-  if(d===0)return Q(`${a} ${plus?'+':'−'} ${b} = ?`,c,plus?`${a} cộng ${b} bằng ${c}.`:`${a} trừ ${b} bằng ${c}.`,{sp});
-  if(d===1)return plus?Q(`${a} + ? = ${c}`,b,`Số cần tìm = ${c} − ${a} = ${b}.`,{sp}):Q(`? − ${b} = ${c}`,a,`Số cần tìm = ${c} + ${b} = ${a}.`,{sp});
+  const sp=max<=20?3:max<=100?10:100,cap=max<=20?max:Infinity;
+  if(d===0)return Q(`${a} ${plus?'+':'−'} ${b} = ?`,c,plus?`${a} cộng ${b} bằng ${c}.`:`${a} trừ ${b} bằng ${c}.`,{sp,max:cap});
+  if(d===1)return plus?Q(`${a} + ? = ${c}`,b,`Số cần tìm = ${c} − ${a} = ${b}.`,{sp,max:cap}):Q(`? − ${b} = ${c}`,a,`Số cần tìm = ${c} + ${b} = ${a}.`,{sp,max:cap});
   const n=pk(NM),it=pk(IT);
-  return plus?Q(`${n} có ${a} ${it}, được cho thêm ${b} ${it}. Hỏi ${n} có tất cả bao nhiêu ${it}?`,c,`Có tất cả: ${a} + ${b} = ${c} (${it}).`,{sp}):Q(`${n} có ${a} ${it}, đã cho bạn ${b} ${it}. Hỏi ${n} còn lại bao nhiêu ${it}?`,c,`Còn lại: ${a} − ${b} = ${c} (${it}).`,{sp})};
+  return plus?Q(`${n} có ${a} ${it}, được cho thêm ${b} ${it}. Hỏi ${n} có tất cả bao nhiêu ${it}?`,c,`Có tất cả: ${a} + ${b} = ${c} (${it}).`,{sp,max:cap}):Q(`${n} có ${a} ${it}, đã cho bạn ${b} ${it}. Hỏi ${n} còn lại bao nhiêu ${it}?`,c,`Còn lại: ${a} − ${b} = ${c} (${it}).`,{sp,max:cap})};
 const mulQ=(T,d)=>{const a=pk(T),b=rnd(1,10),c=a*b;
   if(d===0)return Q(`${a} × ${b} = ?`,c,`${a} × ${b} nghĩa là ${b} lần ${a}: ${Array(b).fill(a).join(' + ')} = ${c}.`,{sp:10});
   if(d===1)return Q(`${a} × ? = ${c}`,b,`Số cần tìm = ${c} : ${a} = ${b}.`);
@@ -661,16 +661,16 @@ const seqQ=(d,big)=>{const n=5;let s,arr,rule;
   const ans=arr[n];return Q(`Tìm số tiếp theo: ${arr.slice(0,n).join(', ')}, ?`,ans,`Quy luật: ${rule}. Số tiếp theo là ${ans}.`,{sp:big?10:3})};
 const G={
  cnt:(d,mx)=>{const e=pk(EM),n=rnd(1,[Math.min(3,mx),mx,mx][d]);
-   if(d<2)return Q(`Có bao nhiêu ${e[1]}?`,n,`Con đếm lần lượt từng ${e[1]}: được ${n}.`,{pic:row(e[0],n)});
-   const up=Math.random()<.5&&n<mx||n<2;return Q(`Có ${n} ${e[1]}. ${up?'Thêm 1':'Bớt 1'} thì còn mấy?`,up?n+1:n-1,`${n} ${up?'thêm 1 là '+(n+1):'bớt 1 còn '+(n-1)}.`,{pic:row(e[0],n)})},
+   if(d<2)return Q(`Có bao nhiêu ${e[1]}?`,n,`Con đếm lần lượt từng ${e[1]}: được ${n}.`,{pic:row(e[0],n),max:mx});
+   const up=Math.random()<.5&&n<mx||n<2;return Q(`Có ${n} ${e[1]}. ${up?'Thêm 1':'Bớt 1'} thì còn mấy?`,up?n+1:n-1,`${n} ${up?'thêm 1 là '+(n+1):'bớt 1 còn '+(n-1)}.`,{pic:row(e[0],n),max:mx})},
  more:d=>{const e=pk(EM),m=[5,7,9][d];let a=rnd(1,m),b=rnd(1,m);while(a===b)b=rnd(1,m);const les=d===2,o=['Nhóm bên trái','Nhóm bên phải'],ans=(les?a<b:a>b)?o[0]:o[1];
    return {q:`Nhóm nào ${les?'ít':'nhiều'} ${e[1]} hơn?`,pic:`<div class="two">${row(e[0],a,'box')}${row(e[0],b,'box')}</div>`,o,a:o.indexOf(ans),how:`Bên trái có ${a}, bên phải có ${b}. Nhóm ${les?'ít':'nhiều'} hơn là ${ans.toLowerCase()}.`}},
  shape:d=>{const s=pk(SH);
    if(d===0){const o=sh(SH.map(x=>x[0]));return {q:'Đây là hình gì?',pic:`<div class="mpic">${shp(s)}</div>`,o,a:o.indexOf(s[0]),how:`Đây là ${s[0]}.`}}
-   if(d===1){const n=rnd(1,4),list=sh([...Array(n).fill(s),...sh(SH.filter(x=>x!==s)).concat(SH.filter(x=>x!==s)).slice(0,rnd(2,4))]);return Q(`Có bao nhiêu ${s[0]}?`,n,`Con đếm các ${s[0]}: có ${n} hình.`,{pic:`<div class="mpic">${list.map(shp).join('')}</div>`})}
+   if(d===1){const n=rnd(1,4),list=sh([...Array(n).fill(s),...sh(SH.filter(x=>x!==s)).concat(SH.filter(x=>x!==s)).slice(0,rnd(2,4))]);return Q(`Có bao nhiêu ${s[0]}?`,n,`Con đếm các ${s[0]}: có ${n} hình.`,{max:5,pic:`<div class="mpic">${list.map(shp).join('')}</div>`})}
    return Q(`${s[0][0].toUpperCase()+s[0].slice(1)} có mấy cạnh thẳng?`,s[2],s[2]?`${s[0]} có ${s[2]} cạnh.`:'Hình tròn không có cạnh thẳng nào.',{pic:`<div class="mpic">${shp(s)}</div>`})},
- addp:d=>{const e=pk(EM);if(d<2){const m=d?8:5,a=rnd(1,m-1),b=rnd(1,m-a);return Q(`${a} ${e[1]} thêm ${b} ${e[1]} là mấy?`,a+b,`Gộp lại rồi đếm: ${a} + ${b} = ${a+b}.`,{pic:`<div class="two">${row(e[0],a,'box')}<b class="plus">+</b>${row(e[0],b,'box')}</div>`})}
-   const a=rnd(3,8),b=rnd(1,a-1);return Q(`Có ${a} ${e[1]}, lấy đi ${b} ${e[1]}. Còn lại mấy?`,a-b,`${a} bớt ${b} còn ${a-b}.`,{pic:row(e[0],a)})},
+ addp:d=>{const e=pk(EM);if(d<2){const m=d?8:5,a=rnd(1,m-1),b=rnd(1,m-a);return Q(`${a} ${e[1]} thêm ${b} ${e[1]} là mấy?`,a+b,`Gộp lại rồi đếm: ${a} + ${b} = ${a+b}.`,{max:m,pic:`<div class="two">${row(e[0],a,'box')}<b class="plus">+</b>${row(e[0],b,'box')}</div>`})}
+   const a=rnd(3,8),b=rnd(1,a-1);return Q(`Có ${a} ${e[1]}, lấy đi ${b} ${e[1]}. Còn lại mấy?`,a-b,`${a} bớt ${b} còn ${a-b}.`,{max:a,pic:row(e[0],a)})},
  patt:d=>{const p=sh(EM).slice(0,3).map(x=>x[0]),u=[[0,1],[0,1,1],[0,1,2]][d].map(i=>p[i]),L=u.length*2+(d?1:2),seq=[...Array(L+1)].map((_,i)=>u[i%u.length]),ans=seq[L],o=sh([...new Set([...u,pk(EM.filter(x=>!p.includes(x[0])))[0]])]).slice(0,3);if(!o.includes(ans))o[0]=ans;
    return {q:'Hình nào đặt tiếp theo?',pic:`<div class="mpic seq">${seq.slice(0,L).map(esc).join('')}<span class="qm">?</span></div>`,o:sh(o),get a(){return this.o.indexOf(ans)},how:`Các hình lặp lại theo nhóm: ${u.join(' ')}. Hình tiếp theo là ${ans}.`,big:1}},
  as:(d,mx)=>asq(mx,d),
@@ -744,15 +744,15 @@ function tShow(){
   const x=TL.q[TL.c];TL.lock=0;
   $('#app').innerHTML=`<div class="lesson v41lesson"><div class="lt"><button class="x" id="tquit" aria-label="Thoát">✕</button><div class="bar"><i style="width:${Math.min(TL.c,TL.n)/TL.q.length*100}%"></i></div><span>${TL.c+1}/${TL.q.length}</span></div>
   ${x.again?'<p class="note" style="margin:10px 0 0">Làm lại câu lúc nãy nhé</p>':''}
-  <div class="v41coach">${mascot}<span>Con hãy chọn đáp án đúng nhé!</span></div><h2 class="qp mq">${esc(x.q)} <button class="spk" id="tread" aria-label="Đọc câu hỏi">🔊</button></h2>${x.pic}
-  <div class="opts${x.big?' pics':''}">${x.o.map((o,j)=>`<button class="opt${x.big?' pic':''}" data-to="${j}">${esc(o)}</button>`).join('')}</div></div><div class="foot" id="foot"></div>`;
-  $('#foot').style.display='none';
+  <div class="v41coach">${mascot}<span>Con chọn đáp án, xem lại rồi bấm <b>Kiểm tra</b> nhé!</span></div><h2 class="qp mq">${esc(x.q)} <button class="spk" id="tread" aria-label="Đọc câu hỏi">🔊</button></h2>${x.pic}
+  <div class="opts${x.big?' pics':''}">${x.o.map((o,j)=>`<button class="opt${x.big?' pic':''}" data-to="${j}">${esc(o)}</button>`).join('')}</div></div><div class="foot" id="foot"><button class="go" id="tchk" disabled>Kiểm tra</button></div>`;
+  TL.sel=-1;
   scrollTo(0,0);
   if(S.lv==='m'||S.lv==='1')voiceQ(x.q);
 }
 function tAns(t,j){
   if(TL.lock)return;TL.lock=1;const x=TL.q[TL.c],ok=j===x.a;
-  $$('.opt').forEach((b,k)=>{if(k===x.a)b.classList.add('good');else if(k===j)b.classList.add('bad')});
+  $$('.opt').forEach((b,k)=>{b.classList.remove('on');b.disabled=true;if(k===x.a)b.classList.add('good');else if(k===j)b.classList.add('bad')});
   if(ok&&!x.again)TL.ok++;if(!x.again)v27record({...x,subject:'math',grade:S.lv,topic:TL.i,topicName:MT[S.lv][TL.i][0],difficulty:TL.d},ok);
   if(!ok)TL.q.push({...x,again:1,o:x.o,a:x.a});
   beep(ok);
@@ -774,7 +774,8 @@ function tClick(t,d,id){
   if(id==='tag'){tStart(TL.i,TL.d,TL.table);return 1}
   if(!TL)return 0;
   if(id==='tread'){speak(plain(TL.q[TL.c].q),1);if(!VV)toast('Máy chưa có giọng đọc tiếng Việt, ba mẹ đọc giúp bé nhé.');return 1}
-  if(d.to!==undefined){tAns(t,+d.to);return 1}
+  if(d.to!==undefined){if(TL.lock)return 1;TL.sel=+d.to;$$('.opt').forEach(b=>b.classList.toggle('on',b===t));$('#tchk').disabled=false;return 1}
+  if(id==='tchk'){if(TL.sel>=0)tAns(t,TL.sel);return 1}
   if(id==='tnx'){TL.c++;TL.c>=TL.q.length?tEnd():tShow();return 1}
   return 1;
 }
