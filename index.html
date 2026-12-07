@@ -594,14 +594,15 @@ function fStart(r){
   reset();const k=kid(),x=D()[r],n=k?6:8,ws=sh(x.w);
   const q=[];
   for(let i=0;i<n;i++){
-    if(!k&&x.q&&i%2===1){const g=x.q[(i>>1)%x.q.length],o=sh(g[1]).slice(0,3);if(!o.includes(g[1][g[2]]))o[0]=g[1][g[2]];q.push({t:'g',txt:g[0],o:sh(o).map(v=>({l:v,id:v})),a:g[1][g[2]],ans:g[0].replace('___',g[1][g[2]]).replace(/\s*\(.*\)$/,'')})}
+    if(!k&&(i===2||i===5)&&x.w.length>=3){const challenge=englishChallenge(x,1);q.push({t:'g',txt:challenge.q,o:sh([challenge.o[challenge.a],...challenge.o.filter((_,j)=>j!==challenge.a).slice(0,2)]).map(v=>({l:v,id:v})),a:challenge.o[challenge.a],ans:challenge.o[challenge.a]})}
+    else if(!k&&x.q&&i%2===1){const g=x.q[(i>>1)%x.q.length],o=sh(g[1]).slice(0,3);if(!o.includes(g[1][g[2]]))o[0]=g[1][g[2]];q.push({t:'g',txt:g[0],o:sh(o).map(v=>({l:v,id:v})),a:g[1][g[2]],ans:g[0].replace('___',g[1][g[2]]).replace(/\s*\(.*\)$/,'')})}
     else{const w=ws[i%ws.length],o=sh([w,...others(r,w,2)]);q.push({t:k?'k':'v',w,o:o.map(v=>({l:k?null:v[0],w:v,id:v[0]})),a:w[0],ans:w[0]})}
   }
   FG={r,k,q,i:0,h:k?99:3,busy:0};fShow();
 }
 function fShow(){
   const q=FG.q[FG.i],n=FG.q.length;FG.busy=0;
-  const prompt=q.t==='k'?'Nghe rồi nhảy vào lá sen đúng':q.t==='v'?'Lá sen nào là tên của hình này?':'Chọn lá sen có từ đúng';
+  const prompt=q.t==='k'?'Nghe rồi nhảy vào lá sen đúng':q.t==='v'?'Lá sen nào là tên của hình này?':'Chọn lá sen có đáp án đúng';
   $('#app').innerHTML=`<div class="lesson"><div class="lt"><button class="x" id="fquit" aria-label="Thoát">✕</button><div class="bar"><i style="width:${FG.i/n*100}%"></i></div>${FG.k?'':`<span class="hearts" aria-label="Còn ${FG.h} mạng">${'♥'.repeat(FG.h)}</span>`}</div>
   <h2 class="qp">${prompt}</h2>
   ${q.t==='k'?`<button class="play" data-say="${esc(q.a)}">🔊 Nghe lại</button>`:q.t==='v'?`<div class="sign">${pic(q.w)}</div>`:`<p class="txt">${esc(q.txt)}</p>`}
@@ -733,7 +734,11 @@ const G={
  seq:(d,big)=>seqQ(d,big)
 };
 /* V6.3: independently varied math forms, bounded options and topic-stable progress. */
-const v63pick=(forms,d)=>{const pool=forms.slice(0,Math.min(forms.length,3+d*3));return pk(pool)()};
+const v63pick=(forms,d)=>{
+  const end=d===0?3:d===1?6:forms.length;
+  const start=d===2&&forms.length>=6?2:0;
+  return pk(forms.slice(start,end))();
+};
 const v63choice=(q,o,ans,how,pic='',form='choice')=>{o=sh([...new Set(o)]);return {q,o,a:o.indexOf(ans),how,pic,form}};
 const v63num=(q,a,how,max,form,pic='',min=0)=>Q(q,a,how,{min,max,form,pic,sp:max>=1000?100:max>=100?10:3});
 function v63count(d,m=10){const e=pk(EM),n=rnd(1,m),a=rnd(1,m-1),b=rnd(a+1,m),k=rnd(1,m-1);return v63pick([
@@ -744,7 +749,9 @@ function v63count(d,m=10){const e=pk(EM),n=rnd(1,m),a=rnd(1,m-1),b=rnd(a+1,m),k=
 ()=>v63num('Số nào nằm giữa '+(k-1)+' và '+(k+1)+'?',k,'Số ở giữa là '+k+'.',m,'between'),
 ()=>v63num('Nhóm có '+n+' hình, bớt 1 còn mấy?',n-1,n+' − 1 = '+(n-1)+'.',m,'remove',row(e[0],n)),
 ()=>v63num('Đếm số hình ở cả hai nhóm.',b,a+' + '+(b-a)+' = '+b+'.',m,'combine','<div class="two">'+row(e[0],a,'box')+row(e[0],b-a,'box')+'</div>'),
-()=>v63num('Điền số còn thiếu: '+(k-1)+', ?, '+(k+1),k,'Dãy tăng mỗi lần 1.',m,'sequence')
+()=>v63num('Điền số còn thiếu: '+(k-1)+', ?, '+(k+1),k,'Dãy tăng mỗi lần 1.',m,'sequence'),
+()=>v63num('Bin có '+b+' chiếc cúc. Một số nằm dưới khăn. Có mấy chiếc dưới khăn?',b-a,'Có '+b+' chiếc, nhìn thấy '+a+' chiếc. Dưới khăn có '+(b-a)+' chiếc.',m,'covered',row('🔘',a)),
+()=>v63num('Mỗi chú thỏ cần một củ cà rốt. Còn thiếu mấy củ?',b-a,'Ghép mỗi củ với một chú thỏ. Còn '+(b-a)+' chú chưa có cà rốt.',m,'one-to-one','<div class="two">'+row('🐰',b,'box')+row('🥕',a,'box')+'</div>')
 ],d)}
 function v63more(d){const e=pk(EM),a=rnd(1,10),b=rnd(1,10),pic='<div class="two">'+row(e[0],a,'box')+row(e[0],b,'box')+'</div>',how='Trái có '+a+', phải có '+b+'.';return v63pick([
 ()=>v63choice('Nhóm nào nhiều hơn?',['Bên trái','Bên phải','Bằng nhau'],a>b?'Bên trái':a<b?'Bên phải':'Bằng nhau',how,pic,'more'),
@@ -771,7 +778,9 @@ function v63as(max,d,visual=false){const a=rnd(1,max-1),b=rnd(1,max-a),c=a+b,n=p
 ()=>{const ok=Math.random()<.5;return v63choice('Phép tính '+a+' + '+b+' = '+(ok?c:c<max?c+1:c-1)+' đúng hay sai?',['Đúng','Sai'],ok?'Đúng':'Sai','Kết quả đúng là '+c+'.','','error')},
 ()=>f(n+' có '+a+' '+it+', được thêm '+b+' '+it+'. Có tất cả bao nhiêu?',c,a+' + '+b+' = '+c,'story-add',''),
 ()=>f(n+' cho bạn '+b+' '+it+', còn '+a+' '+it+'. Ban đầu có bao nhiêu?',c,a+' + '+b+' = '+c,'reverse-story',''),
-()=>{const z=rnd(1,c);return f(c+' − '+z+' + '+Math.min(z,b)+' = ?',c-z+Math.min(z,b),'Tính từ trái sang phải.','two-steps','')}
+()=>{const z=rnd(1,c);return f(c+' − '+z+' + '+Math.min(z,b)+' = ?',c-z+Math.min(z,b),'Tính từ trái sang phải.','two-steps','')},
+()=>{const back=rnd(1,b);return f(n+' mang vài '+it+' đến lớp. Sau khi cho bạn '+b+' rồi được trả lại '+back+', bạn ấy còn '+(c-b+back)+'. Lúc đầu có mấy '+it+'?',c,'Trước khi được trả lại có '+(c-b+back)+' − '+back+' = '+a+'. Trước khi cho có '+a+' + '+b+' = '+c+'.','undo-two','')},
+()=>{const small=Math.min(a,b),large=Math.max(a,b);return f('Hộp xanh có '+small+' hạt, hộp đỏ có '+large+' hạt. Chỉ thêm vào hộp xanh. Cần thêm mấy hạt để hai hộp bằng nhau?',large-small,'Hộp xanh thiếu '+large+' − '+small+' = '+(large-small)+' hạt.','equalise','')}
 ],d)}
 function v63pattern(d){const e=sh(EM).slice(0,3).map(x=>x[0]),unit=pk(d===0?[[e[0],e[1]]]:d===1?[[e[0],e[0],e[1]],[e[0],e[1],e[1]]]:[[e[0],e[1],e[2]],[e[0],e[1],e[0],e[2]]]),n=unit.length*3,arr=Array.from({length:n},(_,i)=>unit[i%unit.length]),mode=rnd(0,2),j=mode===0?n-1:mode===1?rnd(unit.length,n-unit.length-1):0,ans=arr[j];return {...v63choice(mode===0?'Hình tiếp theo là gì?':'Hình nào còn thiếu?',e,ans,'Nhóm lặp lại: '+unit.join(' ')+'.','<div class="mpic seq">'+arr.map((v,i)=>i===j?'<span class="qm">?</span>':v).join(' ')+'</div>','pattern-'+mode+'-'+unit.length),big:1}}
 function v63position(d){const e=sh(EM).slice(0,3),i=rnd(0,2),pic='<div class="mpic">'+e.map(x=>x[0]).join(' ')+'</div>';return v63pick([
@@ -779,7 +788,9 @@ function v63position(d){const e=sh(EM).slice(0,3),i=rnd(0,2),pic='<div class="mp
 ()=>v63choice('Hình ở bên phải là gì?',e.map(x=>x[1]),e[2][1],'Hình cuối ở bên phải.',pic,'right'),
 ()=>v63choice('Hình ở giữa là gì?',e.map(x=>x[1]),e[1][1],'Hình ở giữa hai hình còn lại.',pic,'middle'),
 ()=>v63choice('Hình nào lớn nhất?',['Trái','Giữa','Phải'],['Trái','Giữa','Phải'][i],'Quan sát kích thước.','<div class="mpic">'+[0,1,2].map(j=>'<span style="font-size:'+(i===j?64:32)+'px">⭐</span>').join('')+'</div>','size'),
-()=>v63choice('Hình nào dài hơn?',['Trái','Phải'],i===0?'Trái':'Phải','So sánh chiều dài.','<div class="two"><div style="height:16px;width:'+(i===0?100:40)+'%;background:#1d9fe2"></div><div style="height:16px;width:'+(i===0?40:100)+'%;background:#ffab38"></div></div>','length')
+()=>v63choice('Hình nào dài hơn?',['Trái','Phải'],i===0?'Trái':'Phải','So sánh chiều dài.','<div class="two"><div style="height:16px;width:'+(i===0?100:40)+'%;background:#1d9fe2"></div><div style="height:16px;width:'+(i===0?40:100)+'%;background:#ffab38"></div></div>','length'),
+()=>{const from=rnd(0,1);return v63choice('Bin đứng ở '+e[from][1]+'. Đi sang phải một ô, Bin tới hình nào?',e.map(x=>x[1]),e[from+1][1],'Hình ngay bên phải là '+e[from+1][1]+'.',pic,'move-right')},
+()=>v63choice('Nếu đổi chỗ hai hình ở hai đầu, hình nào sẽ ở bên trái?',e.map(x=>x[1]),e[2][1],'Hình bên phải chuyển sang trái, hình giữa đứng yên.',pic,'swap-ends')
 ],d)}
 function v63logic(d){const e=sh(EM).slice(0,3),n=rnd(2,5),arr=sh([...Array(n).fill(e[0]),e[1]]);return v63pick([
 ()=>v63choice('Hình nào khác các hình còn lại?',e.map(x=>x[1]),e[1][1],'Các hình còn lại cùng loại.','<div class="mpic">'+arr.map(x=>x[0]).join(' ')+'</div>','odd-one'),
@@ -798,7 +809,7 @@ function v63place(max,d){const n=rnd(10,max-1),k=pk(max===100?[10]:[10,100]),dig
 ()=>v63num('Điền số thiếu: '+(n-1)+', ?, '+(n+1),n,'Các số liên tiếp.',max,'gap'),
 ()=>v63choice('Số '+n+' là số chẵn hay lẻ?',['Chẵn','Lẻ'],n%2?'Lẻ':'Chẵn','Xét chữ số hàng đơn vị.','','parity')
 ],d)}
-function v63compare(d){const m=[10,20,100][d],a=rnd(0,m),b=rnd(0,m),c=rnd(0,m),nums=[...new Set([a,b,c])];return v63pick([
+function v63compare(d){if(d>0&&Math.random()<0.3)return reasoningPuzzle(0);const m=[10,20,100][d],a=rnd(0,m),b=rnd(0,m),c=rnd(0,m),nums=[...new Set([a,b,c])];return v63pick([
 ()=>({...cmpQ(a,b),form:'compare'}),
 ()=>v63num('Số lớn nhất trong '+nums.join(', ')+' là?',Math.max(...nums),'So sánh các số.',m,'largest'),
 ()=>v63num('Số bé nhất trong '+nums.join(', ')+' là?',Math.min(...nums),'So sánh các số.',m,'smallest'),
@@ -829,7 +840,8 @@ function v63clock(d,lv){const h=rnd(1,12),m=lv===1?0:pk(d===0?[0,30]:[0,15,30,45
 ()=>v63num('Bây giờ là '+h+' giờ. '+k+' giờ nữa là mấy giờ trên đồng hồ 12 giờ?',z,'Đếm thêm '+k+' giờ.',12,'later','',1),
 ()=>v63num('Một giờ có bao nhiêu phút?',60,'1 giờ = 60 phút.',60,'minutes-in-hour'),
 ()=>v63num('Từ '+h+' giờ đến '+z+' giờ kế tiếp là mấy giờ?',k,'Đếm số giờ đã qua.',12,'elapsed'),
-()=>v63num('Kim dài chỉ số 6 là bao nhiêu phút?',30,'6 × 5 = 30 phút.',59,'half-hour')
+()=>v63num('Kim dài chỉ số 6 là bao nhiêu phút?',30,'6 × 5 = 30 phút.',59,'half-hour'),
+()=>{const end=rnd(5,11);return v63num('Bin tới thư viện lúc '+end+' giờ sáng sau khi đi bộ '+k+' giờ. Bin bắt đầu đi lúc mấy giờ sáng?',end-k,'Đếm lùi '+k+' giờ từ '+end+' giờ, được '+(end-k)+' giờ.',12,'start-time','',1)}
 ],d)}
 function v63length(d){const a=rnd(10,60),b=rnd(1,99-a),c=a+b,k=rnd(1,9);return v63pick([
 ()=>v63num(a+' cm + '+b+' cm = ?',c,'Cộng các số đo cùng đơn vị.',100,'add-length'),
@@ -838,9 +850,11 @@ function v63length(d){const a=rnd(10,60),b=rnd(1,99-a),c=a+b,k=rnd(1,9);return v
 ()=>v63num(k+' m = bao nhiêu cm?',k*100,'1 m = 100 cm.',1000,'m-cm'),
 ()=>v63num('Dây dài '+c+' cm, cắt '+b+' cm. Còn bao nhiêu cm?',a,c+' − '+b+' = '+a+'.',100,'cut'),
 ()=>v63num('Dây thứ nhất dài '+a+' cm, dây thứ hai dài '+c+' cm. Hơn nhau bao nhiêu cm?',b,c+' − '+a+' = '+b+'.',100,'compare-length'),
-()=>v63choice('Đơn vị nào phù hợp để đo chiều dài bút chì?',['cm','km','kg','lít'],'cm','Bút chì thường đo bằng xăng-ti-mét.','','unit')
+()=>v63choice('Đơn vị nào phù hợp để đo chiều dài bút chì?',['cm','km','kg','lít'],'cm','Bút chì thường đo bằng xăng-ti-mét.','','unit'),
+()=>v63num('Một đầu bút đặt ở vạch '+b+' cm, đầu kia ở vạch '+c+' cm. Bút dài mấy cm?',a,'Độ dài là khoảng cách giữa hai vạch: '+c+' − '+b+' = '+a+' cm.',100,'offset-ruler'),
+()=>{const cut=rnd(1,k*10);return v63num('Bin có '+k+' dm ruy băng, dùng '+cut+' cm gói quà. Còn mấy cm?',k*10-cut,k+' dm = '+k*10+' cm. Lấy '+k*10+' − '+cut+' = '+(k*10-cut)+' cm.',100,'convert-cut')}
 ],d)}
-function v63word(d,max=100){if(max===1000){const x=rnd(10,200),y=rnd(1,100),z=rnd(1,x),p=rnd(2,9),k=rnd(2,9),h=rnd(1,p*k-1),n=pk(NM);return v63pick([()=>v63num(n+' có '+x+' viên bi, bạn có nhiều hơn '+y+' viên. Cả hai có bao nhiêu?',2*x+y,x+' + ('+x+' + '+y+') = '+(2*x+y),1000,'compare-total'),()=>v63num('Có '+x+' quả táo, mua thêm '+y+' quả, ăn '+z+' quả. Còn bao nhiêu?',x+y-z,x+' + '+y+' − '+z+' = '+(x+y-z),1000,'add-sub'),()=>v63num('Có '+p+' hộp, mỗi hộp '+k+' cái bánh. Cho đi '+h+' cái. Còn bao nhiêu?',p*k-h,p+' × '+k+' − '+h+' = '+(p*k-h),1000,'multiply-sub'),()=>v63num('Có '+p*k+' viên bi chia đều cho '+p+' bạn. Mỗi bạn được thêm '+y+' viên nữa. Mỗi bạn có bao nhiêu?',k+y,p*k+' : '+p+' + '+y+' = '+(k+y),1000,'divide-add'),()=>v63num('Cửa hàng có '+(x+y)+' quyển vở, sáng bán '+z+' quyển, chiều bán '+y+' quyển. Còn bao nhiêu?',x-z,(x+y)+' − '+z+' − '+y+' = '+(x-z),1000,'stock')],d)}const a=rnd(3,Math.floor(max/3)),b=rnd(1,Math.floor(max/3)),c=rnd(1,Math.min(a+b,Math.floor(max/3))),n=pk(NM),it=pk(IT),p=rnd(2,5),k=rnd(1,10);return v63pick([
+function v63word(d,max=100){if(d>0&&Math.random()<0.35)return reasoningPuzzle(d);if(max===1000){const x=rnd(10,200),y=rnd(1,100),z=rnd(1,x),p=rnd(2,9),k=rnd(2,9),h=rnd(1,p*k-1),n=pk(NM);return v63pick([()=>v63num(n+' có '+x+' viên bi, bạn có nhiều hơn '+y+' viên. Cả hai có bao nhiêu?',2*x+y,x+' + ('+x+' + '+y+') = '+(2*x+y),1000,'compare-total'),()=>v63num('Có '+x+' quả táo, mua thêm '+y+' quả, ăn '+z+' quả. Còn bao nhiêu?',x+y-z,x+' + '+y+' − '+z+' = '+(x+y-z),1000,'add-sub'),()=>v63num('Có '+p+' hộp, mỗi hộp '+k+' cái bánh. Cho đi '+h+' cái. Còn bao nhiêu?',p*k-h,p+' × '+k+' − '+h+' = '+(p*k-h),1000,'multiply-sub'),()=>v63num('Có '+p*k+' viên bi chia đều cho '+p+' bạn. Mỗi bạn được thêm '+y+' viên nữa. Mỗi bạn có bao nhiêu?',k+y,p*k+' : '+p+' + '+y+' = '+(k+y),1000,'divide-add'),()=>v63num('Cửa hàng có '+(x+y)+' quyển vở, sáng bán '+z+' quyển, chiều bán '+y+' quyển. Còn bao nhiêu?',x-z,(x+y)+' − '+z+' − '+y+' = '+(x-z),1000,'stock')],d)}const a=rnd(3,Math.floor(max/3)),b=rnd(1,Math.floor(max/3)),c=rnd(1,Math.min(a+b,Math.floor(max/3))),n=pk(NM),it=pk(IT),p=rnd(2,5),k=rnd(1,10);return v63pick([
 ()=>v63num(n+' có '+a+' '+it+', thêm '+b+' '+it+'. Có tất cả bao nhiêu?',a+b,a+' + '+b+' = '+(a+b),max,'add-story'),
 ()=>v63num(n+' có '+(a+b)+' '+it+', cho đi '+b+'. Còn bao nhiêu?',a,(a+b)+' − '+b+' = '+a,max,'subtract-story'),
 ()=>v63num('Mỗi túi có '+p+' viên bi. '+k+' túi có bao nhiêu viên?',p*k,p+' × '+k+' = '+p*k,max,'multiply-story'),
@@ -854,7 +868,8 @@ function v63bal(d){const e=sh(EM).slice(0,2),v=rnd(2,6),w=rnd(1,5);return v63pic
 ()=>v63num(e[0][0]+' + '+e[1][0]+' = '+(v+w)+', biết '+e[1][0]+' = '+w+'. Hình còn lại bằng mấy?',v,(v+w)+' − '+w+' = '+v,20,'balance-missing'),
 ()=>v63num(e[0][0]+' = '+v+'. Ba hình như thế bằng mấy?',3*v,v+' × 3 = '+3*v,20,'triple'),
 ()=>v63num('Hai '+e[0][0]+' bằng một '+e[1][0]+'. Ba '+e[1][0]+' bằng mấy '+e[0][0]+'?',6,'2 × 3 = 6.',20,'ratio'),
-()=>v63num(e[0][0]+' + '+e[0][0]+' + '+e[1][0]+' = '+(2*v+w)+', biết '+e[1][0]+' = '+w+'. Tìm '+e[0][0]+'.',v,'('+ (2*v+w)+' − '+w+') : 2 = '+v,20,'mixed-balance')
+()=>v63num(e[0][0]+' + '+e[0][0]+' + '+e[1][0]+' = '+(2*v+w)+', biết '+e[1][0]+' = '+w+'. Tìm '+e[0][0]+'.',v,'('+ (2*v+w)+' − '+w+') : 2 = '+v,20,'mixed-balance'),
+()=>v63num('Cân đang thăng bằng. Bên trái có hai túi giống nhau và quả cân '+w+' kg. Bên phải là '+(2*v+w)+' kg. Mỗi túi nặng mấy kg?',v,'Hai túi nặng '+(2*v+w)+' − '+w+' = '+2*v+' kg. Một túi nặng '+2*v+' : 2 = '+v+' kg.',20,'weigh-bags')
 ],d)}
 function v63multi(d){const a=rnd(10,99),b=rnd(2,9),c=a*b;return v63pick([
 ()=>v63num(a+' × '+b+' = ?',c,'Nhân hàng chục và đơn vị rồi cộng.',900,'multiply'),
@@ -879,9 +894,24 @@ function v63peri(d){const a=rnd(5,25),b=rnd(2,a-1),p=2*(a+b);return v63pick([
 ()=>v63num('Hình vuông chu vi '+4*b+' cm. Cạnh dài bao nhiêu cm?',b,4*b+' : 4 = '+b,100,'reverse-square'),
 ()=>v63num('Hình chữ nhật chu vi '+p+' cm, dài '+a+' cm. Rộng bao nhiêu cm?',b,p+' : 2 − '+a+' = '+b,100,'reverse-rectangle'),
 ()=>v63num('Tam giác có ba cạnh '+a+', '+b+', '+a+' cm. Chu vi bao nhiêu cm?',2*a+b,'Cộng ba cạnh.',100,'triangle'),
-()=>v63num('Đi một vòng quanh sân chữ nhật dài '+a+' m, rộng '+b+' m. Đi bao nhiêu mét?',p,'Chu vi = (dài + rộng) × 2.',100,'real-perimeter')
+()=>v63num('Đi một vòng quanh sân chữ nhật dài '+a+' m, rộng '+b+' m. Đi bao nhiêu mét?',p,'Chu vi = (dài + rộng) × 2.',100,'real-perimeter'),
+()=>v63num('Sân chữ nhật dài '+a+' m, rộng '+b+' m. Chừa '+b+' m làm cổng, phần còn lại rào kín. Cần mấy mét rào?',p-b,'Cả vòng sân dài '+p+' m. Trừ phần cổng: '+p+' − '+b+' = '+(p-b)+' m.',100,'fence'),
+()=>v63num('Hình vuông cạnh '+a+' cm và hình chữ nhật có cùng chu vi. Hình chữ nhật rộng '+b+' cm. Chiều dài là mấy cm?',2*a-b,'Nửa chu vi là '+a+' × 2 = '+2*a+' cm. Chiều dài là '+2*a+' − '+b+' = '+(2*a-b)+' cm.',100,'same-perimeter')
 ],d)}
 function v63seq(d,max=100){const k=pk(d===0?[1,2,3]:[2,3,5,10]),a=rnd(0,Math.min(max-5*k,30)),arr=Array.from({length:6},(_,i)=>a+i*k),mode=rnd(0,d===0?1:3);if(mode===0)return v63num('Điền số tiếp theo: '+arr.slice(0,5).join(', ')+', ?',arr[5],'Mỗi số tăng '+k+'.',max,'ascending');if(mode===1)return v63num('Điền số còn thiếu: '+arr.slice(0,2).join(', ')+', ?, '+arr.slice(3).join(', '),arr[2],'Mỗi số tăng '+k+'.',max,'gap');if(mode===2)return v63num('Điền số tiếp theo: '+arr.slice().reverse().slice(0,5).join(', ')+', ?',a,'Mỗi số giảm '+k+'.',max,'descending');return v63num('Dãy '+arr.slice(0,4).join(', ')+' tăng thêm mấy mỗi lần?',k,'Lấy hai số liên tiếp trừ nhau.',max,'step')}
+// Build the clues from a known arrangement so each puzzle has one solution.
+function reasoningPuzzle(d){
+  const [first,middle,last]=sh(NM).slice(0,3);
+  const options=[first,middle,last];
+  const line=first+' → '+middle+' → '+last;
+  const forms=[
+    ()=>v63choice(first+' đứng ngay trước '+middle+'. '+last+' đứng ngay sau '+middle+'. Ai đứng giữa?',options,middle,'Thứ tự từ đầu hàng là '+line+'.','','queue'),
+    ()=>v63choice('Ba bạn thi chạy, không ai về cùng lúc. '+last+' về sau '+middle+'. '+first+' về trước '+middle+'. Ai về đích đầu tiên?',options,first,'Từ nhanh đến chậm: '+line+'.','','finish-order'),
+    ()=>{const [red,blue,gold]=sh(['đỏ','xanh','vàng']);return v63choice('Mỗi bạn cầm một cờ khác màu: '+[red,blue,gold].join(', ')+'. '+first+' cầm cờ '+red+'. '+middle+' không cầm cờ '+gold+'. Ai cầm cờ '+gold+'?',options,last,first+' cầm cờ '+red+', nên '+middle+' chỉ có thể cầm cờ '+blue+'. Cờ '+gold+' thuộc về '+last+'.','','eliminate')},
+    ()=>{const shift=rnd(1,4),half=rnd(shift+1,10);return v63num('Bin chuyển '+shift+' viên bi từ hộp đỏ sang hộp xanh thì mỗi hộp có '+half+' viên. Trước đó hộp xanh có mấy viên?',half-shift,'Hộp xanh vừa nhận thêm '+shift+' viên. Trước đó có '+half+' − '+shift+' = '+(half-shift)+' viên.',20,'reverse-transfer')}
+  ];
+  return pk(forms.slice(0,d===0?2:4))();
+}
 const MT={
 m:[['Làm quen số 1–10','🔟',d=>v63count(d)],['So sánh số lượng','🍓',v63more],['Nhận biết hình dạng','🔺',v63shape],['Cộng trừ bằng hình','🍎',d=>v63as(10,d,true)],['Tìm quy luật','🧩',v63pattern],['Kích thước và vị trí','📏',v63position],['Phân loại và tư duy logic','💡',v63logic]],
 '1':[['Số đến 10','🔢',v63count],['Cộng trừ trong 10','➕',d=>v63as(10,d)],['Cộng trừ trong 20','➖',d=>v63as(20,d)],['Số đến 100','💯',d=>v63place(100,d)],['So sánh số','⚖️',v63compare],['Xem giờ','🕒',d=>v63clock(d,1)],['Tư duy: quy luật','🧩',d=>v63seq(d,100)]],
@@ -902,16 +932,35 @@ function tHome(){
 let v41table=0;
 const v41isTable=i=>['2','3'].includes(S.lv)&&(i===1||i===2);
 const v41key=(i,d,n)=>n?'TABLE:'+S.lv+':'+i+':'+n+':'+d:tK(i,d);
+function tablePractice(i,n,j,d,slot){
+  if(d===0)return v41question(i,n,j);
+  const groups=j+1,total=n*groups;
+  const facts=n+' × '+groups+' = '+total+' nên '+total+' : '+n+' = '+groups+'.';
+  if(d===1){
+    if(slot%3===0)return v41question(i,n,j);
+    if(i===1&&slot%3===1)return v63num(n+' × □ = '+total+'. Số nào bị che?',groups,facts,10,'factor');
+    if(i===2&&slot%3===1)return v63num('□ : '+n+' = '+groups+'. Số nào bị che?',total,facts,10*n,'dividend');
+    return i===1?v63num('Mỗi vỉ có '+n+' chiếc bánh. '+groups+' vỉ có mấy chiếc?',total,facts,10*n,'packs'):
+      v63num('Có '+total+' nhãn vở. Mỗi bạn nhận '+n+' cái. Đủ cho mấy bạn?',groups,facts,10,'share');
+  }
+  const loose=rnd(1,n);
+  if(i===1&&slot%3===0)return v63num('Có '+groups+' túi, mỗi túi '+n+' hạt. Bin lấy ra '+loose+' hạt để gieo. Còn mấy hạt?',total-loose,'Có '+total+' hạt. Còn '+total+' − '+loose+' = '+(total-loose)+'.',10*n,'plant');
+  if(i===1&&slot%3===1)return v63num('Cần xếp '+total+' cốc thành các hàng, mỗi hàng '+n+' cốc. Đã xếp xong một hàng. Còn mấy hàng?',groups-1,facts+' Bớt hàng đã xếp, còn '+(groups-1)+' hàng.',10,'rows-left');
+  if(i===1)return v63num('Một khay có '+n+' cái bánh. Với '+groups+' khay như vậy, còn thiếu mấy cái để có '+(total+loose)+' cái?',loose,'Các khay có '+total+' cái. Còn thiếu '+(total+loose)+' − '+total+' = '+loose+'.',10,'shortfall');
+  if(slot%3===0)return v63num('Có '+(total+loose)+' hạt. Cất riêng '+loose+' hạt, rồi chia đều cho '+n+' bạn. Mỗi bạn nhận mấy hạt?',groups,'Còn '+total+' hạt để chia. '+facts,10,'set-aside');
+  if(slot%3===1)return v63num('Bin chia '+total+' quả cho '+n+' bạn, mỗi bạn bằng nhau. Một bạn ăn một quả. Bạn đó còn mấy quả?',groups-1,facts+' Ăn một quả thì còn '+(groups-1)+' quả.',10,'after-sharing');
+  return v63num('Mỗi hộp đựng '+n+' bút. Bin có '+total+' bút và một hộp trống. Cần lấy thêm mấy hộp để cất hết bút?',groups-1,facts+' Đã có một hộp nên cần thêm '+(groups-1)+' hộp.',10,'boxes-needed');
+}
 function v41question(i,n,j){const x=j+1,p=n*x,ans=i===1?p:x;const o=nopt(ans,3,i===1?0:1,i===1?n*10:10).map(String);return {q:i===1?n+' × '+x+' = ?':p+' : '+n+' = ?',pic:'',o,a:o.indexOf(String(ans)),how:n+' × '+x+' = '+p+', '+p+' : '+n+' = '+x+'.'}}
 function v41art(d){const colors=['#ffc96b','#83d5ae','#c5a6ef'],roofs=['#e56d39','#387e91','#8052a8'];return '<svg viewBox="0 0 240 150" aria-hidden="true"><ellipse cx="120" cy="122" rx="100" ry="23" fill="#79c66b"/><path d="M24 122Q120 164 216 122L202 141Q120 162 38 141Z" fill="#b58b5b"/><path d="M55 115V62L120 24L185 62V115Z" fill="'+colors[d]+'" stroke="#a27a4c" stroke-width="3"/><path d="M41 64L120 15L199 64L188 75L120 35L52 75Z" fill="'+roofs[d]+'"/><rect x="105" y="80" width="30" height="39" rx="11" fill="#986037"/><rect x="67" y="76" width="25" height="24" rx="5" fill="#aee8fb" stroke="white" stroke-width="4"/><rect x="148" y="76" width="25" height="24" rx="5" fill="#aee8fb" stroke="white" stroke-width="4"/><path d="M22 119V88M218 119V88" stroke="#875432" stroke-width="6"/><circle cx="22" cy="81" r="19" fill="#4ba657"/><circle cx="218" cy="81" r="19" fill="#4ba657"/><path d="M120 15V2L145 8L120 14" fill="#f9c242"/><path d="M110 120L96 147H145L132 120" fill="#ead5a0"/></svg>'}
 function tRound(i,n=0){
  reset();CR=i;v41table=n;const x=MT[S.lv][i],isTable=v41isTable(i);
  const tables=isTable?'<section class="v41tables"><h3>Chọn bảng '+(i===1?'nhân':'chia')+'</h3><div class="v41tabs"><button data-table="0" class="'+(!n?'on':'')+'">Chính khóa</button>'+Array.from({length:9},(_,j)=>'<button data-table="'+(j+1)+'" class="'+(n===j+1?'on':'')+'">'+(i===1?'× ':'÷ ')+(j+1)+'</button>').join('')+'</div>'+(n?'<div class="v41facts">'+Array.from({length:10},(_,j)=>'<span>'+esc(i===1?n+' × '+(j+1)+' = '+n*(j+1):n*(j+1)+' : '+n+' = '+(j+1))+'</span>').join('')+'</div>':'<p class="note">Chọn bảng 1–9 để học thuộc và luyện riêng. Điểm mở rộng được lưu riêng.</p>')+'</section>':'';
- $('#app').innerHTML=v2wrap('<section class="v41room"><button class="back" id="bk">← Về bản đồ</button><div class="v41hero">'+mascot+'<div><small>ĐẢO THỬ THÁCH · TOÁN</small><h2>'+esc(isTable&&n?'Bảng '+(i===1?'nhân ':'chia ')+n:x[0])+'</h2><p>Cùng Bin chinh phục 3 sao!</p></div></div>'+tables+'<div class="v41levels">'+TD.map((name,d)=>{const score=S.best[v41key(i,d,n)];return '<button class="v41level" data-td="'+d+'">'+v41art(d)+'<b>'+name+'</b><small>'+['Trại luyện tập','Đền thử thách','Thành trì trí tuệ'][d]+'</small><span class="v41gold">'+('★'.repeat(stars(score))+'☆'.repeat(3-stars(score)))+'</span><span class="v41cta">'+(score==null?'Bắt đầu':score+' điểm · Chơi lại')+' →</span></button>'}).join('')+'</div><p class="note">Tối đa 10 câu đa dạng mỗi lượt. Câu sai có lời giải và được luyện lại một lần.</p></section>');scrollTo(0,0)
+ $('#app').innerHTML=v2wrap('<section class="v41room"><button class="back" id="bk">← Về bản đồ</button><div class="v41hero">'+mascot+'<div><small>ĐẢO THỬ THÁCH · TOÁN</small><h2>'+esc(isTable&&n?'Bảng '+(i===1?'nhân ':'chia ')+n:x[0])+'</h2><p>Cùng Bin chinh phục 3 sao!</p></div></div>'+tables+'<div class="v41levels">'+TD.map((name,d)=>{const score=S.best[v41key(i,d,n)];return '<button class="v41level" data-td="'+d+'">'+v41art(d)+'<b>'+name+'</b><small>'+TDD[d]+'</small><span class="v41gold">'+('★'.repeat(stars(score))+'☆'.repeat(3-stars(score)))+'</span><span class="v41cta">'+(score==null?'Bắt đầu':score+' điểm · Chơi lại')+' →</span></button>'}).join('')+'</div><p class="note">Tối đa 10 câu đa dạng mỗi lượt. Câu sai có lời giải và được luyện lại một lần.</p></section>');scrollTo(0,0)
 }
 function v63valid(q){return q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&new Set(q.o).size===q.o.length&&typeof q.how==='string'}
 function v63session(g,d,count=10){const seen=new Set(),forms=new Map(),all=[];for(let k=0;k<180;k++){const x=g(d);if(!v63valid(x))continue;const key=JSON.stringify([x.q,x.pic,x.o[x.a]]);if(seen.has(key))continue;seen.add(key);all.push(x);const f=x.form||'other';if(!forms.has(f))forms.set(f,[]);forms.get(f).push(x)}const out=[],groups=sh([...forms.values()]);while(out.length<count&&groups.some(a=>a.length)){for(const a of groups){if(a.length&&out.length<count)out.push(a.shift())}}return sh(out)}
-function tStart(i,d,n=v41table){reset();const g=MT[S.lv][i][2];let q;if(n&&v41isTable(i)){const seq=d===0?Array.from({length:10},(_,j)=>j):sh(Array.from({length:10},(_,j)=>j));q=seq.map(j=>v41question(i,n,j))}else{n=0;q=v63session(g,d)}if(!q.length){toast('Chưa tạo được đề phù hợp.');return tRound(i,n)}TL={i,d,table:n,q,n:q.length,c:0,ok:0,lock:0};tShow()}
+function tStart(i,d,n=v41table){reset();const g=MT[S.lv][i][2];let q;if(n&&v41isTable(i)){const seq=d===0?Array.from({length:10},(_,j)=>j):sh(Array.from({length:10},(_,j)=>j));q=seq.map((j,slot)=>tablePractice(i,n,j,d,slot))}else{n=0;q=v63session(g,d)}if(!q.length){toast('Chưa tạo được đề phù hợp.');return tRound(i,n)}TL={i,d,table:n,q,n:q.length,c:0,ok:0,lock:0};tShow()}
 function tShow(){
   const x=TL.q[TL.c];TL.lock=0;
   $('#app').innerHTML=`<div class="lesson v41lesson"><div class="lt"><button class="x" id="tquit" aria-label="Thoát">✕</button><div class="bar"><i style="width:${Math.min(TL.c,TL.n)/TL.q.length*100}%"></i></div><span>${TL.c+1}/${TL.q.length}</span></div>
@@ -1074,6 +1123,36 @@ function v27stats(){const x=v27load();return '<div class="v27stats">'+v27topics(
 const v63isLetter=t=>t.w.every(z=>/^[A-Z]$/.test(z[0]));
 const v63picOk=t=>new Set(t.w.map(z=>z[2])).size===t.w.length&&t.w.every(z=>z[2]&&z[2]!==z[0]);
 function v63opts(ans,same,more){const o=[ans];for(const v of sh(same).concat(sh(more)))if(o.length<4&&v&&!o.includes(v))o.push(v);return sh(o)}
+const englishClues={
+  'Con vật':['Con gì kêu meo meo?','cat'], 'Màu sắc':['Bin pha màu cho lá cây. Chọn thẻ ghi màu xanh lá.','green'],
+  'Hoa quả':['Bin bóc vỏ một quả chuối. Trên thẻ của Bin có từ nào?','banana'],
+  'Cơ thể':['Bin nhắm mắt mà vẫn nghe được tiếng chuông. Bộ phận nào giúp Bin nghe?','ear'],
+  'Đồ chơi':['I fly in the sky on a string. What toy am I?','kite'],
+  'Ở trường':['Bin cần xem mấy giờ rồi. Chọn đồ vật giúp Bin.','clock'],
+  'Nông trại':['I have feathers. I swim and say “quack”. What am I?','duck'],
+  'Thiên nhiên':['Bin thấy nhiều giọt nước rơi từ mây. Chọn từ chỉ hiện tượng này.','rain'],
+  'Xe cộ':['I travel on rails. What am I?','train'],
+  'Thời tiết':['After the rain, I see a band of many colours in the sky. What is it?','rainbow'],
+  'Quần áo':['I wear these on my feet when I go out. What are they?','shoes'],
+  'Món ngon':['My snack is cold, sweet and melts in the sun. What is it?','ice cream'],
+  'Đồ dùng học tập':['I draw a straight line with it and measure my pencil. What is it?','ruler'],
+  'Cơ thể của em':['Close them and you cannot see. Which body parts are they?','eyes'],
+  'Gia đình':['She is my mother’s daughter. I am her brother. Who is she?','sister'],
+  'Thú cưng':['My pet swims in a tank. Which pet is it?','fish'],
+  'Bữa ăn':['I crack its shell before I cook it. What is it?','egg']
+};
+function englishChallenge(T,d){
+  const clue=englishClues[T.t];
+  if(clue&&T.w.some(w=>w[0]===clue[1])&&Math.random()<0.45){
+    const answer=T.w.find(w=>w[0]===clue[1]);
+    const o=v63opts(answer[0],T.w.map(w=>w[0]),[]);
+    return {q:clue[0],o,a:o.indexOf(answer[0]),how:answer[0]+' nghĩa là '+answer[1]+'.',form:'context',pic:''};
+  }
+  const [left,right,extra]=sh(T.w);
+  const correct=left[0]+' · '+right[0];
+  const options=[correct,right[0]+' · '+left[0],left[0]+' · '+extra[0]];
+  return v63choice('Bin cần hai thẻ theo thứ tự: '+left[1]+' rồi đến '+right[1]+'. Chọn đúng cặp thẻ.',options,correct,'Thẻ đầu là '+left[0]+', thẻ sau là '+right[0]+'.','','ordered-pair');
+}
 function v63enq(T){const words=T.w,w=pk(words),all=D(),near=all.filter(t=>t!==T&&!v63isLetter(t)&&v63picOk(t));
  const mk=(q,ans,same,more,how,pic='')=>{const o=v63opts(ans,same,more);return {q,pic,o,a:o.indexOf(ans),how}};
  if(v63isLetter(T)){const up=Math.random()<.5,L=w[0];const r=up?mk('Chữ “'+L+'” viết thường là chữ nào?',L.toLowerCase(),words.map(z=>z[0].toLowerCase()).filter(z=>z!==L.toLowerCase()),[],L+' viết thường là '+L.toLowerCase()+'.'):mk('Chữ “'+L.toLowerCase()+'” viết hoa là chữ nào?',L,words.map(z=>z[0]).filter(z=>z!==L),[],L.toLowerCase()+' viết hoa là '+L+'.');r.word=L;return r}
@@ -1086,7 +1165,7 @@ function v63core(T,w,k,how,words,near,mk){
  if(k==='gram'){const g=pk(T.q),ans=g[1][g[2]],o=sh(g[1].slice());return {q:'Chọn từ đúng: '+g[0],pic:'',o,a:o.indexOf(ans),how:g[0].replace('___',ans)}}
  const x=pk(T.s);return mk('Câu “'+x[0]+'” có nghĩa là gì?',x[1],T.s.map(z=>z[1]).filter(z=>z!==x[1]),near.flatMap(t=>(t.s||[]).map(z=>z[1])),x[0]+' = '+x[1]);
 }
-function v27make(i,d){let q;if(V27Subject==='math'){q=MT[S.lv][i][2](d)}else{q=v63enq(D()[i])}return {...q,subject:V27Subject,grade:S.lv,topic:i,topicName:v27topics()[i],difficulty:d}}
+function v27make(i,d){let q;if(V27Subject==='math'){q=MT[S.lv][i][2](d)}else{q=d>0&&Math.random()<0.6?englishChallenge(D()[i],d):v63enq(D()[i])}return {...q,subject:V27Subject,grade:S.lv,topic:i,topicName:v27topics()[i],difficulty:d}}
 
 /* V2.8 advanced exam helpers */
 const v28norm=x=>String(x??'').normalize('NFC').trim().toLocaleLowerCase('vi').replace(/\s+/g,' ');
@@ -1100,7 +1179,7 @@ function v28sync(){if(!V2E)return;const e=V2E,el=$('#v28done');if(el)el.textCont
 function v28persist(){if(!V2E)return;try{localStorage.setItem(v28draftkey(),JSON.stringify({...V2E,marks:[...V2E.marks]}))}catch(_){}}
 function v28clear(){try{localStorage.removeItem(v28draftkey())}catch(_){}}
 function v28resume(){const x=v28saved();if(!x)return v2setup();reset();v2stop();V2E={...x,marks:new Set(x.marks||[])};V27Subject=x.subject;V27Mode=x.mode;S.lv=x.grade;save();v2show();if(V2E&&V2E.end)V2T=setInterval(v2tick,250)}
-function v28decorate(q,i){if(q.kind)return q;const k=i%6;if(q.subject==='math'&&q.grade!=='m'&&k===1&&/^\d+$/.test(String(q.o[q.a])))return {...q,kind:'fill'};
+function v28decorate(q,i){if(q.kind||q.form==='context'||q.form==='ordered-pair')return q;const k=i%6;if(q.subject==='math'&&q.grade!=='m'&&k===1&&/^\d+$/.test(String(q.o[q.a])))return {...q,kind:'fill'};
 if(q.subject==='math'&&q.grade!=='m'&&k===3&&/^(Số đến|So sánh số)/i.test(q.topicName)){const max=q.topicName.includes('1000')?1000:q.topicName.includes('100')?100:q.topicName.includes('10')?10:q.grade==='1'?20:100;const nums=sh(Array.from({length:Math.min(max+1,25)},(_,j)=>j)).slice(0,4).map(n=>n*(max>=100?Math.floor(max/25):1));const solution=nums.map((_,j)=>j).sort((a,b)=>nums[a]-nums[b]);return {...q,q:'Xếp các số từ bé đến lớn.',pic:'',kind:'order',tokens:nums,solution,o:[solution.map(j=>nums[j]).join(' → ')],a:0,how:'So sánh các số rồi xếp theo thứ tự tăng dần.'}}
 if(q.subject==='en'){const words=D()[q.topic].w;if(k===2&&words.length>=3){const picked=sh(words).filter((w,j,a)=>a.findIndex(z=>z[0]===w[0]||z[1]===w[1])===j).slice(0,3);if(picked.length===3){const left=picked.map(w=>w[0]),right=sh(picked.map(w=>w[1])),solution=picked.map(w=>right.indexOf(w[1]));return {...q,q:'Nối từ tiếng Anh với nghĩa tiếng Việt.',kind:'match',left,right,solution,pic:'',o:[left.map((w,j)=>w+' — '+right[solution[j]]).join('; ')],a:0,how:'Ghép mỗi từ với nghĩa tương ứng.'}}}
 if(k===4&&(AU[AUK(words[0][0])]||typeof speechSynthesis!=='undefined'&&speechSynthesis.getVoices().some(v=>/^en/i.test(v.lang)))){const w=pk(words),pool=D().flatMap(t=>t.w),o=sh([w[1],...sh([...new Set(pool.map(z=>z[1]).filter(z=>z!==w[1]))]).slice(0,3)]);return {...q,q:'Nghe từ tiếng Anh và chọn nghĩa đúng.',kind:'listen',audioWord:w[0],o,a:o.indexOf(w[1]),how:w[0]+' = '+w[1]}}
@@ -1128,7 +1207,7 @@ function v29answer(a){const g=V29;if(!g||g.lock)return;g.lock=true;const q=g.q[g
 function v29finish(){const g=V29;if(!g||g.profile!==P.cur)return v29hub();V29=null;const h=v29history();h.push({date:Date.now(),grade:S.lv,game:g.id,correct:g.correct,total:g.q.length});try{localStorage.setItem('dao-games:'+P.cur,JSON.stringify(h.slice(-100)))}catch(_){}addXP(g.correct*5);bump();save();top();$('#app').innerHTML=v2wrap('<section class="v2pane end">'+binPose('jump')+'<h2>Hoàn thành thử thách!</h2><p class="score">'+g.correct+'/'+g.q.length+'</p><p>+'+(g.correct*5)+' XP</p><button class="go" data-v2="game-start" data-g="'+g.id+'">Chơi lại</button><button class="back" data-v2="games">Về công viên</button></section>')}
 
 function v2setup(){reset();v2stop();const weak=v27weak(),wrong=v27load().wrong.filter(q=>q.subject===V27Subject&&q.grade===S.lv),topics=v27topics();if(V27Topic>=topics.length)V27Topic=-1;$('#app').innerHTML=v2wrap('<h2>Đấu trường trí tuệ</h2><p class="note">Luyện thi thông minh · đề tự sinh, không phải đề chính thức</p>'+(v28saved()?'<section class="v2pane"><b>Có bài đang làm được lưu trên máy.</b><button class="go" data-v2="resume">Tiếp tục bài đang làm</button></section>':'')+'<section class="v2pane"><h3>Chọn môn và lớp</h3><nav class="lv">'+[['math','Toán'],['en','Tiếng Anh']].map(([v,n])=>'<button data-v2="subject" data-n="'+v+'" class="'+(V27Subject===v?'on':'')+'">'+n+'</button>').join('')+'</nav><nav class="lv">'+['m','1','2','3'].map(id=>'<button data-v2="grade" data-n="'+id+'" class="'+(S.lv===id?'on':'')+'">'+LV[id].n+'</button>').join('')+'</nav><h3>Chọn cách luyện</h3><div class="v27modes">'+[['mixed','Thi tổng hợp','Đề phủ các chủ đề, có đồng hồ'],['smart','Ôn điểm yếu',weak.length?'Ưu tiên '+weak.slice(0,2).map(t=>t.name).join(', '):'Chưa đủ dữ liệu: bắt đầu bằng đề tổng hợp'],['wrong','Sổ câu sai',wrong.length+' câu cần ôn'],['topic','Theo chủ đề','Tập trung một kiến thức']].map(([v,n,desc])=>'<button data-v2="mode" data-n="'+v+'" class="v27mode '+(V27Mode===v?'on':'')+'" '+(v==='wrong'&&!wrong.length?'disabled':'')+'><b>'+n+'</b><small>'+esc(desc)+'</small></button>').join('')+'</div>'+(V27Mode==='topic'?'<label>Chủ đề <select id="v27topic">'+topics.map((n,i)=>'<option value="'+i+'" '+(V27Topic===i?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>':'')+'<nav class="lv">'+[10,20,30].map(n=>'<button data-v2="count" data-n="'+n+'" class="'+(V27Count===n?'on':'')+'">'+n+' câu</button>').join('')+'</nav><p>'+(V27Mode==='mixed'?V27Count+' phút · đáp án sau khi nộp':'Không giới hạn thời gian · đáp án sau khi nộp')+'</p><button class="go" data-v2="start">Bắt đầu</button></section><section class="v2pane"><h3>Năng lực theo chủ đề</h3><p class="note">Dựa trên tối đa 20 lượt trả lời gần nhất mỗi chủ đề. Cần ít nhất 3 lượt để đề xuất ôn điểm yếu.</p>'+v27stats()+'</section>');scrollTo(0,0)}
-function v2start(){if(v28saved()&&!confirm('Thay bài thi đang lưu bằng đề mới?'))return;const sel=$('#v27topic');if(sel)V27Topic=+sel.value;reset();v2stop();const topics=v27topics(),weak=v27weak(),q=[],seen=new Set(),stats=v27load().stats,wrong=v27load().wrong.filter(x=>x.subject===V27Subject&&x.grade===S.lv);let tries=0;const add=x=>{if(x&&V27Mode!=='wrong')x=v28decorate(x,q.length);if(!x||!Array.isArray(x.o)||x.a<0||x.a>=x.o.length||new Set(x.o).size!==x.o.length)return;const k=v27signature(x);if(seen.has(k))return;if(x.word&&++tries<V27Count*20){const wk='w:'+x.topic+':'+x.word;if(seen.has(wk))return;seen.add(wk)}seen.add(k);q.push(x)};if(V27Mode==='wrong'){wrong.slice(0,V27Count).forEach(add)}else{let pool=topics.map((_,i)=>i);if(V27Mode==='topic')pool=[Math.max(0,V27Topic)];for(let j=0;j<V27Count*40&&q.length<V27Count;j++){let i=pool[(q.length+Math.floor(j/Math.max(1,V27Count)))%pool.length];if(V27Mode==='smart'&&weak.length&&q.length%3!==2)i=weak[Math.floor(q.length/3)%Math.min(3,weak.length)].i;const a=stats[v27id(V27Subject,S.lv,i)],p=v27rate(a);const d=V27Mode==='smart'&&p!==null?p<.6?0:p<.85?1:2:Math.floor(q.length/pool.length)%3;try{add(v27make(i,d))}catch(err){console.warn('Question generator failed',i,d,err)}}}if(!q.length){toast('Chưa có câu hỏi phù hợp.');return v2setup()}if(q.length<V27Count)toast('Có '+q.length+' câu khác nhau phù hợp.');V2E={q,a:Array(q.length).fill(-1),i:0,end:V27Mode==='mixed'?Date.now()+q.length*60000:null,profile:P.cur,grade:S.lv,subject:V27Subject,mode:V27Mode,marks:new Set(),started:Date.now()};v28persist();v2show();if(V2E&&V2E.end)V2T=setInterval(v2tick,250)}
+function v2start(){if(v28saved()&&!confirm('Thay bài thi đang lưu bằng đề mới?'))return;const sel=$('#v27topic');if(sel)V27Topic=+sel.value;reset();v2stop();const topics=v27topics(),weak=v27weak(),q=[],seen=new Set(),stats=v27load().stats,wrong=v27load().wrong.filter(x=>x.subject===V27Subject&&x.grade===S.lv);let tries=0;const add=x=>{if(x&&V27Mode!=='wrong')x=v28decorate(x,q.length);if(!x||!Array.isArray(x.o)||x.a<0||x.a>=x.o.length||new Set(x.o).size!==x.o.length)return;const k=v27signature(x);if(seen.has(k))return;if(x.word&&++tries<V27Count*20){const wk='w:'+x.topic+':'+x.word;if(seen.has(wk))return;seen.add(wk)}seen.add(k);q.push(x)};if(V27Mode==='wrong'){wrong.slice(0,V27Count).forEach(add)}else{let pool=topics.map((_,i)=>i);if(V27Mode==='topic')pool=[Math.max(0,V27Topic)];for(let j=0;j<V27Count*40&&q.length<V27Count;j++){let i=pool[(q.length+Math.floor(j/Math.max(1,V27Count)))%pool.length];if(V27Mode==='smart'&&weak.length&&q.length%3!==2)i=weak[Math.floor(q.length/3)%Math.min(3,weak.length)].i;const a=stats[v27id(V27Subject,S.lv,i)],p=v27rate(a);const d=V27Mode==='smart'&&p!==null?p<.6?0:p<.85?1:2:(pool.length===1?q.length:i+Math.floor(q.length/pool.length))%3;try{add(v27make(i,d))}catch(err){console.warn('Question generator failed',i,d,err)}}}if(!q.length){toast('Chưa có câu hỏi phù hợp.');return v2setup()}if(q.length<V27Count)toast('Có '+q.length+' câu khác nhau phù hợp.');V2E={q,a:Array(q.length).fill(-1),i:0,end:V27Mode==='mixed'?Date.now()+q.length*60000:null,profile:P.cur,grade:S.lv,subject:V27Subject,mode:V27Mode,marks:new Set(),started:Date.now()};v28persist();v2show();if(V2E&&V2E.end)V2T=setInterval(v2tick,250)}
 function v2tick(){if(!V2E||!V2E.end)return;const sec=Math.max(0,Math.ceil((V2E.end-Date.now())/1000)),el=$('#v2time');if(el)el.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(!sec)v2finish()}
 function v2show(){const e=V2E,x=e.q[e.i];$('#app').innerHTML=v2wrap('<div class="v2exam"><section class="v2pane"><p>Câu '+(e.i+1)+' / '+e.q.length+' · '+esc(x.topicName)+'</p><h2>'+esc(x.q)+'</h2>'+x.pic+v28render(x,e.a[e.i])+'<button class="back" data-v2="mark">'+(e.marks.has(e.i)?'★ Đã đánh dấu':'☆ Đánh dấu xem lại')+'</button><div class="row"><button class="go alt" data-v2="prev" '+(e.i===0?'disabled':'')+'>Câu trước</button><button class="go alt" data-v2="next" '+(e.i===e.q.length-1?'disabled':'')+'>Câu sau</button></div></section><aside class="v2pane"><div class="v2clock" id="v2time">'+(e.end?'':'Ôn tập tự do')+'</div><p id="v28done">Đã làm '+e.a.filter((a,i)=>v28answered(e.q[i],a)).length+'/'+e.q.length+'</p><div class="v2numbers">'+e.q.map((_,i)=>'<button data-v2="jump" data-n="'+i+'" class="'+(e.i===i?'current ': '')+(v28answered(e.q[i],e.a[i])?'answered':'')+(e.marks.has(i)?' marked':'')+'">'+(i+1)+'</button>').join('')+'</div><button style="margin-top:16px" class="go" data-v2="submit">Nộp bài</button></aside></div>');v2tick()}
 function v2finish(){if(!V2E)return;const e=V2E;v28clear();v2stop();if(e.profile!==P.cur)return v2hub();const score=e.q.filter((q,i)=>v28correct(q,e.a[i])).length;e.q.forEach((q,i)=>{if(v28answered(q,e.a[i]))v27record(q,v28correct(q,e.a[i]))});const k='V2EXAM:'+P.cur;try{const h=JSON.parse(localStorage.getItem(k)||'[]');h.push({date:Date.now(),grade:e.grade,subject:e.subject,mode:e.mode,seconds:e.end?Math.max(0,Math.round((Math.min(Date.now(),e.end)-e.started)/1000)):null,score,total:e.q.length});localStorage.setItem(k,JSON.stringify(h.slice(-100)))}catch(_){}addXP(score*10);bump();save();top();$('#app').innerHTML=v2wrap('<section class="v2pane end">'+binPose('jump')+'<h2>Hoàn thành bài thi!</h2><p class="score">'+score+'/'+e.q.length+'</p><p>+'+score*10+' XP</p><button class="go" data-v2="exam">Làm đề mới</button><button class="back" data-v2="reviewweak">Ôn điểm yếu ngay</button></section><section class="v2pane"><h3>Ôn lại câu chưa đúng</h3>'+ (e.q.map((q,i)=>v28correct(q,e.a[i])?'':'<div class="v2review"><b>Câu '+(i+1)+': '+esc(q.q)+'</b><br>'+q.pic+'Bé chọn: '+(!v28answered(q,e.a[i])?'Chưa trả lời':esc(v28answer(q,e.a[i])))+'<br>Đáp án: '+esc(v28solution(q))+'<br>'+esc(q.how||'')+'</div>').join('')||'<p>Bé trả lời đúng tất cả!</p>')+'</section>');scrollTo(0,0)}
