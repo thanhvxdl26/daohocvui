@@ -465,7 +465,7 @@ const reset=()=>{L=null;ML=null;FG=null;TL=null};
 
 
 
-function v31mathmap(){const d=MT['2'],areas=[[2,1,33,39,'0,18 18,0 79,0 100,35 100,75 85,100 12,100 0,74'],[35,1,25,28,'0,32 20,0 82,0 100,32 96,85 75,100 12,95 0,65'],[63,2,24,30,'0,30 15,0 85,0 100,30 100,80 78,100 15,94 0,68'],[73,28,24,30,'0,40 18,7 75,0 100,30 100,80 78,100 15,95 0,70'],[41,32,27,31,'0,42 17,12 68,0 91,24 100,67 85,91 55,100 13,89 0,72'],[10,30,26,37,'0,46 20,14 32,0 63,0 82,22 100,62 97,84 72,100 20,95 0,80'],[17,65,30,30,'0,47 17,22 32,0 75,4 100,47 100,72 82,94 48,100 12,86 0,70'],[52,58,37,39,'0,42 20,12 45,0 74,7 98,38 100,78 82,96 42,100 12,85 0,66']],mobile=[[5,1,54,19],[50,13,48,17],[3,22,46,18],[49,32,49,16],[3,41,49,17],[49,46,49,22],[3,61,52,16],[12,74,78,24]],labels=['Cộng trừ','Nhân 2, 5','Chia 2, 5','Số đến 1000','Đo độ dài','Xem giờ','Toán lời văn','Cân bằng'];return '<div class="v6math"><picture><source media="(max-width:700px)" srcset="img/math-grade2-mobile.webp"><img src="img/math-map-grade2.webp" width="1439" height="810" alt="Tám đảo Toán lớp 2" draggable="false"></picture>'+d.map((x,i)=>{const n=tSt(i),[l,t,w,h]=areas[i],[ml,mt,mw,mh]=mobile[i];return '<button data-tr="'+i+'" class="v6island '+(n>=9?'complete':'')+'" style="--x:'+l+'%;--y:'+t+'%;--w:'+w+'%;--h:'+h+'%;--mx:'+ml+'%;--my:'+mt+'%;--mw:'+mw+'%;--mh:'+mh+'%" aria-label="'+esc(x[0])+', '+n+'/9 sao"><span>'+labels[i]+(n>=9?' ✓':'')+'</span></button>'}).join('')+'</div><p class="v31hint">Chạm trực tiếp vào hòn đảo để học.</p>'}
+function v31mathmap(){const d=MT['2'].slice(0,8),areas=[[2,1,33,39,'0,18 18,0 79,0 100,35 100,75 85,100 12,100 0,74'],[35,1,25,28,'0,32 20,0 82,0 100,32 96,85 75,100 12,95 0,65'],[63,2,24,30,'0,30 15,0 85,0 100,30 100,80 78,100 15,94 0,68'],[73,28,24,30,'0,40 18,7 75,0 100,30 100,80 78,100 15,95 0,70'],[41,32,27,31,'0,42 17,12 68,0 91,24 100,67 85,91 55,100 13,89 0,72'],[10,30,26,37,'0,46 20,14 32,0 63,0 82,22 100,62 97,84 72,100 20,95 0,80'],[17,65,30,30,'0,47 17,22 32,0 75,4 100,47 100,72 82,94 48,100 12,86 0,70'],[52,58,37,39,'0,42 20,12 45,0 74,7 98,38 100,78 82,96 42,100 12,85 0,66']],mobile=[[5,1,54,19],[50,13,48,17],[3,22,46,18],[49,32,49,16],[3,41,49,17],[49,46,49,22],[3,61,52,16],[12,74,78,24]],labels=['Cộng trừ','Nhân 2, 5','Chia 2, 5','Số đến 1000','Đo độ dài','Xem giờ','Toán lời văn','Cân bằng'];return '<div class="v6math"><picture><source media="(max-width:700px)" srcset="img/math-grade2-mobile.webp"><img src="img/math-map-grade2.webp" width="1439" height="810" alt="Tám đảo Toán lớp 2" draggable="false"></picture>'+d.map((x,i)=>{const n=tSt(i),[l,t,w,h]=areas[i],[ml,mt,mw,mh]=mobile[i];return '<button data-tr="'+i+'" class="v6island '+(n>=9?'complete':'')+'" style="--x:'+l+'%;--y:'+t+'%;--w:'+w+'%;--h:'+h+'%;--mx:'+ml+'%;--my:'+mt+'%;--mw:'+mw+'%;--mh:'+mh+'%" aria-label="'+esc(x[0])+', '+n+'/9 sao"><span>'+labels[i]+(n>=9?' ✓':'')+'</span></button>'}).join('')+'</div><p class="v31hint">Chạm trực tiếp vào hòn đảo để học.</p>'}
 const V61M={m:[7,17,18,10,34,14,4],'1':[7,10,10,13,17,15,34],'2':[10,11,12,13,14,15,16,17],'3':[10,11,12,19,33,18,16,34]};
 const V61E={m:[4,5,6,7,8,9],'1':[22,23,24,25,26,8],'2':[22,27,24,26,28,29],'3':[30,5,9,31,32,29]};
 function v61icon(n){if(!Number.isInteger(n)||n<0||n>=35)throw Error('Invalid icon');return '<span class="v61icon" aria-hidden="true" style="--ix:'+((n%6)*20)+'%;--iy:'+(Math.floor(n/6)*20)+'%"></span>'}
@@ -912,14 +912,69 @@ function reasoningPuzzle(d){
   ];
   return pk(forms.slice(0,d===0?2:4))();
 }
+function towerPicture(heights){
+  const unit=30,depth=9,top=12;
+  const base=top+Math.max(...heights)*unit;
+  const width=heights.length*unit+depth+4;
+  const colors=['#f9be60','#8ddbd6','#b7b1ed','#9cd192'];
+  const faces=[];
+  heights.forEach((height,col)=>{
+    const x=2+col*unit;
+    for(let level=1;level<=height;level++){
+      const y=base-level*unit;
+      if(level>=(heights[col+1]||0)+1)faces.push('<path fill="#628294" d="M '+(x+unit)+' '+y+' l '+depth+' -'+depth+' v '+unit+' l -'+depth+' '+depth+' Z"/>');
+      if(level===height)faces.push('<path fill="#fff0cc" d="M '+x+' '+y+' l '+depth+' -'+depth+' h '+unit+' l -'+depth+' '+depth+' Z"/>');
+      faces.push('<rect fill="'+colors[col]+'" x="'+x+'" y="'+y+'" width="'+unit+'" height="'+unit+'"/>');
+    }
+  });
+  return '<svg role="img" aria-label="Chiều cao từng cột từ trái sang phải: '+heights.join(', ')+' khối" viewBox="0 0 '+width+' '+(base+4)+'" style="display:block;width:auto;max-width:95%;height:clamp(140px,26vh,230px);margin:12px auto"><g stroke="#324458" stroke-width="1.5" stroke-linejoin="round">'+faces.join('')+'</g></svg>';
+}
+function towerPuzzle(grade,d){
+  const count=grade==='m'||d===0?2:grade==='1'||d===1?3:4;
+  const maxHeight=grade==='m'?3:grade==='1'?4:grade==='2'?5:6;
+  const high=rnd(2,maxHeight);
+  const heights=sh([high,rnd(1,high-1),...Array.from({length:count-2},()=>rnd(1,high))]);
+  const low=Math.min(...heights),total=heights.reduce((a,b)=>a+b,0);
+  const missing=heights.map(h=>high-h);
+  const add=missing.reduce((a,b)=>a+b,0),remove=total-count*low;
+  const cap=grade==='m'?10:grade==='1'?20:100;
+  const make=(q,answer,how,form,hint)=>({...v63num(q,answer,how,cap,form,towerPicture(heights)),hint});
+  const forms=[
+    ()=>make('Cột cao nhất có mấy khối?',high,'Các cột cao '+heights.join(', ')+' khối. Cột cao nhất có '+high+' khối.','tower-high','Tìm cột có đỉnh cao nhất. Đếm từ dưới lên, mỗi mặt trước là một khối.'),
+    ()=>make('Hình có tất cả bao nhiêu khối?',total,heights.join(' + ')+' = '+total+' khối.','tower-total','Đếm từng cột rồi gộp các số vừa đếm.'),
+    ()=>make('Cột cao nhất hơn cột thấp nhất mấy khối?',high-low,high+' − '+low+' = '+(high-low)+' khối.','tower-gap','So hai cột từ dưới lên. Đếm phần nhô lên ở cột cao.'),
+    ()=>make('Cần thêm tất cả mấy khối để mọi cột cao bằng cột cao nhất?',add,'Cần thêm vào từng cột từ trái sang phải: '+missing.join(', ')+'. Tổng cộng '+missing.join(' + ')+' = '+add+' khối.','tower-fill','Tưởng tượng một đường ngang qua đỉnh cột cao nhất. Đếm các ô trống bên dưới đường đó.'),
+    ()=>make('Muốn mọi cột cao bằng cột thấp nhất, cần lấy xuống tất cả mấy khối?',remove,'Mỗi cột giữ lại '+low+' khối. Số khối bỏ ra là '+heights.map(h=>h-low).join(' + ')+' = '+remove+'.','tower-trim','Giữ nguyên cột thấp nhất. Đếm phần của các cột khác cao hơn đỉnh cột này.')
+  ];
+  return pk(d===0?forms.slice(0,3):d===1?forms.slice(1,4):forms.slice(2))();
+}
 const MT={
 m:[['Làm quen số 1–10','🔟',d=>v63count(d)],['So sánh số lượng','🍓',v63more],['Nhận biết hình dạng','🔺',v63shape],['Cộng trừ bằng hình','🍎',d=>v63as(10,d,true)],['Tìm quy luật','🧩',v63pattern],['Kích thước và vị trí','📏',v63position],['Phân loại và tư duy logic','💡',v63logic]],
 '1':[['Số đến 10','🔢',v63count],['Cộng trừ trong 10','➕',d=>v63as(10,d)],['Cộng trừ trong 20','➖',d=>v63as(20,d)],['Số đến 100','💯',d=>v63place(100,d)],['So sánh số','⚖️',v63compare],['Xem giờ','🕒',d=>v63clock(d,1)],['Tư duy: quy luật','🧩',d=>v63seq(d,100)]],
 '2':[['Cộng trừ trong 100','➕',d=>v63as(100,d)],['Bảng nhân 2, 5','✖️',d=>v63times([2,5],d)],['Bảng chia 2, 5','➗',d=>v63times([2,5],d,true)],['Số đến 1000','🔢',d=>v63place(1000,d)],['Đo độ dài','📏',v63length],['Xem đồng hồ','🕒',d=>v63clock(d,2)],['Toán có lời văn','📖',d=>v63word(d)],['Tư duy: cân thăng bằng','⚖️',v63bal]],
 '3':[['Cộng trừ đến 10 000','➕',d=>v63as(10000,d)],['Bảng nhân 6–9','✖️',d=>v63times([6,7,8,9],d)],['Phép chia','➗',d=>v63times([2,3,4,5,6,7,8,9],d,true)],['Nhân số có hai chữ số','🧮',v63multi],['Tìm x','❓',v63x],['Chu vi hình','📐',v63peri],['Toán hai bước','📖',d=>v63word(d,1000)],['Tư duy: dãy số','🧩',d=>v63seq(d,1000)]]
 };
+for(const grade of Object.keys(MT))MT[grade].push(['Toán tư duy · Tháp khối','🧊',d=>towerPuzzle(grade,d)]);
+function gridPuzzle(grade,d){
+  const rows=grade==='1'?1:rnd(2,grade==='3'?4:3), cols=rnd(2,grade==='1'?4:5);
+  const w=cols*36,h=rows*36;
+  const lines=[];
+  for(let i=0;i<=cols;i++)lines.push('M'+(8+i*36)+' 8v'+h);
+  for(let i=0;i<=rows;i++)lines.push('M8 '+(8+i*36)+'h'+w);
+  const pic='<svg role="img" aria-label="Lưới có '+rows+' hàng và '+cols+' cột" viewBox="0 0 '+(w+16)+' '+(h+16)+'" style="width:min(100%,300px);max-height:200px"><rect x="8" y="8" width="'+w+'" height="'+h+'" fill="#e4f5ee"/><path d="'+lines.join(' ')+'" stroke="#396756" stroke-width="3" fill="none"/></svg>';
+  const make=(q,n,how,form,hint)=>({...v63num(q,n,how,grade==='1'?20:100,form,pic),hint});
+  if(d===0)return make('Hình có bao nhiêu ô vuông nhỏ?',rows*cols,'Mỗi hàng có '+cols+' ô. Có '+rows+' hàng nên có '+rows*cols+' ô nhỏ.','grid-cells','Đếm theo từng hàng.');
+  if(grade==='1'&&d===2)return make('Muốn nối thêm hai ô vuông nhỏ vào đầu bên phải của hàng, cần thêm mấy que?',6,'Mỗi ô mới dùng chung một cạnh với ô liền trước. Hai ô cần 3 + 3 = 6 que.','grid-extend','Vẽ tiếp từng ô, giữ lại cạnh đã có.');
+  if(grade==='1'||d===1){
+    const across=(rows+1)*cols,down=(cols+1)*rows;
+    return make('Mỗi cạnh ô nhỏ là một que. Cả hình cần mấy que?',across+down,'Có '+across+' que nằm ngang và '+down+' que dựng đứng. Tổng là '+(across+down)+' que.','grid-sticks','Đếm hết các que ngang rồi mới đếm que dọc.');
+  }
+  const sizes=Array.from({length:Math.min(rows,cols)},(_,i)=>(rows-i)*(cols-i));
+  return make('Đếm tất cả hình vuông, kể cả hình ghép từ nhiều ô nhỏ.',sizes.reduce((a,b)=>a+b,0),sizes.map((n,i)=>'Cỡ '+(i+1)+' × '+(i+1)+' có '+n+' hình').join('. ')+'. Cộng các nhóm: '+sizes.join(' + ')+'.','grid-squares','Đếm hình 1 × 1, rồi trượt một khung 2 × 2 qua từng vị trí. Tiếp tục với khung lớn hơn.');
+}
+for(const grade of ['1','2','3'])MT[grade].push(['Toán tư duy · Ghép và đếm hình','🟩',d=>gridPuzzle(grade,d)]);
 const TD=['Cơ bản','Vận dụng','Nâng cao'],TDD=['Làm quen, tính trực tiếp','Tìm số còn thiếu, so sánh','Bài toán có lời, suy luận'];
-const tK=(i,d)=>'T'+S.lv+':'+(S.lv==='m'?([1,2,3,4,5,6,7][i]):i)+'-'+d;
+const tK=(i,d)=>'T'+S.lv+':'+(S.lv==='m'?(i+1):i)+'-'+d;
 const tSt=i=>[0,1,2].reduce((a,d)=>a+stars(S.best[tK(i,d)]),0);
 const plain=h=>h.replace(/<[^>]+>/g,' ').replace(/−/g,' trừ ').replace(/×/g,' nhân ').replace(/ : /g,' chia ').replace(/\+/g,' cộng ').replace(/=\s*\?/g,' bằng mấy').replace(/x =/g,'x bằng').replace(/\?/g,'');
 let TL=null;
@@ -966,6 +1021,7 @@ function tShow(){
   $('#app').innerHTML=`<div class="lesson v41lesson"><div class="lt"><button class="x" id="tquit" aria-label="Thoát">✕</button><div class="bar"><i style="width:${Math.min(TL.c,TL.n)/TL.q.length*100}%"></i></div><span>${TL.c+1}/${TL.q.length}</span></div>
   ${x.again?'<p class="note" style="margin:10px 0 0">Làm lại câu lúc nãy nhé</p>':''}
   <div class="v41coach">${mascot}<span>Con chọn đáp án, xem lại rồi bấm <b>Kiểm tra</b> nhé!</span></div><h2 class="qp mq">${esc(x.q)} <button class="spk" id="tread" aria-label="Đọc câu hỏi">🔊</button></h2>${x.pic}
+  ${x.hint?'<details style="margin:8px auto;max-width:34em"><summary>💡 Xem gợi ý</summary>'+esc(x.hint)+'</details>':''}
   <div class="opts${x.big?' pics':''}">${x.o.map((o,j)=>`<button class="opt${x.big?' pic':''}" data-to="${j}">${esc(o)}</button>`).join('')}</div></div><div class="foot" id="foot"><button class="go" id="tchk" disabled>Kiểm tra</button></div>`;
   TL.sel=-1;
   scrollTo(0,0);
@@ -1112,7 +1168,7 @@ let V27Mode='mixed',V27Count=20,V27Subject='math',V27Topic=-1;
 const v27key=()=> 'dao-smart-v27:'+P.cur;
 function v27load(){try{const x=JSON.parse(localStorage.getItem(v27key())||'{}');return {stats:x.stats||{},wrong:x.wrong||[]}}catch(e){return {stats:{},wrong:[]}}}
 function v27save(x){try{localStorage.setItem(v27key(),JSON.stringify(x))}catch(e){toast('Không lưu được tiến độ ôn tập trên máy này.')}}
-const v27id=(subject,grade,topic)=>subject+':'+grade+':'+(subject==='math'&&grade==='m'?([1,2,3,4,5,6,7][topic]):topic);
+const v27id=(subject,grade,topic)=>subject+':'+grade+':'+(subject==='math'&&grade==='m'?(topic+1):topic);
 const v27signature=q=>JSON.stringify([q.subject,q.grade,q.topic,q.q,q.pic,q.o[q.a],q.kind||'',q.audioWord||'',q.tokens?([...q.tokens].sort()):null,q.left||null]);
 function v27record(q,ok){const x=v27load(),k=v27id(q.subject,q.grade,q.topic),a=x.stats[k]||{n:0,ok:0,recent:[]};a.n++;a.ok+=Number(ok);a.recent=(a.recent||[]).concat(Number(ok)).slice(-20);x.stats[k]=a;const sig=v27signature(q),i=x.wrong.findIndex(z=>v27signature(z)===sig);if(ok){if(i>=0)x.wrong.splice(i,1)}else{if(i>=0)x.wrong.splice(i,1);x.wrong.unshift({...q,at:Date.now()});x.wrong=x.wrong.slice(0,120)}v27save(x)}
 const v27topics=()=>V27Subject==='math'?MT[S.lv].map(t=>t[0]):D().map(t=>t.t);
@@ -1165,13 +1221,35 @@ function v63core(T,w,k,how,words,near,mk){
  if(k==='gram'){const g=pk(T.q),ans=g[1][g[2]],o=sh(g[1].slice());return {q:'Chọn từ đúng: '+g[0],pic:'',o,a:o.indexOf(ans),how:g[0].replace('___',ans)}}
  const x=pk(T.s);return mk('Câu “'+x[0]+'” có nghĩa là gì?',x[1],T.s.map(z=>z[1]).filter(z=>z!==x[1]),near.flatMap(t=>(t.s||[]).map(z=>z[1])),x[0]+' = '+x[1]);
 }
-function v27make(i,d){let q;if(V27Subject==='math'){q=MT[S.lv][i][2](d)}else{q=d>0&&Math.random()<0.6?englishChallenge(D()[i],d):v63enq(D()[i])}return {...q,subject:V27Subject,grade:S.lv,topic:i,topicName:v27topics()[i],difficulty:d}}
+function examEnglish(T,d){
+  const samples=(T.s||[]).filter(([en])=>en.trim().split(/ +/).length>=3);
+  if(!samples.length||!d||Math.random()<0.35)return d&&Math.random()<0.6?englishChallenge(T,d):v63enq(T);
+  const [en,vi]=pk(samples);
+  const words=en.trim().split(/ +/);
+  const mixUp={is:'are',are:'is',am:'is',has:'have',have:'has',does:'do',do:'does',these:'this',this:'these',my:'me',your:'you'};
+  const grammar=words.map((w,i)=>[w.toLowerCase(),i]).filter(([w])=>Object.hasOwn(mixUp,w));
+  if(d===2&&grammar.length&&Math.random()<0.5){
+    const [w,i]=pk(grammar),wrong=words.slice();
+    wrong[i]=i===0?mixUp[w][0].toUpperCase()+mixUp[w].slice(1):mixUp[w];
+    return {q:'Sửa từ “'+wrong[i]+'” để câu đúng với nghĩa “'+vi+'”. '+wrong.join(' '),pic:'',kind:'word-fill',o:[words[i]],a:0,how:en+' — '+vi,form:'repair'};
+  }
+  if(Math.random()<0.5){
+    const tokens=sh(words);if(tokens.every((w,i)=>w===words[i]))tokens.push(tokens.shift());
+    const used=new Set(),solution=words.map(w=>{const i=tokens.findIndex((v,j)=>v===w&&!used.has(j));used.add(i);return i});
+    return {q:'Xếp các từ thành câu: '+vi,pic:'',kind:'order',tokens,solution,o:[en],a:0,how:en+' — '+vi,form:'sentence-order'};
+  }
+  const i=rnd(0,words.length-1),word=words[i].replace(/[.,?!]+$/,'');
+  const shown=words.slice();shown[i]=words[i].replace(word,'___');
+  return {q:'Điền từ còn thiếu: '+shown.join(' ')+' ('+vi+' · '+word.length+' ký tự, bắt đầu bằng '+word[0]+')',pic:'',kind:'word-fill',o:[word],a:0,how:en+' — '+vi,form:'sentence-fill'};
+}
+function v27make(i,d){let q;if(V27Subject==='math'){q=MT[S.lv][i][2](d)}else{q=examEnglish(D()[i],d)}return {...q,subject:V27Subject,grade:S.lv,topic:i,topicName:v27topics()[i],difficulty:d}}
 
 /* V2.8 advanced exam helpers */
 const v28norm=x=>String(x??'').normalize('NFC').trim().toLocaleLowerCase('vi').replace(/\s+/g,' ');
-const v28correct=(q,a)=>q.kind==='fill'?v28norm(a)!==''&&/^\d+$/.test(v28norm(a))&&Number(a)===Number(q.o[q.a]):q.kind==='order'||q.kind==='match'?Array.isArray(a)&&a.length===q.solution.length&&a.every((x,i)=>q.kind==='order'?q.tokens[x]===q.tokens[q.solution[i]]:x===q.solution[i]):a===q.a;
-const v28answered=(q,a)=>q.kind==='fill'?typeof a==='string'&&a.trim()!=='':q.kind==='order'||q.kind==='match'?Array.isArray(a)&&a.length===q.solution.length&&a.every(x=>Number.isInteger(x)&&x>=0):Number.isInteger(a)&&a>=0;
-const v28answer=(q,a)=>q.kind==='fill'?String(a):q.kind==='order'?a.map(i=>q.tokens[i]).join(' → '):q.kind==='match'?a.map((j,i)=>q.left[i]+' — '+q.right[j]).join('; '):q.o[a];
+const normalizeExamWord=a=>String(a).trim().toLowerCase().replace(/[’‘]/g,"'");
+const v28correct=(q,a)=>q.kind==='word-fill'?typeof a==='string'&&normalizeExamWord(a)===normalizeExamWord(q.o[q.a]):q.kind==='fill'?v28norm(a)!==''&&/^\d+$/.test(v28norm(a))&&Number(a)===Number(q.o[q.a]):q.kind==='order'||q.kind==='match'?Array.isArray(a)&&a.length===q.solution.length&&a.every((x,i)=>q.kind==='order'?q.tokens[x]===q.tokens[q.solution[i]]:x===q.solution[i]):a===q.a;
+const v28answered=(q,a)=>['fill','word-fill'].includes(q.kind)?typeof a==='string'&&a.trim()!=='':q.kind==='order'||q.kind==='match'?Array.isArray(a)&&a.length===q.solution.length&&a.every(x=>Number.isInteger(x)&&x>=0):Number.isInteger(a)&&a>=0;
+const v28answer=(q,a)=>['fill','word-fill'].includes(q.kind)?String(a):q.kind==='order'?a.map(i=>q.tokens[i]).join(' → '):q.kind==='match'?a.map((j,i)=>q.left[i]+' — '+q.right[j]).join('; '):q.o[a];
 const v28solution=q=>q.kind==='order'||q.kind==='match'?v28answer(q,q.solution):q.o[q.a];
 const v28draftkey=()=> 'dao-exam-draft:'+P.cur;
 function v28saved(){try{const x=JSON.parse(localStorage.getItem(v28draftkey())||'null');return x&&x.profile===P.cur&&Array.isArray(x.q)&&x.q.length&&Array.isArray(x.a)&&x.a.length===x.q.length?x:null}catch(_){return null}}
@@ -1185,7 +1263,8 @@ if(q.subject==='en'){const words=D()[q.topic].w;if(k===2&&words.length>=3){const
 if(k===4&&(AU[AUK(words[0][0])]||typeof speechSynthesis!=='undefined'&&speechSynthesis.getVoices().some(v=>/^en/i.test(v.lang)))){const w=pk(words),pool=D().flatMap(t=>t.w),o=sh([w[1],...sh([...new Set(pool.map(z=>z[1]).filter(z=>z!==w[1]))]).slice(0,3)]);return {...q,q:'Nghe từ tiếng Anh và chọn nghĩa đúng.',kind:'listen',audioWord:w[0],o,a:o.indexOf(w[1]),how:w[0]+' = '+w[1]}}
 if(k===5&&words.length){const w=pk(words),letters=sh([...w[0].replace(/ /g,'')]);if(letters.length>=3&&letters.length<=10&&!w[0].includes(' ')){const used=new Set(),solution=[...w[0]].map(c=>{const j=letters.findIndex((x,i)=>x===c&&!used.has(i));used.add(j);return j});return {...q,q:'Xếp chữ cái thành từ: '+w[1],kind:'order',tokens:letters,solution,pic:'',o:[w[0]],a:0,how:'Từ đúng: '+w[0]}}}}
 return q}
-function v28render(q,a){if(q.kind==='fill')return '<label class="v28label">Nhập kết quả<input id="v28fill" inputmode="numeric" autocomplete="off" value="'+esc(typeof a==='string'?a:'')+'"></label>';
+function v28render(q,a){if(q.kind==='word-fill')return '<label class="v28label">Nhập từ tiếng Anh<input id="v28fill" lang="en" autocapitalize="none" autocomplete="off" spellcheck="false" value="'+esc(typeof a==='string'?a:'')+'"></label>';
+if(q.kind==='fill')return '<label class="v28label">Nhập kết quả<input id="v28fill" inputmode="numeric" autocomplete="off" value="'+esc(typeof a==='string'?a:'')+'"></label>';
 if(q.kind==='order'){const x=Array.isArray(a)?a:[];return '<p class="note">Chạm các ô theo thứ tự. Chạm ô đã chọn để bỏ.</p><div class="tray">'+x.map((j,i)=>'<button class="chip" data-v2="unorder" data-n="'+i+'">'+esc(q.tokens[j])+'</button>').join('')+'</div><div class="bank">'+q.tokens.map((v,j)=>'<button class="chip" data-v2="order" data-n="'+j+'" '+(x.includes(j)?'disabled':'')+'>'+esc(v)+'</button>').join('')+'</div>'}
 if(q.kind==='match'){const x=Array.isArray(a)?a:[];return '<div class="v28match">'+q.left.map((w,i)=>'<label><b>'+esc(w)+'</b><select data-match="'+i+'"><option value="-1">Chọn nghĩa</option>'+q.right.map((z,j)=>'<option value="'+j+'" '+(x[i]===j?'selected':'')+'>'+esc(z)+'</option>').join('')+'</select></label>').join('')+'</div>'}
 return (q.kind==='listen'?'<button class="play" data-v2="listen">🔊 Nghe từ</button>':'')+'<div class="opts">'+q.o.map((o,j)=>'<button class="opt '+(a===j?'on':'')+'" data-v2="ans" data-n="'+j+'">'+esc(o)+'</button>').join('')+'</div>'}
@@ -1207,7 +1286,7 @@ function v29answer(a){const g=V29;if(!g||g.lock)return;g.lock=true;const q=g.q[g
 function v29finish(){const g=V29;if(!g||g.profile!==P.cur)return v29hub();V29=null;const h=v29history();h.push({date:Date.now(),grade:S.lv,game:g.id,correct:g.correct,total:g.q.length});try{localStorage.setItem('dao-games:'+P.cur,JSON.stringify(h.slice(-100)))}catch(_){}addXP(g.correct*5);bump();save();top();$('#app').innerHTML=v2wrap('<section class="v2pane end">'+binPose('jump')+'<h2>Hoàn thành thử thách!</h2><p class="score">'+g.correct+'/'+g.q.length+'</p><p>+'+(g.correct*5)+' XP</p><button class="go" data-v2="game-start" data-g="'+g.id+'">Chơi lại</button><button class="back" data-v2="games">Về công viên</button></section>')}
 
 function v2setup(){reset();v2stop();const weak=v27weak(),wrong=v27load().wrong.filter(q=>q.subject===V27Subject&&q.grade===S.lv),topics=v27topics();if(V27Topic>=topics.length)V27Topic=-1;$('#app').innerHTML=v2wrap('<h2>Đấu trường trí tuệ</h2><p class="note">Luyện thi thông minh · đề tự sinh, không phải đề chính thức</p>'+(v28saved()?'<section class="v2pane"><b>Có bài đang làm được lưu trên máy.</b><button class="go" data-v2="resume">Tiếp tục bài đang làm</button></section>':'')+'<section class="v2pane"><h3>Chọn môn và lớp</h3><nav class="lv">'+[['math','Toán'],['en','Tiếng Anh']].map(([v,n])=>'<button data-v2="subject" data-n="'+v+'" class="'+(V27Subject===v?'on':'')+'">'+n+'</button>').join('')+'</nav><nav class="lv">'+['m','1','2','3'].map(id=>'<button data-v2="grade" data-n="'+id+'" class="'+(S.lv===id?'on':'')+'">'+LV[id].n+'</button>').join('')+'</nav><h3>Chọn cách luyện</h3><div class="v27modes">'+[['mixed','Thi tổng hợp','Đề phủ các chủ đề, có đồng hồ'],['smart','Ôn điểm yếu',weak.length?'Ưu tiên '+weak.slice(0,2).map(t=>t.name).join(', '):'Chưa đủ dữ liệu: bắt đầu bằng đề tổng hợp'],['wrong','Sổ câu sai',wrong.length+' câu cần ôn'],['topic','Theo chủ đề','Tập trung một kiến thức']].map(([v,n,desc])=>'<button data-v2="mode" data-n="'+v+'" class="v27mode '+(V27Mode===v?'on':'')+'" '+(v==='wrong'&&!wrong.length?'disabled':'')+'><b>'+n+'</b><small>'+esc(desc)+'</small></button>').join('')+'</div>'+(V27Mode==='topic'?'<label>Chủ đề <select id="v27topic">'+topics.map((n,i)=>'<option value="'+i+'" '+(V27Topic===i?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>':'')+'<nav class="lv">'+[10,20,30].map(n=>'<button data-v2="count" data-n="'+n+'" class="'+(V27Count===n?'on':'')+'">'+n+' câu</button>').join('')+'</nav><p>'+(V27Mode==='mixed'?V27Count+' phút · đáp án sau khi nộp':'Không giới hạn thời gian · đáp án sau khi nộp')+'</p><button class="go" data-v2="start">Bắt đầu</button></section><section class="v2pane"><h3>Năng lực theo chủ đề</h3><p class="note">Dựa trên tối đa 20 lượt trả lời gần nhất mỗi chủ đề. Cần ít nhất 3 lượt để đề xuất ôn điểm yếu.</p>'+v27stats()+'</section>');scrollTo(0,0)}
-function v2start(){if(v28saved()&&!confirm('Thay bài thi đang lưu bằng đề mới?'))return;const sel=$('#v27topic');if(sel)V27Topic=+sel.value;reset();v2stop();const topics=v27topics(),weak=v27weak(),q=[],seen=new Set(),stats=v27load().stats,wrong=v27load().wrong.filter(x=>x.subject===V27Subject&&x.grade===S.lv);let tries=0;const add=x=>{if(x&&V27Mode!=='wrong')x=v28decorate(x,q.length);if(!x||!Array.isArray(x.o)||x.a<0||x.a>=x.o.length||new Set(x.o).size!==x.o.length)return;const k=v27signature(x);if(seen.has(k))return;if(x.word&&++tries<V27Count*20){const wk='w:'+x.topic+':'+x.word;if(seen.has(wk))return;seen.add(wk)}seen.add(k);q.push(x)};if(V27Mode==='wrong'){wrong.slice(0,V27Count).forEach(add)}else{let pool=topics.map((_,i)=>i);if(V27Mode==='topic')pool=[Math.max(0,V27Topic)];for(let j=0;j<V27Count*40&&q.length<V27Count;j++){let i=pool[(q.length+Math.floor(j/Math.max(1,V27Count)))%pool.length];if(V27Mode==='smart'&&weak.length&&q.length%3!==2)i=weak[Math.floor(q.length/3)%Math.min(3,weak.length)].i;const a=stats[v27id(V27Subject,S.lv,i)],p=v27rate(a);const d=V27Mode==='smart'&&p!==null?p<.6?0:p<.85?1:2:(pool.length===1?q.length:i+Math.floor(q.length/pool.length))%3;try{add(v27make(i,d))}catch(err){console.warn('Question generator failed',i,d,err)}}}if(!q.length){toast('Chưa có câu hỏi phù hợp.');return v2setup()}if(q.length<V27Count)toast('Có '+q.length+' câu khác nhau phù hợp.');V2E={q,a:Array(q.length).fill(-1),i:0,end:V27Mode==='mixed'?Date.now()+q.length*60000:null,profile:P.cur,grade:S.lv,subject:V27Subject,mode:V27Mode,marks:new Set(),started:Date.now()};v28persist();v2show();if(V2E&&V2E.end)V2T=setInterval(v2tick,250)}
+function v2start(){if(v28saved()&&!confirm('Thay bài thi đang lưu bằng đề mới?'))return;const sel=$('#v27topic');if(sel)V27Topic=+sel.value;reset();v2stop();const topics=v27topics(),weak=v27weak(),q=[],seen=new Set(),stats=v27load().stats,wrong=v27load().wrong.filter(x=>x.subject===V27Subject&&x.grade===S.lv);let tries=0;const add=x=>{if(x&&V27Mode!=='wrong')x=v28decorate(x,q.length);if(!x||!Array.isArray(x.o)||x.a<0||x.a>=x.o.length||new Set(x.o).size!==x.o.length)return;const k=v27signature(x);if(seen.has(k))return;if(x.word&&++tries<V27Count*20){const wk='w:'+x.topic+':'+x.word;if(seen.has(wk))return;seen.add(wk)}seen.add(k);q.push(x)};if(V27Mode==='wrong'){wrong.slice(0,V27Count).forEach(add)}else{let pool=sh(topics.map((_,i)=>i));if(V27Mode==='topic')pool=[Math.max(0,V27Topic)];for(let j=0;j<V27Count*40&&q.length<V27Count;j++){let i=pool[(q.length+Math.floor(j/Math.max(1,V27Count)))%pool.length];if(V27Mode==='smart'&&weak.length&&q.length%3!==2)i=weak[Math.floor(q.length/3)%Math.min(3,weak.length)].i;const a=stats[v27id(V27Subject,S.lv,i)],p=v27rate(a);const d=V27Mode==='smart'&&p!==null?p<.6?0:p<.85?1:2:(pool.length===1?q.length:i+Math.floor(q.length/pool.length))%3;try{add(v27make(i,d))}catch(err){console.warn('Question generator failed',i,d,err)}}}if(!q.length){toast('Chưa có câu hỏi phù hợp.');return v2setup()}if(q.length<V27Count)toast('Có '+q.length+' câu khác nhau phù hợp.');V2E={q,a:Array(q.length).fill(-1),i:0,end:V27Mode==='mixed'?Date.now()+q.length*60000:null,profile:P.cur,grade:S.lv,subject:V27Subject,mode:V27Mode,marks:new Set(),started:Date.now()};v28persist();v2show();if(V2E&&V2E.end)V2T=setInterval(v2tick,250)}
 function v2tick(){if(!V2E||!V2E.end)return;const sec=Math.max(0,Math.ceil((V2E.end-Date.now())/1000)),el=$('#v2time');if(el)el.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(!sec)v2finish()}
 function v2show(){const e=V2E,x=e.q[e.i];$('#app').innerHTML=v2wrap('<div class="v2exam"><section class="v2pane"><p>Câu '+(e.i+1)+' / '+e.q.length+' · '+esc(x.topicName)+'</p><h2>'+esc(x.q)+'</h2>'+x.pic+v28render(x,e.a[e.i])+'<button class="back" data-v2="mark">'+(e.marks.has(e.i)?'★ Đã đánh dấu':'☆ Đánh dấu xem lại')+'</button><div class="row"><button class="go alt" data-v2="prev" '+(e.i===0?'disabled':'')+'>Câu trước</button><button class="go alt" data-v2="next" '+(e.i===e.q.length-1?'disabled':'')+'>Câu sau</button></div></section><aside class="v2pane"><div class="v2clock" id="v2time">'+(e.end?'':'Ôn tập tự do')+'</div><p id="v28done">Đã làm '+e.a.filter((a,i)=>v28answered(e.q[i],a)).length+'/'+e.q.length+'</p><div class="v2numbers">'+e.q.map((_,i)=>'<button data-v2="jump" data-n="'+i+'" class="'+(e.i===i?'current ': '')+(v28answered(e.q[i],e.a[i])?'answered':'')+(e.marks.has(i)?' marked':'')+'">'+(i+1)+'</button>').join('')+'</div><button style="margin-top:16px" class="go" data-v2="submit">Nộp bài</button></aside></div>');v2tick()}
 function v2finish(){if(!V2E)return;const e=V2E;v28clear();v2stop();if(e.profile!==P.cur)return v2hub();const score=e.q.filter((q,i)=>v28correct(q,e.a[i])).length;e.q.forEach((q,i)=>{if(v28answered(q,e.a[i]))v27record(q,v28correct(q,e.a[i]))});const k='V2EXAM:'+P.cur;try{const h=JSON.parse(localStorage.getItem(k)||'[]');h.push({date:Date.now(),grade:e.grade,subject:e.subject,mode:e.mode,seconds:e.end?Math.max(0,Math.round((Math.min(Date.now(),e.end)-e.started)/1000)):null,score,total:e.q.length});localStorage.setItem(k,JSON.stringify(h.slice(-100)))}catch(_){}addXP(score*10);bump();save();top();$('#app').innerHTML=v2wrap('<section class="v2pane end">'+binPose('jump')+'<h2>Hoàn thành bài thi!</h2><p class="score">'+score+'/'+e.q.length+'</p><p>+'+score*10+' XP</p><button class="go" data-v2="exam">Làm đề mới</button><button class="back" data-v2="reviewweak">Ôn điểm yếu ngay</button></section><section class="v2pane"><h3>Ôn lại câu chưa đúng</h3>'+ (e.q.map((q,i)=>v28correct(q,e.a[i])?'':'<div class="v2review"><b>Câu '+(i+1)+': '+esc(q.q)+'</b><br>'+q.pic+'Bé chọn: '+(!v28answered(q,e.a[i])?'Chưa trả lời':esc(v28answer(q,e.a[i])))+'<br>Đáp án: '+esc(v28solution(q))+'<br>'+esc(q.how||'')+'</div>').join('')||'<p>Bé trả lời đúng tất cả!</p>')+'</section>');scrollTo(0,0)}
