@@ -299,7 +299,7 @@ button.level-shortcut{width:100%;display:flex;align-items:center;gap:12px;paddin
 .level-code{background:#fff0bc;color:#164953;padding:7px 10px;border-radius:10px;font-weight:900}
 .level-start{margin-left:auto;font-size:15px;white-space:nowrap}.level-tile:focus-visible,.level-shortcut:focus-visible{outline:3px solid #a04409;outline-offset:3px}
 @media(max-width:660px){.level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.level-tile:first-child{grid-column:1/-1}.level-grid button.level-tile{min-height:48px;display:flex;align-items:center;gap:8px;padding:9px}.level-tile strong{font-size:20px}.level-tile span{font-size:14px}button.level-shortcut{font-size:16px;gap:8px}}
-</style><style>.thinking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}.thinking-group.v2pane{margin:0}.thinking-group h3{margin:0 0 8px}.thinking-group details{border-top:1px solid #ceb998}.thinking-group summary{cursor:pointer;font-weight:700;padding:12px 3px;color:#164757}.thinking-group details details{background:#fff7df;border-radius:10px;padding:0 12px}.thinking-group p{line-height:1.55}.thinking-group details[open]>p{padding-bottom:8px}</style></head>
+</style><style>.thinking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}.thinking-group.v2pane{margin:0}.thinking-group h3{margin:0 0 8px}.thinking-group details{border-top:1px solid #ceb998}.thinking-group summary{cursor:pointer;font-weight:700;padding:12px 3px;color:#164757}.thinking-group details details{background:#fff7df;border-radius:10px;padding:0 12px}.thinking-group p{line-height:1.55}.thinking-group details[open]>p{padding-bottom:8px}</style><style>.reason-grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.reason-grades .level-tile{min-height:52px;text-align:center;justify-content:center}.reason-grades strong{font-size:18px}@media(max-width:660px){.reason-grades{grid-template-columns:repeat(3,minmax(0,1fr))}}</style></head>
 <body>
 <header>
   <h1>Đảo Học Vui</h1>
@@ -1437,14 +1437,100 @@ thinkingOne.flatMap(([icon,,items])=>items.map(([name])=>[name,icon])).forEach((
  MT['1'].push([name,icon,d=>reasoningTask(i,d)]);
 });
 
+const thinkingGrades=['m','1','2','3','4','5'];
+const gradeName=g=>g==='m'?'Mầm':'Lớp '+g;
 function thinkingLink(){
- return '<button class="level-shortcut" data-thinking-one><span class="level-code">Lớp 1</span><strong>Toán tư duy</strong><span class="level-start">Xem 24 dạng →</span></button>';
+ return '<section class="level-panel"><h3>Toán tư duy</h3><div class="reason-grades">'+thinkingGrades.map(g=>'<button class="level-tile" data-thinking-grade="'+g+'"><strong>'+gradeName(g)+'</strong></button>').join('')+'</div></section>';
 }
+function primaryThinking(g,i,d){
+ const a=rnd(2,6+d),b=rnd(2,5+d),k=rnd(2,4+d),n=rnd(3,8+d);
+ const num=(q,answer,how)=>v63num(q,answer,how,Math.max(100,answer+12),'reason-'+g+'-'+i);
+ if(g==='2'){
+  switch(i){
+   case 0:return v63seq(d,100);
+   case 1:return reasoningTask(3,d);
+   case 2:return reasoningTask(8,d);
+   case 3:return v63bal(d);
+   case 4:return reasoningTask(15,d);
+   case 5:return v63clock(d,2);
+   case 6:return gridPuzzle('2',d);
+   case 7:return num('Có '+a+' túi, mỗi túi 5 hạt. Lấy ra '+b+' hạt để gieo. Còn lại mấy hạt?',5*a-b,'Có '+a+' nhóm 5 hạt. Lấy '+(5*a)+' trừ '+b+' còn '+(5*a-b)+'.');
+  }
+ }
+ if(g==='3'){
+  switch(i){
+   case 0:return num('Dãy '+[0,1,2,3].map(j=>b+a*j).join(', ')+' tiếp tục tăng đều. Số ở vị trí thứ sáu là bao nhiêu?',b+5*a,'Từ số đầu tới số thứ sáu có 5 bước, mỗi bước tăng '+a+'.');
+   case 1:return num('Có '+(a*k+1)+' bạn đi thuyền. Mỗi thuyền chở nhiều nhất '+k+' bạn. Ít nhất cần mấy thuyền?',a+1,a+' thuyền chở '+(a*k)+' bạn. Một bạn còn lại cần thêm một thuyền.');
+   case 2:return reasoningTask(4,d);
+   case 3:return num('Một hộp đỏ nặng bằng '+a+' hộp xanh. Mỗi hộp xanh nặng '+b+' lạng. Hai hộp đỏ nặng mấy lạng?',2*a*b,'Một hộp đỏ nặng '+(a*b)+' lạng. Gấp đôi được '+(2*a*b)+' lạng.');
+   case 4:return gridPuzzle('3',d);
+   case 5:return towerPuzzle('3',d);
+   case 6:return num('Buổi học bắt đầu lúc '+a+' giờ 45 phút và kết thúc lúc '+(a+1)+' giờ '+(5*b)+' phút cùng buổi. Buổi học dài mấy phút?',15+5*b,'Đến giờ tròn mất 15 phút, sau đó thêm '+(5*b)+' phút.');
+   case 7:return num('Một sân hình chữ nhật có chu vi '+(2*(a+b+k))+' m. Một cạnh dài '+(a+k)+' m. Cạnh kề dài mấy mét?',b,'Nửa chu vi là '+(a+b+k)+' m. Trừ cạnh đã biết còn '+b+' m.');
+  }
+ }
+ if(g==='4'){
+  switch(i){
+   case 0:return num('Hai kệ có tổng cộng '+(2*a*k+b)+' sách. Kệ trên nhiều hơn kệ dưới '+b+' quyển. Kệ dưới có mấy quyển?',a*k,'Bớt phần hơn rồi chia đều: ('+(2*a*k+b)+' − '+b+') : 2 = '+a*k+'.');
+   case 1:return num('Bạn đọc '+a+' trang, '+b+' trang và '+(3*k)+' trang trong ba ngày đầu. Muốn sau bốn ngày trung bình đọc '+(a+b+k)+' trang mỗi ngày thì ngày cuối phải đọc mấy trang?',4*(a+b+k)-a-b-3*k,'Lấy tổng cần đọc là '+4*(a+b+k)+' trang trừ số trang của ba ngày.');
+   case 2:return num('Một cuộn dây dài '+(n*k)+' m. Cắt đi 1/'+k+' cuộn. Còn mấy mét?',n*(k-1),'Một phần dài '+n+' m. Còn '+(k-1)+' phần như thế.');
+   case 3:return num('Dọc một bên đường dài '+(a*n)+' m, cứ '+a+' m có một cây, cả hai đầu đều có cây. Có mấy cây?',n+1,'Có '+n+' khoảng cách. Tính cả cây ở đầu đường được '+(n+1)+' cây.');
+   case 4:return num('Mảnh vườn rộng '+b+' m, dài '+(a+b)+' m. Nếu kéo dài thêm '+k+' m, diện tích tăng mấy mét vuông?',b*k,'Phần tăng là dải hình chữ nhật rộng '+b+' m, dài '+k+' m.');
+   case 5:return num('Có '+a+' đường từ nhà đến bến và '+b+' đường từ bến đến trường. Đi qua bến có mấy cách chọn đường?',a*b,'Mỗi đường đầu ghép với '+b+' đường tiếp theo nên có '+a+' × '+b+' cách.');
+   case 6:return num('Bin nghĩ một số, nhân số đó với '+a+' rồi cộng '+b+' thì được '+(n*a+b)+'. Số ban đầu là bao nhiêu?',n,'Làm ngược: trừ '+b+' rồi chia cho '+a+'.');
+   case 7:return num('Có '+(a+b)+' con gà và thỏ với tổng cộng '+(2*a+4*b)+' chân. Có mấy con thỏ?',b,'Nếu đều là gà thì có '+(2*(a+b))+' chân. Mỗi thỏ làm tăng 2 chân nên có '+b+' thỏ.');
+  }
+ }
+ switch(i){
+  case 0:return num('Vườn có '+(n*20)+' cây. Có '+(5*a)+'% số cây là cam. Vườn có mấy cây cam?',n*a,'5% số cây là '+n+' cây. '+(5*a)+'% tương ứng '+a+' lần số đó.');
+  case 1:return num('Hai bình có '+(n*(k+1))+' lít. Bình lớn chứa gấp '+k+' lần bình nhỏ. Bình lớn chứa mấy lít?',n*k,'Có '+(k+1)+' phần bằng nhau. Một phần là '+n+' lít; bình lớn có '+k+' phần.');
+  case 2:return num('Xe đạp đi '+a+' giờ với vận tốc '+(2*n)+' km/giờ, rồi đi thêm '+b+' km. Tổng quãng đường là mấy km?',a*2*n+b,'Chặng đầu dài '+(a*2*n)+' km. Cộng thêm '+b+' km.');
+  case 3:return num('Hai người cách nhau '+((a+b)*k)+' km, cùng đi về phía nhau với vận tốc '+a+' và '+b+' km/giờ. Sau mấy giờ họ gặp nhau?',k,'Mỗi giờ khoảng cách giảm '+(a+b)+' km. Lấy khoảng cách ban đầu chia cho số đó.');
+  case 4:return num('Một bể hình hộp có đáy '+a+' dm × '+b+' dm. Mực nước dâng thêm '+k+' dm. Đã thêm mấy lít nước?',a*b*k,'Diện tích đáy là '+(a*b)+' dm². Nhân với chiều cao tăng thêm được '+(a*b*k)+' dm³, cũng là số lít.');
+  case 5:return num('Bản đồ tỉ lệ 1 : '+(n*1000)+' cho thấy hai điểm cách nhau '+a+' cm. Thực tế cách nhau mấy mét?',a*n*10,'Mỗi cm trên bản đồ ứng với '+(n*10)+' m. Nhân với '+a+' được '+(a*n*10)+' m.');
+  case 6:return num('Giá sau khi giảm 20% là '+(n*8)+' nghìn đồng. Giá ban đầu là mấy nghìn đồng?',n*10,'Giá mới bằng 80% giá cũ. 10% giá cũ bằng '+n+' nghìn, nên 100% bằng '+(10*n)+' nghìn.');
+  case 7:return num('Tổng tuổi hai chị em là '+(2*n+b)+' tuổi. Sau '+k+' năm chị vẫn hơn em '+b+' tuổi. Hiện nay em bao nhiêu tuổi?',n,'Hiệu tuổi luôn là '+b+'. Tuổi em bằng (tổng tuổi − hiệu tuổi) : 2.');
+ }
+}
+const thinkingCourses={
+ m:[['Đếm bằng hình',d=>v63count(d,10)],['So sánh hai nhóm',v63more],['Nhận biết hình',v63shape],['Tìm nhóm lặp lại',v63pattern],['Chọn theo vị trí',v63position],['Phân loại đồ vật',v63logic],['Xếp khối',d=>towerPuzzle('m',d)]],
+ '2':['Quy luật dãy số','Vị trí trong hàng','Ghép cặp loại trừ','Cân và đổi vật','Đi theo mũi tên','Suy luận trên đồng hồ','Ghép ô và đếm hình','Gom nhóm rồi bớt'],
+ '3':['Tìm số cách một vị trí','Chia nhóm có dư','Phối hợp các lựa chọn','Đổi vật hai bước','Đếm hình trong lưới','Suy luận tháp khối','Thời gian qua giờ tròn','Tìm cạnh từ chu vi'],
+ '4':['Tổng và hiệu','Trung bình cộng','Phân số của một lượng','Trồng cây hai đầu','Phần diện tích tăng thêm','Đếm cách đi','Làm ngược phép tính','Gà và thỏ'],
+ '5':['Tỉ số phần trăm','Tổng và tỉ số','Vận tốc và quãng đường','Hai chuyển động ngược chiều','Thể tích và dung tích','Tỉ lệ bản đồ','Tìm giá trước giảm','Suy luận tuổi']
+};
+let extraRun=null;
+function extraIndex(g){
+ reset();v2stop();extraRun=null;
+ if(g==='1')return thinkingIndex();
+ const courses=thinkingCourses[g];if(!courses)return;
+ $('#app').innerHTML=v2wrap(thinkingLink()+'<section class="level-panel"><h2>Toán tư duy · '+gradeName(g)+'</h2><div class="thinking-grid">'+courses.map((v,i)=>'<button class="level-tile" data-extra-grade="'+g+'" data-extra-topic="'+i+'">'+esc(g==='m'?v[0]:v)+'</button>').join('')+'</div></section>');scrollTo(0,0);
+}
+function extraLevels(g,i){
+ const v=thinkingCourses[g][i];extraRun=null;
+ $('#app').innerHTML=v2wrap('<section class="level-panel"><button class="back" data-thinking-grade="'+g+'">← '+gradeName(g)+'</button><h2>'+esc(g==='m'?v[0]:v)+'</h2><div class="row">'+TD.map((name,d)=>'<button class="go" data-extra-grade="'+g+'" data-extra-topic="'+i+'" data-extra-level="'+d+'">'+esc(name)+'</button>').join('')+'</div></section>');
+}
+function extraStart(g,i,d){
+ const course=thinkingCourses[g][i],make=g==='m'?course[1]:level=>primaryThinking(g,i,level);
+ const tasks=v63session(make,d,10);if(!tasks.length)return toast('Chưa tạo được câu hỏi.');
+ extraRun={g,i,d,tasks,total:tasks.length,at:0,score:0,pick:null};extraShow();
+}
+function extraShow(){
+ const r=extraRun,q=r.tasks[r.at],answered=r.pick!==null,title=thinkingCourses[r.g][r.i];
+ $('#app').innerHTML=v2wrap('<section class="v2pane"><button class="back" data-thinking-grade="'+r.g+'">← '+gradeName(r.g)+'</button><p>'+esc(r.g==='m'?title[0]:title)+' · '+(q.again?'Ôn lại':'Câu '+(r.at+1)+'/'+r.total)+'</p><h2>'+esc(q.q)+'</h2>'+(q.pic||'')+'<div class="opts">'+q.o.map((o,j)=>'<button class="opt '+(answered?(j===q.a?'good':j===r.pick?'bad':''):'')+'" data-extra-answer="'+j+'" '+(answered?'disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>'+(answered?'<div role="status"><b>'+(r.pick===q.a?'Đúng rồi!':'Đáp án: '+esc(q.o[q.a]))+'</b><p>'+esc(q.how)+'</p><button class="go" data-extra-next>Tiếp tục</button></div>':'')+'</section>');scrollTo(0,0);
+}
+function extraAdvance(){
+ const r=extraRun;if(!r||r.pick===null)return;
+ r.at++;r.pick=null;if(r.at<r.tasks.length)return extraShow();
+ const key='thinking:'+r.g+':'+r.i+':'+r.d;S.best[key]=Math.max(S.best[key]||0,Math.round(100*r.score/r.total));addXP(10*r.score);bump();save();top();
+ $('#app').innerHTML=v2wrap('<section class="v2pane end"><h2>Hoàn thành · '+gradeName(r.g)+'</h2><p>Đúng lần đầu '+r.score+'/'+r.total+' câu</p><button class="go" data-extra-grade="'+r.g+'" data-extra-topic="'+r.i+'" data-extra-level="'+r.d+'">Làm đề mới</button><button class="back" data-thinking-grade="'+r.g+'">Chọn dạng khác</button></section>');extraRun=null;
+}
+
 function thinkingIndex(){
  reset();v2stop();
  let topic=reasoningOffset;
  const groups=thinkingOne.map(([icon,name,items])=>'<section class="v2pane thinking-group"><h3>'+icon+' '+esc(name)+'</h3>'+items.map(([title,question,solution])=>'<details><summary>'+esc(title)+'</summary><p>'+esc(question)+'</p><button class="go" data-reason-topic="'+(topic++)+'">Luyện dạng này →</button><details><summary>Xem lời giải</summary><p>'+esc(solution)+'</p></details></details>').join('')+'</section>');
- $('#app').innerHTML=v2wrap('<h2>Toán tư duy lớp 1</h2><p>8 nhóm kỹ năng · Chọn một dạng để mở câu đố.</p><div class="thinking-grid">'+groups.join('')+'</div>');scrollTo(0,0);
+ $('#app').innerHTML=v2wrap(thinkingLink()+'<h2>Toán tư duy lớp 1</h2><p>8 nhóm kỹ năng · Chọn một dạng để mở câu đố.</p><div class="thinking-grid">'+groups.join('')+'</div>');scrollTo(0,0);
 }
 
 const englishBands=['A0','A1','A2','B1','B2'];
@@ -1540,6 +1626,10 @@ function showBand(){
 function finishBandAnswer(ok){if(bandRun.done)return;bandRun.done=true;bandRun.ok=ok;if(ok)bandRun.score++;beep(ok);showBand()}
 $('#app').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.thinkingGrade!==undefined)return extraIndex(d.thinkingGrade);
+  if(d.extraGrade!==undefined)return d.extraLevel===undefined?extraLevels(d.extraGrade,+d.extraTopic):extraStart(d.extraGrade,+d.extraTopic,+d.extraLevel);
+  if(d.extraAnswer!==undefined&&extraRun&&extraRun.pick===null){const r=extraRun,q=r.tasks[r.at];r.pick=+d.extraAnswer;if(r.pick===q.a&&!q.again)r.score++;if(r.pick!==q.a&&!q.again)r.tasks.push({...q,again:true});beep(r.pick===q.a);return extraShow()}
+  if(d.extraNext!==undefined)return extraAdvance();
   if(d.thinkingOne!==undefined)return thinkingIndex();
   if(d.reasonTopic!==undefined){S.sub='math';S.lv='1';save();return tRound(Number(d.reasonTopic))}
   if(d.band)return startBand(d.band);
