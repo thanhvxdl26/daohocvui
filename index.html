@@ -499,7 +499,7 @@ function v31mathmap(){const d=MT['2'].slice(0,8),areas=[[2,1,33,39,'0,18 18,0 79
 const V61M={m:[7,17,18,10,34,14,4],'1':[7,10,10,13,17,15,34],'2':[10,11,12,13,14,15,16,17],'3':[10,11,12,19,33,18,16,34]};
 const V61E={m:[4,5,6,7,8,9],'1':[22,23,24,25,26,8],'2':[22,27,24,26,28,29],'3':[30,5,9,31,32,29]};
 function v61icon(n){if(!Number.isInteger(n)||n<0||n>=35)throw Error('Invalid icon');return '<span class="v61icon" aria-hidden="true" style="--ix:'+((n%6)*20)+'%;--iy:'+(Math.floor(n/6)*20)+'%"></span>'}
-function v30islands(math){const d=math?MT[S.lv]:D(),k=kid(),icons=(math?V61M:V61E)[S.lv];return '<div class="v61grid">'+d.map((x,i)=>{const title=math?x[0]:x.t,n=math?tSt(i):nSt(i),max=math?9:k?4:15,locked=!math&&!open(i),doneFlag=math?n>=9:done(i);return '<button class="v61card '+(locked?'locked':'')+'" '+(math?'data-tr':'data-r')+'="'+i+'" '+(locked?'disabled':'')+' aria-label="'+esc(title)+'">'+v61icon(icons[i]??8)+'<b>'+esc(title)+'</b><small>'+(locked?'🔒 Chưa mở':(doneFlag?'✓ ':'★ ')+n+'/'+max)+'</small></button>'}).join('')+'</div>'}
+function v30islands(math){const d=math?(S.lv==='1'?MT['1'].slice(0,reasoningOffset):MT[S.lv]):D(),k=kid(),icons=(math?V61M:V61E)[S.lv];return '<div class="v61grid">'+d.map((x,i)=>{const title=math?x[0]:x.t,n=math?tSt(i):nSt(i),max=math?9:k?4:15,locked=!math&&!open(i),doneFlag=math?n>=9:done(i);return '<button class="v61card '+(locked?'locked':'')+'" '+(math?'data-tr':'data-r')+'="'+i+'" '+(locked?'disabled':'')+' aria-label="'+esc(title)+'">'+v61icon(icons[i]??8)+'<b>'+esc(title)+'</b><small>'+(locked?'🔒 Chưa mở':(doneFlag?'✓ ':'★ ')+n+'/'+max)+'</small></button>'}).join('')+'</div>'}
 function home(){reset();const math=S.sub==='math';$('#app').innerHTML=v2wrap('<section class="v30world"><div class="v30welcome">'+mascot+'<div><h2>'+(math?'Học viện Toán học':'Hành trình Tiếng Anh')+'</h2>'+(math?'<p>Chọn khối lớp và khám phá cùng Bin.</p>':'')+'</div></div>'+(math?thinkingLink():bandMenu()+'<h3 class="grade-label">Tiếng Anh theo khối lớp</h3>')+'<div class="v30controls"><nav class="lv" aria-label="Chọn khối lớp">'+['m','1','2','3'].map(id=>'<button data-lv="'+id+'" class="'+(id===S.lv?'on':'')+'" aria-pressed="'+(id===S.lv)+'">'+LV[id].n+'</button>').join('')+'</nav></div>'+v30islands(math)+'</section>'+FOOT);scrollTo(0,0)}
 const frogCard=()=>`<button class="gcard" id="fgo"><span class="mi">🐸</span><span><b>Trò chơi: Ếch nhảy lá sen</b><small>Chọn đúng lá sen để đưa ếch qua sông${sc(CR,kid()?3:4)!=null?' · đã qua sông <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z"/></svg>':''}</small></span></button>`;
 
@@ -1041,7 +1041,7 @@ function v41art(d){const colors=['#ffc96b','#83d5ae','#c5a6ef'],roofs=['#e56d39'
 function tRound(i,n=0){
  reset();CR=i;v41table=n;const x=MT[S.lv][i],isTable=v41isTable(i);
  const tables=isTable?'<section class="v41tables"><h3>Chọn bảng '+(i===1?'nhân':'chia')+'</h3><div class="v41tabs"><button data-table="0" class="'+(!n?'on':'')+'">Chính khóa</button>'+Array.from({length:9},(_,j)=>'<button data-table="'+(j+1)+'" class="'+(n===j+1?'on':'')+'">'+(i===1?'× ':'÷ ')+(j+1)+'</button>').join('')+'</div>'+(n?'<div class="v41facts">'+Array.from({length:10},(_,j)=>'<span>'+esc(i===1?n+' × '+(j+1)+' = '+n*(j+1):n*(j+1)+' : '+n+' = '+(j+1))+'</span>').join('')+'</div>':'<p class="note">Chọn bảng 1–9 để học thuộc và luyện riêng. Điểm mở rộng được lưu riêng.</p>')+'</section>':'';
- $('#app').innerHTML=v2wrap('<section class="v41room"><button class="back" id="bk">← Về bản đồ</button><div class="v41hero">'+mascot+'<div><small>ĐẢO THỬ THÁCH · TOÁN</small><h2>'+esc(isTable&&n?'Bảng '+(i===1?'nhân ':'chia ')+n:x[0])+'</h2><p>Cùng Bin chinh phục 3 sao!</p></div></div>'+tables+'<div class="v41levels">'+TD.map((name,d)=>{const score=S.best[v41key(i,d,n)];return '<button class="v41level" data-td="'+d+'">'+v41art(d)+'<b>'+name+'</b><small>'+TDD[d]+'</small><span class="v41gold">'+('★'.repeat(stars(score))+'☆'.repeat(3-stars(score)))+'</span><span class="v41cta">'+(score==null?'Bắt đầu':score+' điểm · Chơi lại')+' →</span></button>'}).join('')+'</div><p class="note">Tối đa 10 câu đa dạng mỗi lượt. Câu sai có lời giải và được luyện lại một lần.</p></section>');scrollTo(0,0)
+ $('#app').innerHTML=v2wrap('<section class="v41room"><button class="back" '+(S.lv==='1'&&i>=reasoningOffset?'data-thinking-one>← Danh sách toán tư duy':'id="bk">← Về bản đồ')+'</button><div class="v41hero">'+mascot+'<div><small>ĐẢO THỬ THÁCH · TOÁN</small><h2>'+esc(isTable&&n?'Bảng '+(i===1?'nhân ':'chia ')+n:x[0])+'</h2><p>Cùng Bin chinh phục 3 sao!</p></div></div>'+tables+'<div class="v41levels">'+TD.map((name,d)=>{const score=S.best[v41key(i,d,n)];return '<button class="v41level" data-td="'+d+'">'+v41art(d)+'<b>'+name+'</b><small>'+TDD[d]+'</small><span class="v41gold">'+('★'.repeat(stars(score))+'☆'.repeat(3-stars(score)))+'</span><span class="v41cta">'+(score==null?'Bắt đầu':score+' điểm · Chơi lại')+' →</span></button>'}).join('')+'</div><p class="note">Tối đa 10 câu đa dạng mỗi lượt. Câu sai có lời giải và được luyện lại một lần.</p></section>');scrollTo(0,0)
 }
 function v63valid(q){return q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&new Set(q.o).size===q.o.length&&typeof q.how==='string'}
 function v63session(g,d,count=10){const seen=new Set(),forms=new Map(),all=[];for(let k=0;k<180;k++){const x=g(d);if(!v63valid(x))continue;const key=JSON.stringify([x.q,x.pic,x.o[x.a]]);if(seen.has(key))continue;seen.add(key);all.push(x);const f=x.form||'other';if(!forms.has(f))forms.set(f,[]);forms.get(f).push(x)}const out=[],groups=sh([...forms.values()]);while(out.length<count&&groups.some(a=>a.length)){for(const a of groups){if(a.length&&out.length<count)out.push(a.shift())}}return sh(out)}
@@ -1064,7 +1064,7 @@ function tAns(t,j){
   if(!ok&&!x.again)TL.q.push({...x,again:1,o:x.o,a:x.a});
   beep(ok);
   const f=$('#foot');f.style.display='';f.className='foot '+(ok?'g':'b');
-  f.innerHTML=`<div class="fb"><b>${ok?PR[Math.random()*PR.length|0]:'Chưa đúng rồi!'}</b>${ok?'':`<span>Đáp án: <b>${esc(x.o[x.a])}</b>. ${esc(x.how)}</span>`}<button class="go" id="tnx">Tiếp tục</button></div>`;
+  f.innerHTML=`<div class="fb"><b>${ok?PR[Math.random()*PR.length|0]:'Chưa đúng rồi!'}</b>${ok?(S.lv==='1'&&TL.i>=reasoningOffset?'<span>'+esc(x.how)+'</span>':''):`<span>Đáp án: <b>${esc(x.o[x.a])}</b>. ${esc(x.how)}</span>`}<button class="go" id="tnx">Tiếp tục</button></div>`;
   if(S.lv==='m'||S.lv==='1')speak(ok?'Đúng rồi!':'Chưa đúng, con xem cách làm nhé',1);
 }
 function tEnd(){
@@ -1376,12 +1376,74 @@ const thinkingOne=[
  ['Xếp tháp khối','Ba cột lần lượt cao 2, 5 và 3 khối. Cần thêm tổng cộng mấy khối để cả ba cao bằng cột giữa?','5 khối. Cột trái thiếu 3, cột phải thiếu 2, cột giữa đã đủ cao.'],
  ['Hình qua gương','Ba ô bên trái gương có thứ tự 🟦 🟨 🟥 |. Đọc từ mép gương sang phải, ba ô trong gương có màu gì?','Đỏ, vàng, xanh. Ô đỏ sát gương nên xuất hiện đầu tiên, rồi đến ô vàng và ô xanh.']]]
 ];
+function reasoningTask(id,d){
+ const nums=(q,a,why,pic='')=>v63num(q,a,why,100,'reason-'+id,pic);
+ const pick=(q,options,answer,why)=>v63choice(q,options,answer,why);
+ const names=sh(['An','Bin','Chi','Mai','Tú','Vi']).slice(0,3),[A,B,C]=names;
+ const a=rnd(2,5+d),b=rnd(1,3+d),symbols=sh(['●','◆','▲','★']),line=x=>x.join(' ');
+ switch(id){
+ case 0:{
+  const unit=d===0?symbols.slice(0,2):d===1?[symbols[0],symbols[1],symbols[1]]:[symbols[0],symbols[1],symbols[0],symbols[2]];
+  const sequence=[...unit,...unit,...unit],index=rnd(unit.length*2,sequence.length-1),answer=sequence[index];sequence[index]='?';
+  return pick('Điền hình còn thiếu: '+line(sequence),symbols,answer,'Nhóm lặp là '+line(unit)+'. Ô trống cần hình '+answer+'.');
+ }
+ case 1:return v63seq(d,100);
+ case 2:case 9:{
+  const pool=id===2?symbols:['🔴','🔵','🟥','🟦'],target=pk(pool),count=rnd(1,4+d),others=pool.filter(x=>x!==target),rest=rnd(2,5+d);
+  const seq=sh([...Array(count).fill(target),...Array.from({length:rest},()=>pk(others))]);
+  const labels={'🔴':'tròn màu đỏ','🔵':'tròn màu xanh','🟥':'vuông màu đỏ','🟦':'vuông màu xanh'};
+  const exclude=id===2&&d>0;
+  return nums(line(seq)+' — Có mấy hình '+(exclude?'khác '+target:id===9?labels[target]:target)+'?',exclude?rest:count,'Có '+count+' hình '+target+' và '+rest+' hình khác.');
+ }
+ case 3:{
+  const n=a+b-1;return d===0?nums(A+' đứng thứ '+a+' từ đầu và thứ '+b+' từ cuối hàng. Có mấy bạn?',n,'Trước '+A+' có '+(a-1)+' bạn, sau có '+(b-1)+' bạn. Tính cả '+A+' được '+n+' bạn.'):nums('Hàng có '+n+' bạn. '+A+' đứng thứ '+a+' từ đầu. Bạn đứng thứ mấy từ cuối?',b,'Sau '+A+' có '+(b-1)+' bạn. Đếm cả '+A+' là thứ '+b+'.');
+ }
+ case 4:return nums('Có '+a+' màu áo và '+b+' kiểu mũ khác nhau. Chọn một màu áo và một kiểu mũ có mấy cách?',a*b,'Mỗi màu áo ghép được '+b+' kiểu mũ. Cộng '+b+' lặp lại '+a+' lần được '+a*b+' cách.');
+ case 5:case 6:{
+  const rank=rnd(0,2),places=id===5?['thấp nhất','cao thứ hai','cao nhất']:['bên trái','ở giữa','bên phải'];
+  const clues=id===5?[A+' thấp hơn '+B,B+' thấp hơn '+C]:[A+' ở ngay bên trái '+B,C+' ở ngay bên phải '+B];
+  return pick(sh(clues).join('. ')+'. Trong ba bạn, ai '+places[rank]+'?',names,names[rank],'Xếp '+(id===5?'từ thấp đến cao':'từ trái sang phải')+' được '+names.join(' → ')+'.');
+ }
+ case 7:{ // Counterexample, with exactly one valid choice.
+  const k=rnd(3,8),bad=rnd(k,9),options=[bad,...sh(Array.from({length:k},(_,i)=>i)).slice(0,2)].map(String);
+  return pick(A+' nói mọi số có một chữ số đều bé hơn '+k+'. Số nào trong các đáp án chứng minh bạn nhầm?',options,String(bad),bad+' có một chữ số và không bé hơn '+k+'.');
+ }
+ case 8:{const objects=sh(['lá','hoa','sao','mây','cá']).slice(0,3);return pick('Ba bạn mỗi người có một thẻ khác nhau: '+objects.join(', ')+'. '+A+' giữ thẻ '+objects[0]+'. '+B+' không giữ thẻ '+objects[2]+'. '+C+' giữ thẻ nào?',objects,objects[2],A+' giữ '+objects[0]+', nên '+B+' chỉ có thể giữ '+objects[1]+'. Còn lại '+objects[2]+' cho '+C+'.');}
+ case 10:{
+  const shapes=sh(['●','▲','■','◆']),n=rnd(4,6+d),index=rnd(0,n-1),arr=Array(n).fill(shapes[0]);arr[index]=shapes[1];
+  return nums(line(arr)+' — Đếm từ trái sang, hình khác nhóm ở vị trí thứ mấy?',index+1,'Chỉ có '+shapes[1]+' ở vị trí '+(index+1)+', các ô khác đều là '+shapes[0]+'.');
+ }
+ case 11:{const colors=sh(['đỏ','xanh','vàng']),shapes=sh(['tròn','vuông','tam giác']),answer=shapes[0]+' màu '+colors[0];return pick('Trên bảng phân loại, hàng ghi màu '+colors[0]+', cột ghi hình '+shapes[0]+'. Ô giao nhau chứa hình gì?',[answer,shapes[1]+' màu '+colors[0],shapes[0]+' màu '+colors[1]],answer,'Hình cần đúng cả dạng '+shapes[0]+' và màu '+colors[0]+'.');}
+ case 12:{const [x,y]=sh(['cam','ổi','táo','lê','xoài']),heavy=d===0||Math.random()<0.5;return pick('Trên cân hai đĩa, túi '+x+' ở đĩa thấp hơn túi '+y+'. Túi nào '+(heavy?'nặng':'nhẹ')+' hơn?',[x,y,'Hai túi bằng nhau'],heavy?x:y,'Đĩa thấp hơn mang túi '+x+' nên túi '+x+' nặng hơn.');}
+ case 13:return nums('Một hộp nặng bằng '+a+' viên bi giống nhau. '+b+' hộp như thế nặng bằng bao nhiêu viên bi?',a*b,'Mỗi hộp đổi được '+a+' viên bi. Có '+b+' hộp nên được '+a*b+' viên.');
+ case 14:return nums(A+' có '+(a+2*b)+' ô, '+B+' có '+a+' ô. '+A+' chuyển cho '+B+' mấy ô để hai bên bằng nhau?',b,'Chuyển '+b+' ô thì mỗi bạn có '+(a+b)+' ô.');
+ case 15:{
+  const start=rnd(5,8),steps=Array.from({length:2+d},()=>pk([-1,1])),path=[start];for(const step of steps)path.push(path[path.length-1]+step);
+  return nums('Các ô được đánh số tăng dần từ trái sang phải. Từ ô '+start+', đi '+steps.map(x=>x>0?'→':'←').join(' ')+'. Dừng ở ô số mấy?',path.at(-1),'Lần theo đường đi: '+path.join(' → ')+'.');
+ }
+ case 16:{const x=rnd(1,3+d),y=rnd(1,3+d),route='→'.repeat(x)+'↑'.repeat(y);return pick('Đích ở cách rô-bốt '+x+' ô bên phải và '+y+' ô phía trên. Dãy lệnh nào tới đích?',[route,'←'.repeat(x)+'↑'.repeat(y),'→'.repeat(x)+'↓'.repeat(y)],route,'Đi phải '+x+' bước rồi đi lên '+y+' bước.');}
+ case 17:{const sites=sh(['hồ','cầu','sân','tháp','chợ','nhà']),i=rnd(0,2),j=i===0?1:i===2?1:pk([0,2]);return pick('Bản đồ có hai hàng. Hàng trên: '+sites.slice(0,3).join(' · ')+'. Hàng dưới: '+sites.slice(3).join(' · ')+'. Từ '+sites[i+3]+' đi lên một ô rồi sang '+(j>i?'phải':'trái')+' một ô. Tới đâu?',sites.slice(0,3),sites[j],'Đi từ '+sites[i+3]+' lên '+sites[i]+', rồi đến '+sites[j]+'.');}
+ case 18:{const h=rnd(6,9),delta=rnd(1,Math.min(4,11-h));return nums(A+' bắt đầu đọc lúc '+h+' giờ sáng và nghỉ lúc '+(h+delta)+' giờ sáng cùng ngày. Bạn đọc trong mấy giờ?',delta,'Đếm từ '+h+' đến '+(h+delta)+' giờ được '+delta+' giờ.');}
+ case 19:{const days=['thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy','Chủ nhật'],i=rnd(0,6),gap=rnd(1,2+d),answer=days[(i+gap)%7];return pick('Hôm nay là '+days[i]+'. Sau '+gap+' ngày là thứ mấy?',days,answer,'Đếm từng ngày: '+Array.from({length:gap+1},(_,j)=>days[(i+j)%7]).join(' → ')+'.');}
+ case 20:{const date=rnd(1,10),weeks=d===0?1:2,day=pk(['thứ Hai','thứ Ba','thứ Tư','thứ Sáu']);return nums('Ngày '+date+' là '+day+'. Đúng '+weeks+' tuần sau, cùng thứ đó là ngày mấy?',date+7*weeks,'Mỗi tuần có 7 ngày. Từ ngày '+date+' đếm thêm '+(weeks*7)+' ngày được ngày '+(date+7*weeks)+'.');}
+ case 21:{const k=rnd(2,7),arr=sh(Array.from({length:16},(_,j)=>j+1)).slice(0,8),valid=arr.filter(n=>n>k&&n<10);return nums('Các ô ghi '+arr.join(', ')+'. Có mấy ô mang số có một chữ số và lớn hơn '+k+'?',valid.length,valid.length?'Các ô thỏa cả hai điều kiện là '+valid.join(', ')+'.':'Không có ô nào thỏa cả hai điều kiện.');}
+ case 22:return towerPuzzle('1',d);
+ case 23:{const c=sh(['🟥','🟨','🟪','🟩','🟦']).slice(0,3+d),rev=c.slice().reverse(),opts=[rev,c,[c[0],...c.slice(1).reverse()]].map(line);return pick('Dãy bên trái gương: '+line(c)+' |. Đọc từ mép gương sang phải, con thấy dãy nào?',opts,opts[0],'Ô sát gương vẫn sát gương. Đọc ngược lại được '+line(rev)+'.');}
+
+ }
+}
+const reasoningOffset=MT['1'].length;
+thinkingOne.flatMap(([icon,,items])=>items.map(([name])=>[name,icon])).forEach(([name,icon],i)=>{
+ MT['1'].push([name,icon,d=>reasoningTask(i,d)]);
+});
+
 function thinkingLink(){
  return '<button class="level-shortcut" data-thinking-one><span class="level-code">Lớp 1</span><strong>Toán tư duy</strong><span class="level-start">Xem 24 dạng →</span></button>';
 }
 function thinkingIndex(){
  reset();v2stop();
- const groups=thinkingOne.map(([icon,name,items])=>'<section class="v2pane thinking-group"><h3>'+icon+' '+esc(name)+'</h3>'+items.map(([title,question,solution])=>'<details><summary>'+esc(title)+'</summary><p>'+esc(question)+'</p><details><summary>Xem lời giải</summary><p>'+esc(solution)+'</p></details></details>').join('')+'</section>');
+ let topic=reasoningOffset;
+ const groups=thinkingOne.map(([icon,name,items])=>'<section class="v2pane thinking-group"><h3>'+icon+' '+esc(name)+'</h3>'+items.map(([title,question,solution])=>'<details><summary>'+esc(title)+'</summary><p>'+esc(question)+'</p><button class="go" data-reason-topic="'+(topic++)+'">Luyện dạng này →</button><details><summary>Xem lời giải</summary><p>'+esc(solution)+'</p></details></details>').join('')+'</section>');
  $('#app').innerHTML=v2wrap('<h2>Toán tư duy lớp 1</h2><p>8 nhóm kỹ năng · Chọn một dạng để mở câu đố.</p><div class="thinking-grid">'+groups.join('')+'</div>');scrollTo(0,0);
 }
 
@@ -1479,6 +1541,7 @@ function finishBandAnswer(ok){if(bandRun.done)return;bandRun.done=true;bandRun.o
 $('#app').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if(d.thinkingOne!==undefined)return thinkingIndex();
+  if(d.reasonTopic!==undefined){S.sub='math';S.lv='1';save();return tRound(Number(d.reasonTopic))}
   if(d.band)return startBand(d.band);
   const r=bandRun;if(!r)return;const q=r.tasks[r.i];if(!q)return;
   if(d.bandAudio){playingQuestion=true;speak(q.voice,0,false,Number(d.bandAudio));return}
