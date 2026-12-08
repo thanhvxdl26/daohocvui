@@ -299,7 +299,7 @@ button.level-shortcut{width:100%;display:flex;align-items:center;gap:12px;paddin
 .level-code{background:#fff0bc;color:#164953;padding:7px 10px;border-radius:10px;font-weight:900}
 .level-start{margin-left:auto;font-size:15px;white-space:nowrap}.level-tile:focus-visible,.level-shortcut:focus-visible{outline:3px solid #a04409;outline-offset:3px}
 @media(max-width:660px){.level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.level-tile:first-child{grid-column:1/-1}.level-grid button.level-tile{min-height:48px;display:flex;align-items:center;gap:8px;padding:9px}.level-tile strong{font-size:20px}.level-tile span{font-size:14px}button.level-shortcut{font-size:16px;gap:8px}}
-</style><style>.thinking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}.thinking-group.v2pane{margin:0}.thinking-group h3{margin:0 0 8px}.thinking-group details{border-top:1px solid #ceb998}.thinking-group summary{cursor:pointer;font-weight:700;padding:12px 3px;color:#164757}.thinking-group details details{background:#fff7df;border-radius:10px;padding:0 12px}.thinking-group p{line-height:1.55}.thinking-group details[open]>p{padding-bottom:8px}</style><style>.reason-grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.reason-grades .level-tile{min-height:52px;text-align:center;justify-content:center}.reason-grades strong{font-size:18px}@media(max-width:660px){.reason-grades{grid-template-columns:repeat(3,minmax(0,1fr))}}</style><link rel="stylesheet" href="islands.css"></head>
+</style><style>.thinking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}.thinking-group.v2pane{margin:0}.thinking-group h3{margin:0 0 8px}.thinking-group details{border-top:1px solid #ceb998}.thinking-group summary{cursor:pointer;font-weight:700;padding:12px 3px;color:#164757}.thinking-group details details{background:#fff7df;border-radius:10px;padding:0 12px}.thinking-group p{line-height:1.55}.thinking-group details[open]>p{padding-bottom:8px}</style><style>.reason-grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.reason-grades .level-tile{min-height:52px;text-align:center;justify-content:center}.reason-grades strong{font-size:18px}@media(max-width:660px){.reason-grades{grid-template-columns:repeat(3,minmax(0,1fr))}}</style><link rel="stylesheet" href="islands.css"><style>.arc-pad{margin:12px auto}.mosaic-layout{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:15px auto}.mosaic-layout figure{width:min(30%,160px);margin:0}.mosaic-board{display:grid;grid-template-columns:repeat(var(--side),1fr);width:min(90%,360px);gap:3px;background:#365f52;padding:4px}.mosaic-board button{border:0;padding:0;overflow:hidden}.mosaic-board [aria-pressed=true]{outline:4px solid #ffcd47;outline-offset:-4px;z-index:1}.mosaic-board button[aria-pressed=true] svg{opacity:.72}.case-clues{width:fit-content;margin:15px auto;text-align:left}.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;max-width:640px;margin:auto}.case-person{background:#fff8e5;border:2px solid #95bba5;border-radius:15px;padding:12px 4px;color:#204b42}.case-person span{display:block;font-size:clamp(22px,3vw,32px)}.case-person:disabled{opacity:.48}</style></head>
 <body>
 <header>
   <h1>Đảo Học Vui</h1>
@@ -1320,6 +1320,9 @@ function v28report(h){const now=Date.now(),week=h.filter(x=>x.date>=now-7*864000
 let V29=null;
 const v29games=[['shop','Siêu thị nhí','Tính tổng tiền hoặc số tiền thừa.','🛒'],['treasure','Kho báu toán học','Giải toán để mở từng khóa.','🗝️'],['train','Đoàn tàu từ vựng','Xếp chữ thành từ tiếng Anh.','🚂'],['frog','Ếch vượt sông','Chọn lá sen đúng để qua sông.','🐸']];
 const islandGames=[
+ ['robot','Rô-bốt nhặt sao','Lập trình từng bước để rô-bốt nhặt sao trong vườn.','🤖'],
+ ['mosaic','Xưởng ghép hình','Đổi chỗ và xoay các mảnh để ghép tranh đảo.','🧩'],
+ ['detective','Thám tử nhí','Dùng manh mối để tìm đúng nhân vật.','🔎'],
  ['pairs','Lật thẻ đại dương','Tìm các cặp sinh vật biển giống nhau.','🐙'],
  ['maze','Hải đăng bí mật','Dẫn rùa con qua mê cung tới hải đăng.','🐢'],
  ['fireflies','Vườn đom đóm','Bắt đom đóm đang sáng trước khi chúng bay sang bụi khác.','✨']
@@ -1335,10 +1338,80 @@ function mazeBoard(size){
  }
  carve(0,0);return cells;
 }
-function launchArcade(id,level=0){
+const robotArrows=['↑','→','↓','←'];
+function robotGarden(g){
+ const paths=g.level===0?[[0,1,4],[0,3,4,5]]:g.level===1?[[0,1,2,6,10,9,13],[0,4,8,9,10,6,7]]:[[0,1,2,7,12,11,16,21,22,23],[0,5,10,11,12,7,8,9,14,19]];
+ const size=3+g.level,turn=rnd(0,3),mirror=rnd(0,1);
+ const path=pk(paths).map(cell=>{let x=cell%size,y=Math.floor(cell/size);if(mirror)x=size-1-x;for(let j=0;j<turn;j++)[x,y]=[size-1-y,x];return y*size+x});
+ const open=new Set(g.level===0?Array.from({length:9},(_,i)=>i):path);
+ Object.assign(g,{size,start:path[0],pos:path[0],openCells:open,stars:g.level===2?[path[4],path.at(-1)]:[path.at(-1)],minSteps:path.length-1,program:[],edit:null,running:false,tick:0,collected:new Set(),note:''});
+}
+function robotView(g){
+ const cells=Array.from({length:g.size*g.size},(_,i)=>'<span class="'+(g.openCells.has(i)?'sand':'hedge')+'">'+(g.pos===i?'🤖':g.stars.includes(i)&&!g.collected.has(i)?'⭐':g.openCells.has(i)?'':'🪨')+'</span>').join('');
+ const lock=g.running?' disabled':'';
+ return '<p>Xếp lệnh rồi bấm Chạy. Chạm một lệnh đã xếp để sửa.'+(g.level===2?' Thu cả hai sao trong '+g.minSteps+' bước.':'')+'</p><div class="arc-map" style="--side:'+g.size+'">'+cells+'</div><div class="arc-levels">'+g.program.map((a,i)=>'<button class="chip" data-robot-edit="'+i+'" aria-pressed="'+(i===(g.running?g.tick-1:g.edit))+'"'+lock+'>'+a+'</button>').join('')+'</div><div class="arc-pad">'+robotArrows.map(a=>'<button data-robot-add="'+a+'"'+lock+'>'+a+'</button>').join('')+'</div><p role="status">'+esc(g.note)+'</p><button class="back" data-robot-delete'+(g.program.length?lock:' disabled')+'>Xóa bước</button><button class="go" data-robot-run'+(g.program.length?lock:' disabled')+'>▶ Chạy</button>';
+}
+function robotStep(g){
+ if(arcade!==g||!g.running)return;
+ if(g.tick>=g.program.length){g.running=false;g.note='Hết lệnh rồi. Con thêm bước để tới sao nhé.';return arcadeShow()}
+ const dir=robotArrows.indexOf(g.program[g.tick]),x=g.pos%g.size+[0,1,0,-1][dir],y=Math.floor(g.pos/g.size)+[-1,0,1,0][dir],cell=y*g.size+x;
+ if(x<0||x>=g.size||y<0||y>=g.size||!g.openCells.has(cell)){g.running=false;g.edit=g.tick;g.note='Bước '+(g.tick+1)+(x<0||x>=g.size||y<0||y>=g.size?' đi ra ngoài vườn.':' gặp đá.')+' Chọn mũi tên để thay bước này.';return arcadeShow()}
+ g.pos=cell;g.tick++;if(g.stars.includes(cell))g.collected.add(cell);
+ if(g.collected.size===g.stars.length){
+  if(g.level!==2||g.tick<=g.minSteps)return arcadeEnd('Rô-bốt nhặt đủ sao sau '+g.tick+' bước!');
+  g.running=false;g.note='Đã nhặt đủ sao! Thử rút đường từ '+g.tick+' xuống '+g.minSteps+' bước.';return arcadeShow();
+ }
+ arcadeShow();arcadeTimer=setTimeout(()=>robotStep(g),520);
+}
+function mosaicGame(g){
+ const n=g.level===2?3:2,total=n*n;
+ const tiles=sh(Array.from({length:total},(_,i)=>({id:i,turn:g.level===0?0:rnd(0,3)})));
+ if(tiles.every((p,i)=>p.id===i&&p.turn===0))[tiles[0],tiles[1]]=[tiles[1],tiles[0]];
+ Object.assign(g,{n,tiles,scene:rnd(0,5),selected:null,note:''});
+}
+function mosaicPicture(g,piece){
+ const n=piece?g.n:1,unit=400/n,id=piece?.id||0;
+ const x=g.scene%3*400+id%n*unit,y=Math.floor(g.scene/3)*400+Math.floor(id/n)*unit;
+ return '<svg viewBox="'+[x,y,unit,unit].join(' ')+'" aria-hidden="true" style="width:100%;display:block;transform:rotate('+90*(piece?.turn||0)+'deg)"><image href="img/learning-islands.webp" width="1200" height="800"/></svg>';
+}
+function mosaicView(g){
+ return '<p>Chạm hai mảnh để đổi chỗ.'+(g.level?' Chọn một mảnh để xoay.':'')+'</p><div class="mosaic-layout"><figure><figcaption>Tranh mẫu</figcaption>'+mosaicPicture(g)+'</figure><div class="mosaic-board" style="--side:'+g.n+'">'+g.tiles.map((p,i)=>'<button aria-label="Mảnh ở ô '+(i+1)+'" aria-pressed="'+(g.selected===i)+'" data-mosaic-tile="'+i+'">'+mosaicPicture(g,p)+'</button>').join('')+'</div></div>'+(g.level?'<button class="back" data-mosaic-turn '+(g.selected===null?'disabled':'')+'>↻ Xoay mảnh 90°</button>':'')+'<p>'+g.turns+' lượt di chuyển</p>';
+}
+function checkMosaic(g){
+ if(g.tiles.every((p,i)=>p.id===i&&p.turn===0))return arcadeEnd('Con đã ghép xong bức tranh trong '+g.turns+' lượt!');
+ arcadeShow();
+}
+const clueItems=[[['🧢','mũ lưỡi trai'],['🎩','mũ cao'],['👒','mũ vành']], [['🐱','mèo'],['🐶','chó'],['🐰','thỏ']], [['🎈','bóng bay'],['🌂','ô'],['🎁','hộp quà']]];
+function detectiveCase(g){
+ const count=g.level===0?2:3,choices=clueItems.map(sh),answer=choices.map(a=>a[0]),traits=sh([0,1,2]).slice(0,count);
+ let suspects=[answer,...traits.map(i=>answer.map((v,j)=>j===i?choices[j][rnd(1,2)]:v))];
+ if(g.level===2)suspects.push(choices.map(a=>a[2]),choices.map(a=>a[1]));
+ g.suspects=sh(suspects);g.target=g.suspects.indexOf(answer);g.traits=traits;g.clues=traits.map(i=>['Đội ','Đi cùng ','Cầm '][i]+answer[i][1]+'.');g.rejected=[];g.note='';
+}
+function detectiveView(g){
+ return '<p>Vụ '+(g.round+1)+'/3 · Ai khớp tất cả manh mối?</p><ul class="case-clues">'+g.clues.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul><div class="case-grid">'+g.suspects.map((s,i)=>'<button class="case-person" data-suspect="'+i+'" '+(g.rejected.includes(i)?'disabled':'')+' aria-label="Bạn '+(i+1)+': '+s.map(v=>v[1]).join(', ')+'"><b>Bạn '+(i+1)+'</b><span>'+s.map(v=>v[0]).join(' ')+'</span></button>').join('')+'</div><p role="status">'+esc(g.note)+'</p>';
+}
+function thinkingGameClick(g,d){
+ if(g.id==='robot'){
+  if(g.running)return;
+  if(d.robotEdit!==undefined)g.edit=g.edit===+d.robotEdit?null:+d.robotEdit;
+  else if(d.robotAdd){if(g.edit!==null){g.program[g.edit]=d.robotAdd;g.edit=null}else if(g.program.length<32)g.program.push(d.robotAdd);g.note='';}
+  else if(d.robotDelete!==undefined){g.program.splice(g.edit??g.program.length-1,1);g.edit=null;g.note=''}
+  else if(d.robotRun!==undefined&&g.program.length){g.pos=g.start;g.tick=0;g.collected.clear();g.running=true;g.edit=null;g.note='Rô-bốt đang chạy…';return robotStep(g)}else return;
+ }else if(g.id==='mosaic'){
+  if(d.mosaicTile!==undefined){const i=+d.mosaicTile;if(g.selected===null)g.selected=i;else if(g.selected===i)g.selected=null;else{[g.tiles[i],g.tiles[g.selected]]=[g.tiles[g.selected],g.tiles[i]];g.selected=null;g.turns++}}
+  else if(d.mosaicTurn!==undefined&&g.selected!==null){const t=g.tiles[g.selected];t.turn=(t.turn+1)%4;g.turns++}else return;
+  return checkMosaic(g);
+ }else if(g.id==='detective'&&d.suspect!==undefined){const i=+d.suspect;if(i===g.target){g.round++;if(g.round===3)return arcadeEnd('Con đã giải được cả 3 vụ!');detectiveCase(g);g.note='Chính xác! Đây là vụ tiếp theo.'}else{g.rejected.push(i);const attr=g.traits.find(j=>g.suspects[i][j]!==g.suspects[g.target][j]);g.note='Xem lại manh mối: '+g.clues[g.traits.indexOf(attr)]}}
+ else return;
+ arcadeShow();
+}
+
+function launchArcade(id,level=id==='robot'?(S.lv==='m'?0:S.lv==='1'||S.lv==='2'?1:2):0){
  reset();v2stop();V29=null;const info=islandGames.find(g=>g[0]===id);if(!info)return;
  const size=5+2*level,pairs=4+2*level,icons=sh(['🐙','🐬','🦀','🐳','🐠','🐢','🐚','🦈']).slice(0,pairs);
  arcade={id,level,size,info,deck:sh([...icons,...icons]),open:[],found:new Set(),turns:0,pos:0,board:id==='maze'?mazeBoard(size):[],hits:0,round:0,target:-1,started:false};
+ if(id==='robot')robotGarden(arcade);if(id==='mosaic')mosaicGame(arcade);if(id==='detective')detectiveCase(arcade);
  arcadeShow();
 }
 function arcadeShell(g,body){
@@ -1348,7 +1421,7 @@ function arcadeShow(){
  const g=arcade;if(!g)return;
  const levels='<div class="arc-levels">'+['Dễ','Vừa','Khó'].map((v,i)=>'<button class="chip" aria-pressed="'+(g.level===i)+'" data-arc-level="'+i+'">'+v+'</button>').join('')+'</div>';
  let play='';
- if(g.id==='pairs'){
+ if(g.id==='robot')play=robotView(g);else if(g.id==='mosaic')play=mosaicView(g);else if(g.id==='detective')play=detectiveView(g);else if(g.id==='pairs'){
   play='<p>Tìm hai thẻ giống nhau · '+g.found.size/2+'/'+g.deck.length/2+' cặp · '+g.turns+' lượt lật đôi</p><div class="arc-cards">'+g.deck.map((v,i)=>{const shown=g.found.has(i)||g.open.includes(i);return '<button class="arc-card '+(g.found.has(i)?'matched':'')+'" data-arc-card="'+i+'" aria-label="Thẻ '+(i+1)+(shown?' '+v:' chưa mở')+'" '+(shown?'disabled':'')+'>'+(shown?v:'✦')+'</button>'}).join('')+'</div>';
  }else if(g.id==='maze'){
   play='<p>Dùng phím mũi tên hoặc bốn nút bên dưới. Tìm đường qua những ô cát.</p><div class="arc-map" style="--side:'+g.size+'" aria-label="Mê cung">'+g.board.map((open,i)=>'<span class="'+(open?'sand':'hedge')+'">'+(i===g.pos?'🐢':i===g.board.length-1?'🏁':'')+'</span>').join('')+'</div><div class="arc-pad">'+[['↑','lên'],['←','trái'],['↓','xuống'],['→','phải']].map(([arrow,label])=>'<button aria-label="Đi '+label+'" data-arc-step="'+arrow+'">'+arrow+'</button>').join('')+'</div><p>'+g.turns+' bước</p>';
@@ -1384,6 +1457,7 @@ $('#app').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.arcReplay)return launchArcade(d.arcReplay,Number(d.d));const g=arcade;if(!g)return;
  if(d.arcLevel!==undefined)return launchArcade(g.id,+d.arcLevel);
+ if(['robot','mosaic','detective'].includes(g.id))return thinkingGameClick(g,d);
  if(d.arcCard!==undefined)return arcadeFlip(+d.arcCard);
  if(d.arcStep)return arcadeStep(d.arcStep);
  if(d.arcGo!==undefined&&!g.started)return arcadeLight();
