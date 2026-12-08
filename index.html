@@ -286,7 +286,7 @@ button.go,.v41cta{background:linear-gradient(#ffdf68,#f4a625);color:#55350e;bord
 .mpic.tf{display:grid;grid-template-columns:repeat(var(--cols),auto);justify-content:center;gap:6px}.tfc{width:1.35em;height:1.35em;display:grid;place-items:center;border:2px dashed #b9d3e3;border-radius:12px;background:#fff;position:relative;cursor:pointer;user-select:none;animation:tfpop .35s both;animation-delay:calc(var(--i)*70ms)}.tfc.empty{background:#f4f9fc;cursor:default;animation:none}.tfc.ct{border-style:solid;border-color:#22aa75;background:#e3f8ec}.tfc.ct::after{content:attr(data-k);position:absolute;top:-9px;right:-9px;font-size:12px;font-weight:900;background:#22aa75;color:#fff;border-radius:99px;min-width:20px;height:20px;line-height:20px;text-align:center}@keyframes tfpop{from{transform:scale(.3);opacity:0}}.two .mpic.tf{font-size:clamp(18px,4.6vw,30px);gap:4px}.two .mpic.tf .tfc{border-radius:9px}@media(prefers-reduced-motion:reduce){.tfc{animation:none}}
 header h1{flex:1 0 auto;min-width:max-content}@media(max-width:560px){header h1{flex-basis:100%;font-size:22px}header .stat{padding:5px 9px;font-size:13px}}
 </style>
-</head>
+<style>.band-img{width:85px;height:85px;object-fit:contain}.band-icon{font-size:3.2rem}.band-position{height:92px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;line-height:1.05}.band-position i{font-style:normal}.band-position.above{flex-direction:column}.band-position.below{flex-direction:column-reverse}.band-pairs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem auto;max-width:24rem}.band-pairs>div{display:grid;gap:.5rem}.band-pairs [aria-pressed=true]{outline:3px solid #188061}</style></head>
 <body>
 <header>
   <h1>Đảo Học Vui</h1>
@@ -408,7 +408,7 @@ const TS=window.speechSynthesis;let VO=null,VV=null,UQ=[];
 const pickV=()=>{try{const all=TS.getVoices();VV=all.find(x=>/^vi/i.test(x.lang))||null;const v=all.filter(x=>/^en[-_]/i.test(x.lang));VO=v.find(x=>/en[-_]US/i.test(x.lang)&&/Google|Samantha|Aria|Jenny|Zira/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v[0]||null}catch(e){}};
 if(TS){pickV();try{TS.addEventListener('voiceschanged',pickV)}catch(e){TS.onvoiceschanged=pickV}}
 const toast=m=>{let d=$('#toast');if(!d){d=document.createElement('div');d.id='toast';document.body.append(d)}d.textContent=m;d.className='show';clearTimeout(d._t);d._t=setTimeout(()=>d.className='',3500)};
-const speakTTS=(t,vi,keep)=>{
+const speakTTS=(t,vi,keep,speed=1)=>{
   if(!TS||!window.SpeechSynthesisUtterance){if(!vi)toast('Trình duyệt này chưa đọc được tiếng Anh. Bé thử mở bằng Chrome hoặc Safari nhé.');return}
   try{
     if(!VO)pickV();
@@ -416,7 +416,7 @@ const speakTTS=(t,vi,keep)=>{
     if(!keep&&(TS.speaking||TS.pending))TS.cancel();
     TS.resume();
     const u=new SpeechSynthesisUtterance(t),v=vi?VV:VO;
-    u.lang=v?v.lang:(vi?'vi-VN':'en-US');if(v)u.voice=v;u.rate=vi?1:.8;u.volume=1;
+    u.lang=v?v.lang:(vi?'vi-VN':'en-US');if(v)u.voice=v;u.rate=(vi?1:.8)*speed;u.volume=1;
     u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('Chưa phát được tiếng. Kiểm tra âm lượng hoặc nút gạt im lặng.')};
     UQ.push(u);if(UQ.length>8)UQ.shift();
     TS.speak(u);
@@ -437,11 +437,11 @@ const viSlug=t=>{const n=String(t).normalize('NFC').trim();let h=2166136261;for(
 const clip=(t,vi)=>{if(vi){const k=viSlug(t);return AUS.vi.has(k)?'audio/vi/'+k+'.mp3':null}const a=AU[AUK(t)];if(a)return a;const k=enSlug(t);return k&&AUS.en.has(k)?'audio/en/'+k+'.mp3':null};
 const busy=()=>AP&&!AP.paused&&!AP.ended;
 const nextQ=()=>{const n=AQ.shift();if(n)n()};
-const speak=(t,vi,keep)=>{
+const speak=(t,vi,keep,speed=1)=>{
   if(keep&&busy()){AQ.push(()=>speak(t,vi));return}
-  const src=clip(t,vi);if(!src){if(!keep){AQ=[];if(AP){AP.pause();AP=null}}return speakTTS(t,vi,keep)}
+  const src=clip(t,vi);if(!src){if(!keep){AQ=[];if(AP){AP.pause();AP=null}}return speakTTS(t,vi,keep,speed)}
   try{if(!keep){AQ=[];if(TS&&(TS.speaking||TS.pending))TS.cancel();if(AP)AP.pause()}
-    const me=new Audio(src);AP=me;me.volume=1;me.onended=nextQ;me.play().catch(err=>{if(AP!==me||(err&&err.name==='AbortError'))return;speakTTS(t,vi,keep);nextQ()})}catch(e){speakTTS(t,vi,keep)}
+    const me=new Audio(src);AP=me;me.volume=1;me.playbackRate=speed;me.onended=nextQ;me.play().catch(err=>{if(AP!==me||(err&&err.name==='AbortError'))return;speakTTS(t,vi,keep,speed);nextQ()})}catch(e){speakTTS(t,vi,keep,speed)}
 };
 function questionAudio(text,vi=false){
   if(!text)return '';
@@ -487,7 +487,7 @@ const V61M={m:[7,17,18,10,34,14,4],'1':[7,10,10,13,17,15,34],'2':[10,11,12,13,14
 const V61E={m:[4,5,6,7,8,9],'1':[22,23,24,25,26,8],'2':[22,27,24,26,28,29],'3':[30,5,9,31,32,29]};
 function v61icon(n){if(!Number.isInteger(n)||n<0||n>=35)throw Error('Invalid icon');return '<span class="v61icon" aria-hidden="true" style="--ix:'+((n%6)*20)+'%;--iy:'+(Math.floor(n/6)*20)+'%"></span>'}
 function v30islands(math){const d=math?MT[S.lv]:D(),k=kid(),icons=(math?V61M:V61E)[S.lv];return '<div class="v61grid">'+d.map((x,i)=>{const title=math?x[0]:x.t,n=math?tSt(i):nSt(i),max=math?9:k?4:15,locked=!math&&!open(i),doneFlag=math?n>=9:done(i);return '<button class="v61card '+(locked?'locked':'')+'" '+(math?'data-tr':'data-r')+'="'+i+'" '+(locked?'disabled':'')+' aria-label="'+esc(title)+'">'+v61icon(icons[i]??8)+'<b>'+esc(title)+'</b><small>'+(locked?'🔒 Chưa mở':(doneFlag?'✓ ':'★ ')+n+'/'+max)+'</small></button>'}).join('')+'</div>'}
-function home(){reset();const math=S.sub==='math';$('#app').innerHTML=v2wrap('<section class="v30world"><div class="v30welcome">'+mascot+'<div><h2>'+(math?'Học viện Toán học':'Hành trình Tiếng Anh')+'</h2><p>Chọn khối lớp và khám phá cùng Bin.</p></div></div><div class="v30controls"><nav class="lv" aria-label="Chọn khối lớp">'+['m','1','2','3'].map(id=>'<button data-lv="'+id+'" class="'+(id===S.lv?'on':'')+'" aria-pressed="'+(id===S.lv)+'">'+LV[id].n+'</button>').join('')+'</nav></div>'+v30islands(math)+'</section>'+FOOT);scrollTo(0,0)}
+function home(){reset();const math=S.sub==='math';$('#app').innerHTML=v2wrap('<section class="v30world"><div class="v30welcome">'+mascot+'<div><h2>'+(math?'Học viện Toán học':'Hành trình Tiếng Anh')+'</h2><p>Chọn khối lớp và khám phá cùng Bin.</p></div></div><div class="v30controls"><nav class="lv" aria-label="Chọn khối lớp">'+['m','1','2','3'].map(id=>'<button data-lv="'+id+'" class="'+(id===S.lv?'on':'')+'" aria-pressed="'+(id===S.lv)+'">'+LV[id].n+'</button>').join('')+'</nav></div>'+(math?'':bandMenu())+v30islands(math)+'</section>'+FOOT);scrollTo(0,0)}
 const frogCard=()=>`<button class="gcard" id="fgo"><span class="mi">🐸</span><span><b>Trò chơi: Ếch nhảy lá sen</b><small>Chọn đúng lá sen để đưa ếch qua sông${sc(CR,kid()?3:4)!=null?' · đã qua sông <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z"/></svg>':''}</small></span></button>`;
 
 function round(r){
@@ -1314,7 +1314,7 @@ function v29show(){const g=V29;if(!g)return;const q=g.q[g.i],name=v29games.find(
 function v29answer(a){const g=V29;if(!g||g.lock)return;g.lock=true;const q=g.q[g.i],ok=v28correct(q,a);if(ok)g.correct++;beep(ok);const scene=$('.v29scene');if(scene&&ok){scene.classList.add('v29success');if(g.id==='frog'){const frog=scene.querySelector('text');if(frog)frog.setAttribute('x',String(45+Math.min(3,g.correct)*65))}}$('#app').querySelectorAll('[data-v2^="game-"]').forEach(b=>b.disabled=true);$('#v29feedback').innerHTML='<div class="v29feedback '+(ok?'good':'bad')+'"><b>'+(ok?'Chính xác!':'Cố lên, xem đáp án nhé!')+'</b><p>'+esc(v28solution(q))+' · '+esc(q.how||'')+'</p><button class="go" data-v2="game-next">Tiếp tục</button></div>'}
 function v29finish(){const g=V29;if(!g||g.profile!==P.cur)return v29hub();V29=null;const h=v29history();h.push({date:Date.now(),grade:S.lv,game:g.id,correct:g.correct,total:g.q.length});try{localStorage.setItem('dao-games:'+P.cur,JSON.stringify(h.slice(-100)))}catch(_){}addXP(g.correct*5);bump();save();top();$('#app').innerHTML=v2wrap('<section class="v2pane end">'+binPose('jump')+'<h2>Hoàn thành thử thách!</h2><p class="score">'+g.correct+'/'+g.q.length+'</p><p>+'+(g.correct*5)+' XP</p><button class="go" data-v2="game-start" data-g="'+g.id+'">Chơi lại</button><button class="back" data-v2="games">Về công viên</button></section>')}
 
-function v2setup(){reset();v2stop();const weak=v27weak(),wrong=v27load().wrong.filter(q=>q.subject===V27Subject&&q.grade===S.lv),topics=v27topics();if(V27Topic>=topics.length)V27Topic=-1;$('#app').innerHTML=v2wrap('<h2>Đấu trường trí tuệ</h2><p class="note">Luyện thi thông minh · đề tự sinh, không phải đề chính thức</p>'+(v28saved()?'<section class="v2pane"><b>Có bài đang làm được lưu trên máy.</b><button class="go" data-v2="resume">Tiếp tục bài đang làm</button></section>':'')+'<section class="v2pane"><h3>Chọn môn và lớp</h3><nav class="lv">'+[['math','Toán'],['en','Tiếng Anh']].map(([v,n])=>'<button data-v2="subject" data-n="'+v+'" class="'+(V27Subject===v?'on':'')+'">'+n+'</button>').join('')+'</nav><nav class="lv">'+['m','1','2','3'].map(id=>'<button data-v2="grade" data-n="'+id+'" class="'+(S.lv===id?'on':'')+'">'+LV[id].n+'</button>').join('')+'</nav><h3>Chọn cách luyện</h3><div class="v27modes">'+[['mixed','Thi tổng hợp','Đề phủ các chủ đề, có đồng hồ'],['smart','Ôn điểm yếu',weak.length?'Ưu tiên '+weak.slice(0,2).map(t=>t.name).join(', '):'Chưa đủ dữ liệu: bắt đầu bằng đề tổng hợp'],['wrong','Sổ câu sai',wrong.length+' câu cần ôn'],['topic','Theo chủ đề','Tập trung một kiến thức']].map(([v,n,desc])=>'<button data-v2="mode" data-n="'+v+'" class="v27mode '+(V27Mode===v?'on':'')+'" '+(v==='wrong'&&!wrong.length?'disabled':'')+'><b>'+n+'</b><small>'+esc(desc)+'</small></button>').join('')+'</div>'+(V27Mode==='topic'?'<label>Chủ đề <select id="v27topic">'+topics.map((n,i)=>'<option value="'+i+'" '+(V27Topic===i?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>':'')+'<nav class="lv">'+[10,20,30].map(n=>'<button data-v2="count" data-n="'+n+'" class="'+(V27Count===n?'on':'')+'">'+n+' câu</button>').join('')+'</nav><p>'+(V27Mode==='mixed'?V27Count+' phút · đáp án sau khi nộp':'Không giới hạn thời gian · đáp án sau khi nộp')+'</p><button class="go" data-v2="start">Bắt đầu</button></section><section class="v2pane"><h3>Năng lực theo chủ đề</h3><p class="note">Dựa trên tối đa 20 lượt trả lời gần nhất mỗi chủ đề. Cần ít nhất 3 lượt để đề xuất ôn điểm yếu.</p>'+v27stats()+'</section>');scrollTo(0,0)}
+function v2setup(){reset();v2stop();const weak=v27weak(),wrong=v27load().wrong.filter(q=>q.subject===V27Subject&&q.grade===S.lv),topics=v27topics();if(V27Topic>=topics.length)V27Topic=-1;$('#app').innerHTML=v2wrap('<h2>Đấu trường trí tuệ</h2><p class="note">Luyện thi thông minh · đề tự sinh, không phải đề chính thức</p>'+(V27Subject==='en'?bandMenu():'')+(v28saved()?'<section class="v2pane"><b>Có bài đang làm được lưu trên máy.</b><button class="go" data-v2="resume">Tiếp tục bài đang làm</button></section>':'')+'<section class="v2pane"><h3>Chọn môn và lớp</h3><nav class="lv">'+[['math','Toán'],['en','Tiếng Anh']].map(([v,n])=>'<button data-v2="subject" data-n="'+v+'" class="'+(V27Subject===v?'on':'')+'">'+n+'</button>').join('')+'</nav><nav class="lv">'+['m','1','2','3'].map(id=>'<button data-v2="grade" data-n="'+id+'" class="'+(S.lv===id?'on':'')+'">'+LV[id].n+'</button>').join('')+'</nav><h3>Chọn cách luyện</h3><div class="v27modes">'+[['mixed','Thi tổng hợp','Đề phủ các chủ đề, có đồng hồ'],['smart','Ôn điểm yếu',weak.length?'Ưu tiên '+weak.slice(0,2).map(t=>t.name).join(', '):'Chưa đủ dữ liệu: bắt đầu bằng đề tổng hợp'],['wrong','Sổ câu sai',wrong.length+' câu cần ôn'],['topic','Theo chủ đề','Tập trung một kiến thức']].map(([v,n,desc])=>'<button data-v2="mode" data-n="'+v+'" class="v27mode '+(V27Mode===v?'on':'')+'" '+(v==='wrong'&&!wrong.length?'disabled':'')+'><b>'+n+'</b><small>'+esc(desc)+'</small></button>').join('')+'</div>'+(V27Mode==='topic'?'<label>Chủ đề <select id="v27topic">'+topics.map((n,i)=>'<option value="'+i+'" '+(V27Topic===i?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>':'')+'<nav class="lv">'+[10,20,30].map(n=>'<button data-v2="count" data-n="'+n+'" class="'+(V27Count===n?'on':'')+'">'+n+' câu</button>').join('')+'</nav><p>'+(V27Mode==='mixed'?V27Count+' phút · đáp án sau khi nộp':'Không giới hạn thời gian · đáp án sau khi nộp')+'</p><button class="go" data-v2="start">Bắt đầu</button></section><section class="v2pane"><h3>Năng lực theo chủ đề</h3><p class="note">Dựa trên tối đa 20 lượt trả lời gần nhất mỗi chủ đề. Cần ít nhất 3 lượt để đề xuất ôn điểm yếu.</p>'+v27stats()+'</section>');scrollTo(0,0)}
 function v2start(){if(v28saved()&&!confirm('Thay bài thi đang lưu bằng đề mới?'))return;const sel=$('#v27topic');if(sel)V27Topic=+sel.value;reset();v2stop();const topics=v27topics(),weak=v27weak(),q=[],seen=new Set(),stats=v27load().stats,wrong=v27load().wrong.filter(x=>x.subject===V27Subject&&x.grade===S.lv);let tries=0;const add=x=>{if(x&&V27Mode!=='wrong')x=v28decorate(x,q.length);if(!x||!Array.isArray(x.o)||x.a<0||x.a>=x.o.length||new Set(x.o).size!==x.o.length)return;const k=v27signature(x);if(seen.has(k))return;if(x.word&&++tries<V27Count*20){const wk='w:'+x.topic+':'+x.word;if(seen.has(wk))return;seen.add(wk)}seen.add(k);q.push(x)};if(V27Mode==='wrong'){wrong.slice(0,V27Count).forEach(add)}else{let pool=sh(topics.map((_,i)=>i));if(V27Mode==='topic')pool=[Math.max(0,V27Topic)];for(let j=0;j<V27Count*40&&q.length<V27Count;j++){let i=pool[(q.length+Math.floor(j/Math.max(1,V27Count)))%pool.length];if(V27Mode==='smart'&&weak.length&&q.length%3!==2)i=weak[Math.floor(q.length/3)%Math.min(3,weak.length)].i;const a=stats[v27id(V27Subject,S.lv,i)],p=v27rate(a);const d=V27Mode==='smart'&&p!==null?p<.6?0:p<.85?1:2:(pool.length===1?q.length:i+Math.floor(q.length/pool.length))%3;try{add(v27make(i,d))}catch(err){console.warn('Question generator failed',i,d,err)}}}if(!q.length){toast('Chưa có câu hỏi phù hợp.');return v2setup()}if(q.length<V27Count)toast('Có '+q.length+' câu khác nhau phù hợp.');V2E={q,a:Array(q.length).fill(-1),i:0,end:V27Mode==='mixed'?Date.now()+q.length*60000:null,profile:P.cur,grade:S.lv,subject:V27Subject,mode:V27Mode,marks:new Set(),started:Date.now()};v28persist();v2show();if(V2E&&V2E.end)V2T=setInterval(v2tick,250)}
 function v2tick(){if(!V2E||!V2E.end)return;const sec=Math.max(0,Math.ceil((V2E.end-Date.now())/1000)),el=$('#v2time');if(el)el.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(!sec)v2finish()}
 function v2show(){const e=V2E,x=e.q[e.i];$('#app').innerHTML=v2wrap('<div class="v2exam"><section class="v2pane"><p>Câu '+(e.i+1)+' / '+e.q.length+' · '+esc(x.topicName)+'</p><h2>'+esc(x.q)+'</h2>'+examPromptAudio(x)+x.pic+v28render(x,e.a[e.i])+'<button class="back" data-v2="mark">'+(e.marks.has(e.i)?'★ Đã đánh dấu':'☆ Đánh dấu xem lại')+'</button><div class="row"><button class="go alt" data-v2="prev" '+(e.i===0?'disabled':'')+'>Câu trước</button><button class="go alt" data-v2="next" '+(e.i===e.q.length-1?'disabled':'')+'>Câu sau</button></div></section><aside class="v2pane"><div class="v2clock" id="v2time">'+(e.end?'':'Ôn tập tự do')+'</div><p id="v28done">Đã làm '+e.a.filter((a,i)=>v28answered(e.q[i],a)).length+'/'+e.q.length+'</p><div class="v2numbers">'+e.q.map((_,i)=>'<button data-v2="jump" data-n="'+i+'" class="'+(e.i===i?'current ': '')+(v28answered(e.q[i],e.a[i])?'answered':'')+(e.marks.has(i)?' marked':'')+'">'+(i+1)+'</button>').join('')+'</div><button style="margin-top:16px" class="go" data-v2="submit">Nộp bài</button></aside></div>');v2tick()}
@@ -1328,6 +1328,112 @@ if(!V2E)return;if(a==='listen'){say(V2E.q[V2E.i].audioWord);return}if(a==='order
 $('#app').addEventListener('input',e=>{if(!V2E||e.target.id!=='v28fill')return;V2E.a[V2E.i]=e.target.value;v28persist();v28sync()});
 $('#app').addEventListener('change',e=>{if(!V2E||e.target.dataset.match===undefined)return;const q=V2E.q[V2E.i],a=Array.isArray(V2E.a[V2E.i])?V2E.a[V2E.i]:Array(q.left.length).fill(-1);a[+e.target.dataset.match]=+e.target.value;V2E.a[V2E.i]=a;v28persist();v2show()});
 try{if(localStorage.getItem('dao-v2-light')==='1')document.documentElement.classList.add('v2light')}catch(_){}
+
+const englishBands=['A0','A1','A2','B1','B2'];
+function bandMenu(){
+  return '<section class="v2pane"><h3>Tiếng Anh theo trình độ</h3><div class="row">'+englishBands.map(b=>'<button class="back" data-band="'+b+'">'+b+(b==='A0'?' · Làm quen':'')+'</button>').join('')+'</div></section>';
+}
+const bandTopics={
+  bugs:[['bee','🐝','ong'],['ant','🐜','kiến'],['butterfly','🦋','bướm'],['ladybird','🐞','bọ rùa']],
+  foods:[['bread','🍞','bánh mì'],['cheese','🧀','phô mai'],['cake','🍰','bánh ngọt'],['rice','🍚','cơm']],
+  toys:[['kite','🪁','diều'],['ball','⚽','bóng'],['doll','🪆','búp bê'],['robot','🤖','rô-bốt']],
+  clothes:[['scarf','🧣','khăn quàng'],['coat','🧥','áo khoác'],['socks','🧦','tất'],['gloves','🧤','găng tay']],
+  bath:[['soap','🧼','xà phòng'],['toothbrush','🪥','bàn chải'],['sponge','🧽','miếng bọt biển'],['bathtub','🛁','bồn tắm']],
+  actions:[['swim','🏊','bơi'],['run','🏃','chạy'],['dance','💃','nhảy múa'],['climb','🧗','leo trèo']],
+  day:[['eat breakfast','🥣','ăn sáng'],['go to bed','🛌','đi ngủ'],['brush my teeth','🪥','đánh răng'],['ride my bike','🚴','đạp xe']]
+};
+function choiceTask(title,prompt,voice,options,correct,explanation,extra={}){
+  return {title,prompt,voice,options:sh(options),correct,explanation,...extra};
+}
+function beginnerSet(){
+  function picture(group,title,prompt,line,visible=false){
+    const data=bandTopics[group],w=pk(data),voice=line(w[0]);
+    return choiceTask(title,prompt,voice,data.map(([key,icon])=>({key,icon})),w[0],w[0]+' nghĩa là '+w[2]+'.',{line:visible?voice:''});
+  }
+  const pos=pk(['above','below','beside']),label={above:'ở phía trên',below:'ở phía dưới',beside:'ở bên cạnh'};
+  const toys=bandTopics.toys,w=pk(toys),letters=sh([...'ABDEFGHLMNRT']).slice(0,4),n=rnd(3,8),fruit=pk(['🍎','🍊','🍓']);
+  const positionLine='The ball is '+pos+' the box.';
+  return [
+    picture('bugs','Côn trùng','Nghe tên rồi chọn hình.',x=>x),
+    choiceTask('Vị trí','Quả bóng ở đâu so với chiếc hộp?',positionLine,Object.keys(label).map(key=>({key,position:key})),pos,'The ball is '+pos+' the box. Quả bóng '+label[pos]+' chiếc hộp.',{line:positionLine}),
+    picture('foods','Sở thích','Bạn nhỏ thích món nào?',x=>'I like '+x+'.',true),
+    choiceTask('Chữ cái đầu','Tên tiếng Anh của hình nào bắt đầu bằng chữ này?',w[0][0].toUpperCase(),toys.map(([key,icon])=>({key,icon})),w[0],w[0]+' bắt đầu bằng chữ '+w[0][0].toUpperCase()+'.',{line:w[0][0].toUpperCase()}),
+    {title:'Chữ hoa và chữ thường',prompt:'Chạm một chữ hoa rồi chạm chữ thường tương ứng.',voice:'Match each capital letter to its small letter.',pairs:letters,right:sh(letters.map(l=>l.toLowerCase())),explanation:letters.map(l=>l+' – '+l.toLowerCase()).join(' · ')},
+    picture('clothes','Quần áo','Nghe rồi tìm đúng món đồ.',x=>x),
+    choiceTask('Đếm hình','Đếm các quả rồi chọn số đúng.','How many pieces of fruit can you see?',[n-1,n,n+1,n+2].map(x=>({key:String(x)})),String(n),'Có '+n+' quả.',{line:Array(n).fill(fruit).join(' ')}),
+    picture('bath','Trong phòng tắm','Tìm hình ứng với từ bên dưới.',x=>x,true),
+    picture('actions','Con có thể làm gì?','Chọn hình thể hiện hành động.',x=>'I can '+x+'.',true),
+    picture('day','Một ngày của bé','Nghe cả câu rồi chọn hoạt động.',x=>'I '+x+' every day.')
+  ];
+}
+// Each row contains the situation, question, answer, distractors and a brief rationale.
+const bandReadings={
+ A1:[
+ ['My name is Leo. This is my sister, Mia.','Who is Mia?','Leo’s sister','Leo’s mother','Leo’s friend','Leo giới thiệu Mia là chị hoặc em gái.'],
+ ['There are two red pens and a blue pencil on my desk.','What is blue?','The pencil','The desk','The pens','Chỉ có chiếc bút chì màu xanh.'],
+ ['Ben: Do you like milk? Anna: No, but I like juice.','What does Anna like?','Juice','Milk','Water','Sau từ “but”, Anna nói món mình thích.'],
+ ['My dog sleeps under the table.','Where does my dog sleep?','Under the table','On the table','Near the door','“Under” chỉ vị trí bên dưới.'],
+ ['It is cold today. Kim puts on her coat.','What does Kim put on?','Her coat','Her hat','Her shoes','Kim mặc áo khoác khi trời lạnh.'],
+ ['Tom has a ball. He plays with it after school.','What does “it” mean here?','The ball','School','Tom','“It” chỉ quả bóng vừa được nhắc đến.']],
+ A2:[
+ ['Yesterday I walked to the pool, but it was closed. I went to the park instead.','Where did I spend time after seeing the pool?','At the park','At the pool','At home','“Instead” giới thiệu địa điểm thay thế.'],
+ ['Meet me at the library at four. Bring the book you borrowed last week.','What should you take?','A borrowed book','A library card only','A new notebook','Người nhắn nhắc mang cuốn sách đã mượn.'],
+ ['Our bus leaves at nine. We need ten minutes to walk to the stop.','What is the latest time we can leave home to reach the stop by nine?','Eight fifty','Nine ten','Eight ten','Đi bộ mất mười phút nên cần đi lúc 8 giờ 50 hoặc sớm hơn.'],
+ ['My old bag was small. My new one has room for all my books.','How is the new bag different?','It holds more','It costs less','It weighs less','Câu sau nói về sức chứa.'],
+ ['I usually cycle to school. This morning it rained, so Dad drove me.','How did I get to school today?','By car','By bike','On foot','“This morning” báo hiệu trường hợp khác thường.'],
+ ['The shop opens every day except Monday. Today is Monday.','When can we next visit the open shop?','Tomorrow','This afternoon','Tonight','Cửa hàng đóng cửa suốt thứ Hai và mở lại thứ Ba.']],
+ B1:[
+ ['I volunteered to paint the hall, expecting a quiet afternoon. By noon, neighbours who had never spoken were sharing brushes and jokes.','What surprised the speaker?','The work brought people together','The hall needed more paint','Too few neighbours came','Chi tiết chia sẻ cọ và nói đùa cho thấy mọi người trở nên gần gũi.'],
+ ['Please keep your ticket until you leave the museum. Staff may ask to see it when you return from the garden.','Why should visitors keep their tickets?','To re-enter from the garden','To buy a garden ticket','To reserve a later visit','Nhân viên có thể kiểm tra vé lúc khách quay vào.'],
+ ['Although the team lost, Kim felt proud because every new player had taken part.','What mattered most to Kim?','Everyone had a chance to play','The final score improved','The other team was weaker','“Because” cho biết lý do Kim thấy tự hào.'],
+ ['I had already packed when the organiser called to say the trip was cancelled.','Which event happened first?','I packed my things','The organiser called','I heard about the cancellation','“Had already packed” chỉ hành động hoàn thành trước cuộc gọi.'],
+ ['Our first route was shorter. However, the longer path had a bridge, so we chose it after the rain.','Why did the group change routes?','They could cross using a bridge','They wanted extra exercise','They had missed a bus','Cây cầu là lý do được nêu sau “however”.'],
+ ['Nora: I’m sorry I missed your call. I was giving a presentation. Can we talk after lunch?','What is Nora doing?','Explaining and suggesting another time','Refusing to talk again','Inviting someone to her presentation','Nora vừa giải thích lý do vừa đề nghị thời gian khác.']],
+ B2:[
+ ['The pilot scheme cut waiting times at two clinics. Both clinics, however, had extra staff during the trial.','Which conclusion is best supported?','The scheme may help, but staffing complicates the comparison','The scheme alone caused the improvement','Extra staff had no effect','Việc tăng nhân sự khiến ta chưa thể tách riêng tác động của chương trình.'],
+ ['When the chair called the proposal “ambitious”, she immediately asked who would pay for it.','What does “ambitious” most likely imply here?','She has reservations about feasibility','She has already approved the budget','She considers the idea too modest','Câu hỏi về kinh phí cho thấy sự dè dặt về khả năng thực hiện.'],
+ ['Had the survey included cyclists who avoid the main road, the results might have been different.','What assumption is being challenged?','That the sample represents all cyclists','That every cyclist dislikes surveys','That the road is always closed','Người tránh đường chính đã bị bỏ sót trong mẫu khảo sát.'],
+ ['The editor accepts that short reviews attract readers. Nevertheless, she argues that longer reviews earn their trust.','Which statement captures her position?','Attention and trust may require different approaches','Short reviews are always misleading','Long reviews attract the largest audience','Tác giả phân biệt việc thu hút người đọc và việc xây dựng lòng tin.'],
+ ['“We could launch on Friday,” said Ana, “provided the accessibility checks are complete.”','Which paraphrase preserves Ana’s meaning?','Friday is possible if the checks are finished','Friday is confirmed regardless of the checks','The checks can wait until after Friday','“Provided” nêu điều kiện để có thể ra mắt.'],
+ ['A columnist argues that the empty seats prove people dislike theatre. Yet several performances sold out before bus services were reduced.','What does the second sentence contribute?','An alternative explanation for lower attendance','Proof that every ticket was too expensive','A claim that the performances improved','Việc cắt chuyến xe gợi ra trở ngại đi lại thay cho giả thuyết khán giả mất hứng.']]
+};
+let bandRun=null;
+function startBand(b){
+  if(!englishBands.includes(b))return;
+  const tasks=b==='A0'?beginnerSet():bandReadings[b].map(([line,prompt,answer,x,y,why])=>choiceTask('Đọc và nghe hiểu',prompt,line+' '+prompt,[answer,x,y].map(key=>({key})),answer,why,{line}));
+  bandRun={b,tasks,i:0,score:0,picks:{},left:null,done:false};showBand();
+}
+function bandCard(o){
+  if(o.position)return '<span class="band-position '+o.position+'" aria-hidden="true"><i>⚽</i><i>📦</i></span>';
+  if(IMG[o.key])return '<img class="band-img" alt="" src="'+esc(IMG[o.key])+'">';
+  return o.icon?'<span class="band-icon" aria-hidden="true">'+o.icon+'</span>':esc(o.key);
+}
+function showBand(){
+  const r=bandRun,q=r.tasks[r.i],locked=r.done?' disabled':'';
+  const audio='<div class="row"><button class="back" data-band-audio="1">🔊 Nghe</button><button class="back" data-band-audio="0.72">🐢 Nghe chậm</button></div>';
+  let inputs='';
+  if(q.pairs){
+    const side=(list,left)=>'<div>'+list.map(l=>'<button class="chip" data-band-letter="'+l+'" '+(r.done||(left?r.picks[l]:Object.values(r.picks).includes(l))?'disabled':'')+' aria-pressed="'+(l===r.left)+'">'+(l===r.left?'✓ ':'')+l+'</button>').join('')+'</div>';
+    inputs='<div class="band-pairs">'+side(q.pairs,true)+side(q.right,false)+'</div><p aria-live="polite">'+Object.entries(r.picks).map(([k,v])=>k+' – '+v).join(' · ')+'</p><div class="row"><button class="back" data-band-reset '+(r.done?'disabled':'')+'>Nối lại</button><button class="go" data-band-check '+(r.done||Object.keys(r.picks).length!==q.pairs.length?'disabled':'')+'>Kiểm tra</button></div>';
+  }else inputs='<div class="opts">'+q.options.map((o,j)=>'<button class="opt" data-band-option="'+j+'" aria-label="'+esc(o.key)+'" '+locked+'>'+bandCard(o)+'</button>').join('')+'</div>';
+  $('#app').innerHTML=v2wrap('<section class="v2pane"><button class="back" data-v2="en">← Tiếng Anh</button><p>'+r.b+' · Câu '+(r.i+1)+'/'+r.tasks.length+' · '+q.title+'</p><h2>'+esc(q.prompt)+'</h2>'+(q.line?'<p class="txt">'+esc(q.line)+'</p>':'')+audio+inputs+(r.done?'<div class="v2pane" role="status"><b>'+(r.ok?'Đúng rồi!':'Cùng xem lại nhé.')+'</b><p>'+esc(q.explanation)+'</p><button class="go" data-band-next>'+(r.i+1===r.tasks.length?'Xem kết quả':'Tiếp tục')+'</button></div>':'')+'</section>');scrollTo(0,0);
+}
+function finishBandAnswer(ok){if(bandRun.done)return;bandRun.done=true;bandRun.ok=ok;if(ok)bandRun.score++;beep(ok);showBand()}
+$('#app').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.band)return startBand(d.band);
+  const r=bandRun;if(!r)return;const q=r.tasks[r.i];if(!q)return;
+  if(d.bandAudio){playingQuestion=true;speak(q.voice,0,false,Number(d.bandAudio));return}
+  if(d.bandOption!==undefined)return finishBandAnswer(q.options[Number(d.bandOption)].key===q.correct);
+  if(d.bandLetter){const l=d.bandLetter;if(q.pairs.includes(l))r.left=l;else if(r.left){r.picks[r.left]=l;r.left=null}return showBand()}
+  if(d.bandReset!==undefined){r.picks={};r.left=null;return showBand()}
+  if(d.bandCheck!==undefined)return finishBandAnswer(q.pairs.every(k=>r.picks[k]===k.toLowerCase()));
+  if(d.bandNext===undefined||!r.done)return;
+  r.i++;r.done=false;r.picks={};r.left=null;
+  if(r.i<r.tasks.length)return showBand();
+  addXP(r.score*10);save();top();
+  $('#app').innerHTML=v2wrap('<section class="v2pane end">'+binPose('jump')+'<h2>Hoàn thành '+r.b+'</h2><p class="score">'+r.score+'/'+r.tasks.length+'</p><button class="go" data-band="'+r.b+'">Luyện lại</button></section>'+bandMenu());
+});
 
 top();if(me())v2hub();else{P.cur=null;prof()}
 }
