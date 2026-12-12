@@ -320,7 +320,7 @@ button.level-shortcut{width:100%;display:flex;align-items:center;gap:12px;paddin
 .sdk [role=status]{font-size:.94rem;line-height:1.25;min-height:2.5em;display:grid;place-items:center;margin:6px 0}
 .sdk-keys{gap:1cqw;margin-bottom:16px}.sdk-keys button{background:linear-gradient(#098a87,#006968);color:white;border-radius:10px;font-size:clamp(18px,6cqw,27px);font-weight:900;height:46px;box-shadow:0 4px #064e52}.sdk-keys button:active{transform:translateY(3px)}
 </style>
-</head>
+<style>.sdk-demo .sdk-grid{width:min(100%,310px);margin:12px auto}.sdk-demo strong{display:block;color:#00685e;font-size:1.2rem;margin-bottom:6px}.sdk-demo strong:focus{outline:none}.sdk-demo .sdk-grid button:disabled{opacity:1}</style></head>
 <body>
 <header>
   <h1>Đảo Học Vui</h1>
@@ -1404,10 +1404,34 @@ function sudokuStart(g){
  }
  g.sdk={n,h,w,answer,clues,values:clues.slice(),peers,forced,selected:forced(clues),count,hints:0,msg:'Chạm ô trống rồi chọn số bên dưới.'};
 }
+const sdkSteps=[
+ ['Hàng ngang',2,[0,1,2,3],'Nhìn từ trái sang phải. Hàng này có 1, 2 và 4.'],
+ ['Cột dọc',9,[1,5,9,13],'Nhìn từ trên xuống dưới. Cột này có 2, 4 và 3.'],
+ ['Khối vuông',14,[10,11,14,15],'Nhìn 4 ô trong khung đậm dưới bên phải. Khối này có 4, 3 và 1.']
+];
+const sdkExample=[1,2,3,4,3,4,1,2,2,1,4,3,4,3,2,1];
+function sdkLesson(s){
+ const {step,wrong}=s.lesson,done=step===3;
+ const [title,target,group,tip]=sdkSteps[done?2:step];
+ const grid=sdkExample.map((v,i)=>{
+  const blank=sdkSteps.slice(step).some(t=>t[1]===i);
+  return `<button disabled class="${i%4===2?'vert ':''}${i>=8&&i<12?'hor ':''}${done?'related':target===i?'active':group.includes(i)?'related':''}">${blank?(i===target?'?':''):v}</button>`;
+ }).join('');
+ return `<div class="sdk sdk-demo" style="--n:4">
+ <strong tabindex="-1">${done?'🎉 Con đã làm được rồi!':'🐘 Bước '+(step+1)+'/3 · '+title}</strong>
+ <div>${done?'Mỗi hàng, cột và khối đều có đủ số từ 1 đến 4, mỗi số chỉ một lần.':tip}</div>
+ <div class="sdk-grid">${grid}</div>
+ <div role="status">${done?'Khi chơi, con chạm ô trống rồi chọn số bên dưới.':wrong?'Đã có số '+wrong+' trong '+title.toLowerCase()+' này. Con thử số khác nhé!':(step?'Đúng rồi! ':'')+'Số nào từ 1 đến 4 còn thiếu ở ô vàng?'}</div>
+ ${done?'':`<div class="sdk-keys">${[1,2,3,4].map(v=>'<button data-digit="'+v+'">'+v+'</button>').join('')}</div>`}
+ <button class="${done?'go':'back'}" data-exit-demo>${s.lesson.first?'Chơi màn 1':'Quay lại ván chơi'}</button></div>`;
+}
+
 function sudokuView(g){
+ if(g.sdk.lesson)return sdkLesson(g.sdk);
  const {n,h,w,values,clues,selected,peers,count,msg}=g.sdk;
  const left=values.filter(x=>!x).length;
  return `<div class="sdk" style="--n:${n}">
+ <button class="back" data-guide>🐘 Cách chơi</button>
  <div class="sdk-rule">Điền số từ 1 đến ${n}. Mỗi hàng, cột và khối ${h}×${w} đều không lặp số.</div>
  <progress aria-label="Số ô đã điền" max="${count}" value="${count-left}"></progress> Còn ${left} ô
  <div class="sdk-grid">${values.map((x,i)=>{
@@ -1420,7 +1444,14 @@ function sudokuView(g){
 }
 function sudokuMove(g,d){
  const s=g.sdk,a=s.values,i=s.selected;
- if(d.cell!==undefined){
+ if(d.guide!==undefined)s.lesson={step:0};
+ else if(d.exitDemo!==undefined)delete s.lesson;
+ else if(s.lesson){
+  const t=s.lesson;
+  if(!d.digit||+d.digit>4||t.step>=3)return;
+  if(+d.digit===sdkExample[sdkSteps[t.step][1]]){t.step++;t.wrong=0}
+  else t.wrong=+d.digit;
+ }else if(d.cell!==undefined){
   s.selected=+d.cell;s.msg='Ô màu vàng cần số nào nhỉ?';
  }else if(d.suggest!==undefined){
   s.selected=s.forced(a);s.hints++;
@@ -1436,9 +1467,10 @@ function sudokuMove(g,d){
    s.selected=s.forced(a);s.msg='Đúng rồi! Tiếp tục với ô vàng nhé.';
   }
  }else return;
+ if(d.guide!==undefined||d.exitDemo!==undefined){arcadeShow();return}
  const panel=$('.sdk');
  panel.outerHTML=sudokuView(g);
- $('.sdk .active').focus({preventScroll:true});
+ $(s.lesson?'.sdk-demo strong':'.sdk .active').focus({preventScroll:true});
 }
 document.addEventListener('keydown',e=>{
  if(arcade?.id!=='sudoku'||!$('.sdk')||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
@@ -1702,7 +1734,7 @@ function stageButton(id,n,label,cls='go'){
 function stageMap(id){
  const info=[...islandGames,...v29games].find(v=>v[0]===id);if(!info)return;
  reset();v2stop();const cleared=gameCleared(id),next=Math.min(stageCount,cleared+1);
- $('#app').innerHTML=v2wrap('<section class="v2pane"><button class="back" data-v2="games">← Công viên</button>'+parkHeading(info)+'<div class="expert-entry"><strong>★ '+expertTitles[id]+'</strong><p>Thử thách nâng cao · Đã vượt '+expertBest(id)+'/3 cấp</p>'+Array.from({length:Math.min(3,expertBest(id)+1)},(_,i)=>expertButton(id,i+1,'Chơi cấp '+(i+1))).join(' ')+'</div><p>Đã vượt '+cleared+'/'+stageCount+' màn</p><div class="stage-path">'+Array.from({length:stageCount},(_,i)=>{const n=i+1;return n<=next?stageButton(id,n,(n<=cleared?'✓ ':'▶ ')+'Màn '+n,n<=cleared?'back':'go'):'<button class="chip" disabled>🔒 Màn '+n+'</button>'}).join('')+'</div></section>');scrollTo(0,0);
+ $('#app').innerHTML=v2wrap('<section class="v2pane"><button class="back" data-v2="games">← Công viên</button>'+parkHeading(info)+(id==='sudoku'?'<button class="go" data-learn-sdk>🐘 Học cách chơi cùng Bin</button>':'')+'<div class="expert-entry"><strong>★ '+expertTitles[id]+'</strong><p>Thử thách nâng cao · Đã vượt '+expertBest(id)+'/3 cấp</p>'+Array.from({length:Math.min(3,expertBest(id)+1)},(_,i)=>expertButton(id,i+1,'Chơi cấp '+(i+1))).join(' ')+'</div><p>Đã vượt '+cleared+'/'+stageCount+' màn</p><div class="stage-path">'+Array.from({length:stageCount},(_,i)=>{const n=i+1;return n<=next?stageButton(id,n,(n<=cleared?'✓ ':'▶ ')+'Màn '+n,n<=cleared?'back':'go'):'<button class="chip" disabled>🔒 Màn '+n+'</button>'}).join('')+'</div></section>');scrollTo(0,0);
 }
 function stageResult(g,passed){
  if(g.expert){
@@ -1740,7 +1772,7 @@ function arcadeShow(){
  }else{
   play='<p>Mục tiêu: bắt '+(3+g.stage)+'/12 đom đóm · '+g.hits+' lần bắt trúng / '+g.round+' lượt. Chỉ chạm ngôi sao sáng.</p><div class="arc-bushes">'+Array.from({length:9},(_,i)=>'<button class="arc-bush '+(i===g.target?'lit':'')+'" aria-label="'+(i===g.target?'Đom đóm':'Bụi lá')+' '+(i+1)+'" data-arc-bug="'+i+'">'+(i===g.target?'🌟':g.stage>1&&i===g.decoy?'🦋':'🌿')+'</button>').join('')+'</div>'+(!g.started?'<button class="go" data-arc-go>Bắt đầu bắt đom đóm</button>':'');
  }
- $('#app').innerHTML=arcadeShell(g,(g.sdk?levels.replace('<b>','<b>Sudoku · '):levels)+play);
+ $('#app').innerHTML=arcadeShell(g,(g.sdk?.lesson?'<h2>Sudoku · Chơi thử</h2>':g.sdk?levels.replace('<b>','<b>Sudoku · '):levels)+play);
 }
 function arcadeEnd(result){
  const g=arcade;stopArcade();
@@ -1768,6 +1800,7 @@ function arcadeLight(){
 }
 $('#app').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.learnSdk!==undefined){launchArcade('sudoku',1);arcade.sdk.lesson={step:0,first:true};arcadeShow();scrollTo(0,0);return}
  if(d.expert){const rank=Number(d.rank);if(Number.isInteger(rank)&&rank>=1&&rank<=Math.min(3,expertBest(d.expert)+1))launchArcade(d.expert,rank+3,rank);return}
  const g=arcade;if(!g)return;
  if(g.id==='sudoku')return sudokuMove(g,d);
